@@ -1,6 +1,12 @@
-# Ruler segment cost
+# How long does it take to build the timeline bars?
 
-The optimized probe builds a temporary copy of the app sources and calls the production `Score.segments` getter directly. It decodes the bundled Kinetic movie, then records 4, 32 and 128 strikes across three seconds with the four keys in rotation. Timing starts after recording stops.
+With 128 taps, Keysplice used to work out the same bars 252 times during one replay. Now it does that twice. The bars stay put while the playhead moves.
+
+The table measures the cost of building the bars once. The [window test](#what-changed-during-playback) counts how often that happens.
+
+## Run it locally
+
+The script makes a temporary copy of the app sources and calls `Score.segments` directly in an optimized build. It opens Kinetic and plays the four keys in rotation over three seconds. It measures takes with 4, 32 and 128 taps. The clock starts after recording stops.
 
 ```sh
 QA/measure-ruler.sh 06d0f2a
@@ -10,7 +16,9 @@ CONSTRAINED=1 QA/measure-ruler.sh 06d0f2a
 ./script/test.sh
 ```
 
-On an Apple M4, these are median thread CPU nanoseconds per call over seven batches of 1,024 calls after one warm-up batch. The probe rotates through the bars when calculating the checksum. The timing includes getter access, bar construction and the checksum read. It excludes clip decoding, SwiftUI updates and drawing.
+## One call to `Score.segments`
+
+I ran one warm-up batch on an Apple M4, then timed seven batches of 1,024 calls each. The table shows median thread CPU time in nanoseconds per call. That includes reading the property, building the bars and reading a different bar each time for the checksum. Decoding, SwiftUI updates and drawing happen outside the timer.
 
 | Hits | Before | After | Speedup | Checksum on both |
 | ---: | ---: | ---: | ---: | ---: |
@@ -18,12 +26,16 @@ On an Apple M4, these are median thread CPU nanoseconds per call over seven batc
 | 32 | 11,238 | 567 | 19.8× | 1,660,672 |
 | 128 | 138,866 | 1,704 | 81.5× | 1,534,656 |
 
-`CONSTRAINED=1` runs the probe at background priority with IP networking denied on the same Mac. The first constrained baseline process trapped without printing timings. After adding setup diagnostics, the rerun completed with matching checksums. At 128 hits the baseline took 252,587 ns per call and the revision took 3,696 ns (68.3×). The cause of the first failure remains unknown.
+`CONSTRAINED=1` gives the probe background priority and blocks IP networking on the same Mac. The first baseline process stopped before it printed a time. I still don't know why. I added setup diagnostics and ran it again. The checksums matched. For 128 hits the cost went from 252,587 ns per call to 3,696 ns (68.3×).
 
-An independent offline window test compared the baseline and revised builds in A, B, B, A order. The 4, 32 and 128-hit takes called the getter 207, 246 and 252 times before, and twice each after. All expected frames appeared.
+## What changed during playback
 
-For 128 hits, the four playbacks per build had median thread CPU times of 55.996 ms before and 0.009 ms after for preparing bars. Whole-process CPU fell from 1,285.38 to 1,128.08 ms. For 4 hits, whole-process CPU increased from 855.68 to 878.34 ms. The speedups in the table apply only to this getter.
+I also tried each build in a separate offline window test, in A, B, B, A order. The old build called the getter 207 times for 4 hits, 246 times for 32 hits and 252 times for 128 hits. The new one called it twice in each case. Every expected frame appeared.
 
-Four fresh launches produced identical PNGs at all 15 checkpoints, including dark mode, the 730 × 526 light window, undo and redo.
+At 128 hits I measured four playbacks per build. Median thread CPU time for preparing the bars fell from 55.996 ms to 0.009 ms. Across the whole process, CPU time fell from 1,285.38 to 1,128.08 ms. **Short takes were different.** With 4 hits, whole-process CPU time rose from 855.68 to 878.34 ms. The 81.5× in the table is for building the bars once.
 
-`TimingTests.testRulerBarsMatchNextHitRuleThroughoutRecording` checks every bar after every accepted strike up to the 128-hit limit. It compares all 8,256 results against a search for the next strictly later hit in that area. Cases include an empty take, simultaneous keys, duplicate presses, early retriggers, rests and a single-frame movement.
+## Did the bars change?
+
+Four fresh launches produced identical PNGs at all 15 checkpoints. I checked dark mode, a 730 × 526 light window, undo and redo.
+
+`TimingTests.testRulerBarsMatchNextHitRuleThroughoutRecording` checks every bar after every accepted tap up to the 128-hit limit. For each of the 8,256 results it looks up the next strictly later hit on that key. It covers an empty take, chords, duplicate presses, early retriggers, rests and a movement that lasts one frame.
