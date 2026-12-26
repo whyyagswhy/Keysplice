@@ -46,6 +46,35 @@ import XCTest
         try checkCorners(study.frames.last?.makeImage(study.size))
     }
 
+    func testSubthresholdChangesStillUpdateTheMotionReferenceAcrossHolds() throws {
+        let size = PixelSize(width: 64, height: 64)
+        var bank = FrameBank(size: size, transform: .identity, rate: 30)
+        var buffer: CVPixelBuffer?
+        let result = CVPixelBufferCreate(
+            nil, size.width, size.height, kCVPixelFormatType_32BGRA, nil, &buffer)
+        XCTAssertEqual(result, kCVReturnSuccess)
+        let pixel = try XCTUnwrap(buffer)
+        func fill(_ value: UInt8) throws {
+            XCTAssertEqual(CVPixelBufferLockBaseAddress(pixel, []), kCVReturnSuccess)
+            defer { CVPixelBufferUnlockBaseAddress(pixel, []) }
+            let bytes = try XCTUnwrap(CVPixelBufferGetBaseAddress(pixel))
+            memset(bytes, Int32(value), CVPixelBufferGetBytesPerRow(pixel) * size.height)
+        }
+        // The first two increases stay below the motion threshold. Only a true
+        // repeat may skip sampling, or the later increase will look too large.
+        let levels: [UInt8] = [0, 7, 7, 15, 15, 24]
+        for (index, level) in levels.enumerated() {
+            try fill(level)
+            try bank.ingest(pixel, time: Double(index) / 30)
+        }
+        XCTAssertEqual(bank.frames.map { $0.byteCount == 0 }, [false, false, true, false, true, false])
+        let box = PixelBox(x: 0, y: 0, width: size.width, height: size.height)
+        let area = try XCTUnwrap(bank.field.movement(in: box))
+        XCTAssertEqual(area.energy, [0, 0, 0, 0, 0, 1])
+        XCTAssertEqual(area.first, 4)
+        XCTAssertEqual(area.last, 5)
+    }
+
     func testSparseTimesAreHeld() async throws {
         let study = try await clip("Sparse")
         XCTAssertEqual(study.rate, 30)
@@ -53,8 +82,10 @@ import XCTest
         XCTAssertEqual(study.suggestions.map(\.first), [14])
         XCTAssertEqual(study.suggestions.map(\.last), [34])
         XCTAssertTrue(study.frames[0].tiles[0] === study.frames[14].tiles[0])
-        XCTAssertEqual(study.field.changes.count, study.frames.count)
-        XCTAssertTrue(study.field.changes[17].allSatisfy { $0 == 0 })
+        let full = PixelBox(x: 0, y: 0, width: study.size.width, height: study.size.height)
+        let motion = try XCTUnwrap(study.field.movement(in: full))
+        XCTAssertEqual(motion.energy.count, study.frames.count)
+        XCTAssertEqual(motion.energy[17], 0)
     }
 
     func testFourKScalingAndSourceBounds() async throws {

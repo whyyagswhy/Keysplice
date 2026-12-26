@@ -16,12 +16,7 @@ struct Score: View {
         if deck.channel == .source {
             return deck.areas.enumerated().map { ($0.offset, $0.element.first, $0.element.last + 1) }
         }
-        return deck.take.hits.map { hit in
-            let end = min(
-                hit.frame + deck.areas[hit.area].length,
-                deck.take.hits.first { $0.area == hit.area && $0.frame > hit.frame }?.frame ?? Int.max)
-            return (hit.area, hit.frame, end)
-        }
+        return deck.take.segments(in: deck.areas)
     }
 
     var body: some View {
@@ -30,7 +25,6 @@ struct Score: View {
                 ScoreLegend(deck: deck, clip: clip, palette: palette)
                 let total = max(1, deck.total)
                 let scale = RulerScale(frames: total)
-                let frame = deck.head.frame
                 let bars = segments
                 let rowCount = deck.editor?.boxes.count ?? deck.areas.count
                 GeometryReader { proxy in
@@ -61,17 +55,11 @@ struct Score: View {
                                 lineWidth: 0.5)
                             ctx.fill(Path(CGRect(x: x, y: y, width: 1, height: rect.height)), with: .color(palette.ink))
                         }
-                        let x = 4 + width * scale.center(frame)
-                        var needle = Path()
-                        needle.move(to: CGPoint(x: x - 4, y: 0))
-                        needle.addLine(to: CGPoint(x: x + 4, y: 0))
-                        needle.addLine(to: CGPoint(x: x, y: 5))
-                        needle.closeSubpath()
-                        needle.addRect(CGRect(x: x - 0.75, y: 3, width: 1.5, height: size.height - 3))
-                        ctx.fill(needle, with: .color(palette.ink))
                     }
                     .contentShape(Rectangle())
                     .overlay {
+                        Needle(head: deck.head, scale: scale, ink: palette.ink)
+                            .allowsHitTesting(false)
                         if deck.activity != .live {
                             PointerSurface(cursor: .resizeLeftRight) { value in
                                 let frac = max(0, min(1, (value.location.x - 4) / max(1, proxy.size.width - 8)))
@@ -85,17 +73,10 @@ struct Score: View {
                 .focused($focused)
                 .overlay(RoundedRectangle(cornerRadius: 5).inset(by: -2).stroke(focused ? Color.accentColor : .clear))
                 .accessibilityRepresentation {
-                    Slider(
-                        value: Binding(get: { Double(frame) }, set: { deck.seek(Int($0)) }),
-                        in: 0...Double(max(1, total - 1)), step: 1
-                    ) {
-                        Text(deck.channel == .source ? "Original playhead" : "Take playhead")
-                    }
-                    .accessibilityValue("Frame \(frame). Last frame \(total-1).")
-                    .disabled(deck.activity == .live)
+                    AccessibleScrubber(deck: deck, total: total)
                 }
                 .help(scrubHelp)
-                Readout(deck: deck, palette: palette, frame: frame, total: total)
+                Readout(deck: deck, palette: palette, total: total)
             }
             .disabled(!deck.ready && deck.editor == nil)
             .padding(.horizontal, 8)
@@ -111,17 +92,55 @@ extension Score {
     }
 }
 
+/// Observe the playhead only in its moving parts so a tick leaves the lanes alone.
+private struct Needle: View {
+    let head: Playhead
+    let scale: RulerScale
+    let ink: Color
+
+    var body: some View {
+        let center = scale.center(head.frame)
+        Canvas { ctx, size in
+            let x = 4 + max(1, size.width - 8) * center
+            var needle = Path()
+            needle.move(to: CGPoint(x: x - 4, y: 0))
+            needle.addLine(to: CGPoint(x: x + 4, y: 0))
+            needle.addLine(to: CGPoint(x: x, y: 5))
+            needle.closeSubpath()
+            needle.addRect(CGRect(x: x - 0.75, y: 3, width: 1.5, height: size.height - 3))
+            ctx.fill(needle, with: .color(ink))
+        }
+    }
+}
+
+private struct AccessibleScrubber: View {
+    let deck: Deck
+    let total: Int
+
+    var body: some View {
+        let frame = deck.head.frame
+        Slider(
+            value: Binding(get: { Double(frame) }, set: { deck.seek(Int($0)) }),
+            in: 0...Double(max(1, total - 1)), step: 1
+        ) {
+            Text(deck.channel == .source ? "Original playhead" : "Take playhead")
+        }
+        .accessibilityValue("Frame \(frame). Last frame \(total-1).")
+        .disabled(deck.activity == .live)
+    }
+}
+
 /// Keep the readout still when the number of digits or simultaneous cues changes.
 /// Show the letter when playback stops. A single frame is too short to read it.
 private struct Readout: View {
     let deck: Deck
     let palette: Finish
-    let frame: Int
     let total: Int
+    private var frame: Int { deck.head.frame }
 
     private var starts: [Hit] {
         guard deck.activity == .idle, deck.editor == nil else { return [] }
-        return deck.cues.filter { $0.frame == frame }
+        return deck.cues.filter { [frame] in $0.frame == frame }
     }
 
     var body: some View {

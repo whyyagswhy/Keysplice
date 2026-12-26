@@ -115,24 +115,33 @@ final class TileEncoder {
         previous.deallocate()
     }
 
+    /// Input is the tightly packed working raster. A zero byte count on return
+    /// means the sample matched the previous raster, including alpha and edges.
     func store(_ bytes: UnsafeRawPointer, scratch: UnsafeMutableRawPointer) -> Picture {
+        // Compare each tile row contiguously. Only bands with a difference
+        // need per-tile comparisons. Swift keeps the shared array until a change.
+        var tiles = latest
         var total = 0
-        var tiles = [Picture.Tile]()
-        tiles.reserveCapacity(latest.count)
+        var index = 0
+        var nextBand = 0
+        var bandMatches = false
         Picture.enumerate(size) { offset, width, rows in
+            defer { index += 1 }
             let cur = bytes.advanced(by: offset)
             let ref = previous.advanced(by: offset)
-            if !latest.isEmpty && identical(cur, ref, width: width, rows: rows) {
-                tiles.append(latest[tiles.count])
-                return
+            if offset == nextBand {
+                let band = rows * size.width * 4
+                nextBand += band
+                bandMatches = !latest.isEmpty && memcmp(cur, ref, band) == 0
             }
+            if bandMatches || (!latest.isEmpty && identical(cur, ref, width: width, rows: rows)) { return }
             for row in 0..<rows {
                 let delta = row * size.width * 4
                 memcpy(temp.advanced(by: row * width), cur.advanced(by: delta), width)
                 memcpy(ref.advanced(by: delta), cur.advanced(by: delta), width)
             }
             let tile = Picture.Tile(raw: temp, length: width * rows, scratch: scratch)
-            tiles.append(tile)
+            if latest.isEmpty { tiles.append(tile) } else { tiles[index] = tile }
             total += tile.bytes.count
         }
         latest = tiles

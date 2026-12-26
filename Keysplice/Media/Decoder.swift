@@ -53,7 +53,7 @@ enum Decoder {
         reader.add(output)
         guard reader.startReading() else { throw ClipError.unreadable }
         defer { if reader.status == .reading { reader.cancelReading() } }
-        var bank = Bank(size: size, transform: transform, rate: rate)
+        var bank = FrameBank(size: size, transform: transform, rate: rate)
         let start = ProcessInfo.processInfo.systemUptime
         var samples = 0
         while let sample = output.copyNextSampleBuffer() {
@@ -97,15 +97,16 @@ private final class Scratch {
     }
 }
 
-private struct Bank {
+/// Keeps decoded pictures and motion samples on the same timeline, including holds.
+struct FrameBank {
     let size: PixelSize
     let transform: CGAffineTransform
     let rate: Int
-    var field: MotionField
-    var frames = [Picture]()
-    var firstTime: Double?
-    var stored = 0
-    let scratch: Scratch
+    private(set) var field: MotionField
+    private(set) var frames = [Picture]()
+    private var firstTime: Double?
+    private var stored = 0
+    private let scratch: Scratch
 
     init(size: PixelSize, transform: CGAffineTransform, rate: Int) {
         self.size = size
@@ -174,10 +175,15 @@ private struct Bank {
     }
 
     private mutating func store(_ data: UnsafeMutableRawPointer) throws {
-        try field.append(data, rowBytes: size.width * 4)
         let frame = scratch.encoder.store(data, scratch: scratch.compression)
         stored += frame.byteCount
         guard stored <= Decoder.payloadLimit else { throw ClipError.tooLarge }
+        if frame.byteCount == 0 {
+            // Exact repeat at ingest. Retain a time slot and a zero motion sample.
+            field.repeatPrevious()
+        } else {
+            try field.append(data, rowBytes: size.width * 4)
+        }
         frames.append(frame)
     }
 }
