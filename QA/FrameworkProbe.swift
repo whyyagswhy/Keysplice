@@ -1,8 +1,8 @@
 import AVFoundation
 import AppKit
 
-/// A minimal app for comparison with framework messages in the unified log.
-/// Build with only the system modules imported above and the same SDK.
+/// Compare the system log from this small app with Keysplice's log.
+/// Use the same SDK and only the two system frameworks above.
 @main @MainActor final class FrameworkProbe: NSObject, NSApplicationDelegate {
     static func main() {
         let app = NSApplication.shared

@@ -41,7 +41,7 @@ struct Header: View {
                 } label: {
                     Label("Areas", systemImage: "viewfinder")
                 }
-                .help("Adjust playable areas  (⌘R)")
+                .help("Draw or edit the areas each key plays  (⌘R)")
                 .disabled(!deck.ready)
                 Button {
                     deck.copyTiming()
@@ -53,7 +53,7 @@ struct Header: View {
                     }
                 }
                 .accessibilityLabel("Copy timing sheet")
-                .help("Copy area bounds, start times and changes  (⌘C)")
+                .help("Copy the coordinates, start times and timing changes  (⌘C)")
                 .disabled(!deck.hasTake)
                 Divider().frame(height: 19).padding(.horizontal, 6)
                 Button {
@@ -62,7 +62,7 @@ struct Header: View {
                     Label("Export", systemImage: "square.and.arrow.up")
                 }
                 .buttonStyle(SmallControl(prominent: true))
-                .help("Export a silent movie  (⌘E)")
+                .help("Export your take as a silent MP4  (⌘E)")
                 .disabled(!deck.hasTake)
             }
             .fixedSize()
@@ -74,8 +74,7 @@ struct Header: View {
     }
 }
 
-/// Only appears for a bundled study. The inactive side goes through the
-/// same take protection as opening the other study from the File menu.
+/// Show the switch only in a demo. Route it through File so unsaved takes get the same warning.
 private struct DemoSwitch: View {
     let deck: Deck
     let palette: Finish

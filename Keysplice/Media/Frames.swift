@@ -8,25 +8,25 @@ enum ClipError: LocalizedError {
 
     var errorDescription: String? {
         switch self {
-        case .unsupported: "Choose a local MOV, MP4 or M4V file."
+        case .unsupported: "Choose a MOV, MP4 or M4V file on your Mac."
         case .tooLong: "Trim this recording to 8 seconds or less."
-        case .unusableSize: "Choose a video between 32 and 5,120 pixels on each side."
-        case .fileLimit: "Choose a file of 800 MB or less. Trimming the recording can help."
-        case .tooLarge: "This clip needs too much memory. Try a shorter or smaller selection."
-        case .tooShort: "Choose a video with at least two distinct frame times."
-        case .unreadable: "This video couldn’t be decoded. Try exporting a new H.264 copy."
+        case .unusableSize: "Use a clip whose width and height are each 32 to 5,120 pixels."
+        case .fileLimit: "This file is over 800 MB. Trim the clip or choose a smaller file."
+        case .tooLarge: "This clip needs too much memory. Try a shorter clip or a lower resolution."
+        case .tooShort: "This clip is too short. Choose a video with at least two frames."
+        case .unreadable: "Keysplice couldn't read the video. Try exporting a copy as H.264."
         case .noVideo: "This file has no video track."
-        case .timeout: "Reading took too long. Try a shorter clip saved on this Mac."
-        case .writing: "Couldn’t write the movie. Check the destination and available space."
-        case .missingExample: "The example movie is missing. Open another clip."
-        case .noMotion: "No separate movement found. Try a clip with a steady background."
-        case .cannotRead: "The file can’t be read. Open a local copy you can access."
+        case .timeout: "The clip took too long to open. Try a shorter copy saved on this Mac."
+        case .writing: "Check that you can save to this folder and have enough space on the disk."
+        case .missingExample: "The demo movie is missing. Open another clip."
+        case .noMotion: "Keysplice couldn't find any movement. Try a clip with a steady background."
+        case .cannotRead: "Keysplice can't access this file. Try a copy in a folder you can open."
         }
     }
 }
 
-/// Each picture shares unchanged tiles with its predecessor. A seek never has
-/// to walk a chain of deltas. The same immutable tile can appear in many frames.
+/// Each frame points directly to its tiles. Unchanged tiles can belong to many frames,
+/// so seeking never requires decoding earlier frames.
 struct Picture: Sendable {
     static let side = 64
     let tiles: [Tile]

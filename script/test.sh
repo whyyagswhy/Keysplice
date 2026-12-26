@@ -8,5 +8,5 @@ if command -v timeout >/dev/null; then limit=(timeout 270s); fi
   -destination "platform=macOS,arch=$(uname -m)" -derivedDataPath "$PWD/.work/Tests" -jobs 2 \
   -disableAutomaticPackageResolution -skipPackageUpdates -parallel-testing-enabled NO \
   COMPILER_INDEX_STORE_ENABLE=NO build-for-testing
-# A scoped child process reads the same test product without a separate IDE launch session.
+# Run Xcode's test bundle directly. This works even when the IDE runner can't open it.
 "${limit[@]+"${limit[@]}"}" xcrun xctest "$@" "$PWD/.work/Tests/Build/Products/Debug/KeyspliceTests.xctest"

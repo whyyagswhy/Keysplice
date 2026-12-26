@@ -3,7 +3,7 @@ import Foundation
 import ImageIO
 import UniformTypeIdentifiers
 
-/// Vector masters in a 1024-unit coordinate system. All light is from the top left.
+/// Draw on a 1024-unit canvas with the light coming from the top left.
 private func tint(_ hex: Int, _ alpha: Double = 1) -> CGColor {
     CGColor(srgbRed: Double(hex >> 16 & 255) / 255, green: Double(hex >> 8 & 255) / 255,
             blue: Double(hex & 255) / 255, alpha: alpha)
@@ -54,7 +54,7 @@ private struct Ink {
         c.restoreGState()
     }
 
-    /// Continuously rounded corners using three tangential segments at each quarter.
+    /// Join three tangent segments at each corner to keep the curve smooth.
     func block(_ x: CGFloat, _ y: CGFloat, _ w: CGFloat, _ h: CGFloat, _ radius: CGFloat) -> CGPath {
         let p = CGMutablePath()
         let r = min(radius, w/2, h/2)

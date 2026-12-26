@@ -41,7 +41,7 @@ extension Audit {
         try await shot("22-discard")
         try expect(deck.pending != nil, "pending clip close")
         app.application(NSApp, open: [fixture("Steps")])
-        try await dismissBusy("Choose what to do with this take", shotName: "22a-busy")
+        try await dismissBusy("You have an unsaved take", shotName: "22a-busy")
         try expect(deck.pending != nil && deck.state == state, "queued choice preserved")
         try await click("Keep Take")
         try expect(deck.state == state && deck.ready, "keep take")
@@ -150,8 +150,7 @@ extension Audit {
         try expect(
             !FileManager.default.fileExists(atPath: cancel.path) && deck.state == state && !deck.exporting,
             "cancel leaves no partial output")
-        // A multi-second sequence keeps the real progress control visible
-        // long enough to also test cancellation through its on-screen button.
+        // Use a longer take so the Cancel button stays on screen long enough to click.
         let base = ProcessInfo.processInfo.systemUptime
         for step in 0..<9 { deck.strike(1, at: base + Double(step)) }
         deck.stop()
@@ -177,15 +176,17 @@ extension Audit {
         deck.writeTake(to: file)
         for _ in 0..<12 {
             try await pause(8)
-            if nodes().contains(where: { $0.label == "Rendering silent video" }) { break }
+            if nodes().contains(where: { $0.label == "Exporting a silent MP4" }) { break }
         }
-        let progress = nodes().first { $0.label == "Rendering silent video" }
+        let progress = nodes().first { $0.label == "Exporting a silent MP4" }
         try expect(deck.exporting && progress?.role == "AXProgressIndicator", "visible rendering progress")
         try snapshot("28-rendering")
         app.application(NSApp, open: [fixture("Steps")])
-        try await dismissBusy("Couldn’t open during export", shotName: "28a-busy")
-        try expect(deck.state == state && deck.clip?.name == "Delivery", "export rejects Finder replacement")
+        // The export can finish while the alert is still up. Read it in that state.
         for _ in 0..<300 where deck.exporting { try await pause(60) }
+        try expect(!deck.exporting && deck.state == state && deck.clip?.name == "Delivery",
+                   "the export finished without opening the other clip")
+        try await dismissBusy("Couldn’t open the clip during export", shotName: "28a-busy")
         try expect(deck.ready && !deck.hasUnsavedTake && deck.exported == state, "successful export")
         try await shot("29-exported")
         let proof = try await Decoder.read(file)
@@ -201,7 +202,7 @@ extension Audit {
         let bytes = try Data(contentsOf: file)
         deck.writeTake(to: file)
         for _ in 0..<300 where deck.exporting { try await pause(60) }
-        try expect(deck.problem?.hasPrefix("Choose a new filename") == true, "existing destination error")
+        try expect(deck.problem?.hasPrefix("A file with that name already exists") == true, "existing destination error")
         let same = try Data(contentsOf: file)
         try expect(bytes == same && deck.state == state, "original remains identical")
         try await shot("30-overwrite")
@@ -217,7 +218,7 @@ extension Audit {
         guard let kinetic = Bundle.main.url(forResource: "Kinetic", withExtension: "mp4"),
             let delivery = Bundle.main.url(forResource: "Delivery", withExtension: "mp4")
         else { throw CheckFailure("example movies missing") }
-        // A LaunchServices test gets only the document handed to it and bundled assets.
+        // Limit this test to the file LaunchServices hands us and the app's own movies.
         let file = external ? delivery : fixture("Steps")
         key("a")
         try await pause(85)
@@ -342,7 +343,7 @@ extension Audit {
         try file.truncate(atOffset: 800_000_001)
         try file.close()
         defer { try? FileManager.default.removeItem(at: huge) }
-        // Create a new, deliberately unreadable empty test inode. Never chmod an existing file.
+        // Make a fresh empty file with no read access. Never chmod an existing file.
         let fd = Darwin.open(denied.path, O_WRONLY | O_EXCL | O_CREAT, 0)
         try expect(fd >= 0, "made a new unreadable local fixture")
         Darwin.close(fd)

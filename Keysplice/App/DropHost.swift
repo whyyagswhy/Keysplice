@@ -55,7 +55,7 @@ extension Deck {
         guard files.count == 1, let file = files.first else {
             stop()
             problemTitle = "Open one movie at a time"
-            problem = "Choose a single local MOV, MP4 or M4V file."
+            problem = "Choose one MOV, MP4 or M4V file on your Mac."
             return false
         }
         request(.load(file))

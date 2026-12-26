@@ -18,7 +18,7 @@ extension Deck {
         panel.allowsMultipleSelection = false
         panel.canChooseDirectories = false
         panel.prompt = "Open"
-        panel.message = "Choose up to 8 seconds of movement against a steady background."
+        panel.message = "Choose a clip up to 8 seconds long. A steady background works best."
         #if KEYSPLICE_AUDIT
         auditPanel = panel
         panel.directoryURL = auditDirectory
@@ -74,7 +74,7 @@ extension Deck {
         panel.allowedContentTypes = [.mpeg4Movie]
         panel.nameFieldStringValue = String(clip.name.prefix(80)) + " Take.mp4"
         panel.prompt = "Export"
-        panel.message = "Silent MP4  ·  \(clip.size.label)  ·  \(clip.rate) fps. Choose a new name."
+        panel.message = "Silent MP4  ·  \(clip.size.label)  ·  \(clip.rate) fps  ·  Use a new filename."
         panel.canCreateDirectories = true
         panel.beginSheetModal(for: window) { [weak self] response in
             if response == .OK, let url = panel.url {
@@ -139,8 +139,7 @@ extension Deck {
     }
 
     func cancelExport() {
-        // Leave the document locked until the writer has removed its partial
-        // file. If the atomic move already succeeded, report the real outcome.
+        // Wait for cleanup. If the writer already moved the movie, the export succeeded.
         exportTask?.cancel()
     }
 
