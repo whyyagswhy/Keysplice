@@ -1,257 +1,372 @@
-# Work log
+# Building Keysplice
 
-Read newest entries last. Times in UTC, 26 December 2026 unless marked.
+These notes run from the first idea to the public release and later edits. All times are UTC on 26 December 2026. [Issues and retests](ISSUES.md) has the details when something went wrong.
 
-## 02:17 · Preflight tools
-Started in an empty project directory. Initialized a separate local Git repository here. macOS 27.3 arm64. 412 GiB available. Swift 6.4.4 and macOS 27.3 SDK respond. Xcode 27.3 (27C47) works with a per-command DEVELOPER_DIR since the active developer path selects Command Line Tools. XcodeGen 2.49.1 installed. No global settings changed. Peekaboo reports neither Accessibility nor Screen Recording. Skydive not on PATH. Next, exercise a small self-contained AppKit app and check web access.
+## 02:17 · What works on this Mac
 
-## 02:18 · Preflight complete
-Web search returned the requested [Skydive repository](https://github.com/PallavAg/skydive-mac-cli) and usage page. No external agent or account needed. The referenced scour-the-web file was absent from the local skill folders. Used its archived skill text from the skill lookup for discovery and source checks. A Swift 6 AppKit probe compiled, signed locally, launched with open and exited. One attached screen. A real NSButton received a window-local down/up pair and Return through NSApplication's event queue (2/2). Opened the [780 × 384 capture](Research/Preflight/Window.png) from the running window and confirmed its count. This avoids global automation or screen permissions. The first Swift pass needed explicit Swift 6 main actor semantics. Next, generate ideas and search for equivalents.
+I started with an empty directory and a new Git repo. This Mac runs macOS 27.3 on arm64 and had 412 GiB free. I found Swift 6.4.4, the macOS 27.3 SDK and XcodeGen 2.49.1. The default developer path pointed to the Command Line Tools. Setting `DEVELOPER_DIR` per command gave me Xcode 27.3 (27C47) without changing the system. Peekaboo had neither Accessibility nor Screen Recording access and I couldn't find Skydive on PATH. I needed a way to try clicks, keys and screenshots inside a test app. I also had to check web access.
 
-## 02:21 · Divergence
-[42 raw ideas and six hypotheses](Research/Ideas.md) recorded before the market scan. Next, search for behavior, tools and substitutes, keeping an auditable log. Known constraint is a single physical display.
+## 02:18 · A window I could test
 
-## 02:26 · First disproof pass
-Logged six sets of ten distinct web queries, six independent Product Hunt queries and follow-ups on optical measurement, icon recognition and proofing. Exact behavioral hits rule out A, C, D, F and the tempting E. SlimSnap's browser proof actually runs OCR twice, which its main product page alone did not reveal. More than one source per promising idea matters. B survives narrowly. Now checking alternatives about changes across space and time. [Query register](Research/Searches.md).
+Web search found the [Skydive repository](https://github.com/PallavAg/skydive-mac-cli) and its usage page. I didn't need an account or an external agent. The local skill folders lacked scour-the-web, so I used the archived text from the skill lookup to find and check sources.
 
-## 02:30 · Narrowed to two
-Completed [prior-art comparisons](UNIQUENESS.md). Extended the search to 172 web searches plus 11 Product Hunt queries. A passive signal inspector, masked time shift and ordinary video sampler each have precedent. The second finalist turns separate movements in one flattened clip into keys for performing a new interaction rhythm. Next, test actual material sampling and actual motion separation with keyboard input in running prototypes.
+My first AppKit build needed Swift 6's main actor rules. I compiled it, signed it locally and launched it with `open`. One screen was attached. An NSButton received both a window-local mouse press and release and a Return key through NSApplication's event queue (2/2). I opened the [780 × 384 capture](Research/Preflight/Window.png) and saw the count before the probe exited. That gave me a way to test an app without global automation or screen permissions. Time to come up with ideas.
 
-## 02:40 · Phase 1 complete
-Ran both AppKit trials and opened the six window captures. Fixed premature motion starts and addressed a slow open with a bundled clip and watchdog. [Results](Research/Trials/Result.txt). The selected app is Keysplice. See the bottom of [UNIQUENESS.md](UNIQUENESS.md). Next, render three distinct visual directions and choose the instrument that makes this interaction immediately readable. Use two compilation jobs at most and keep focus local to our windows.
+## 02:21 · The shortlist
 
-## 02:43 · Private project
-The user requested a private GitHub repository and local-only CI. Verified personal ownership and private visibility for [whyyagswhy/Keysplice](https://github.com/whyyagswhy/Keysplice). Disabled GitHub Actions and verified enabled=false on the empty repository before the first push. Build, tests and temporary capture data stay local. Next, the three visual studies.
+I wrote down [42 ideas and six to investigate](Research/Ideas.md) before looking at other products. With only one display I couldn't count on testing anything that needed two. I started looking for apps that already did each job, whatever they called it.
 
-## 02:44 · Design criteria
-[Design brief](DESIGN.md) started. First private push verified against local SHA 96efab0, with zero Actions runs. Three candidate compositions in progress. Known constraint from the trial is long media preparation under contention. Plan a bounded worker and a bundled start.
+## 02:26 · Five ideas fell through
 
-## 02:48 · Phase 2 studies compared
-Rendered and visually inspected [Sequence](Design/Studies/Sequence.png), [Console](Design/Studies/Console.png), [Folio](Design/Studies/Folio.png). Chose Console for the physical mapping and clear invitation to play. Next, make a flattened kinetic example and prove the full key-to-picture path before adding secondary actions.
+I logged [ten web searches for each idea](Research/Searches.md), six separate Product Hunt searches and follow-ups on optical measurement, icon recognition and proofing. A, C, D and F already existed. I liked E, but SlimSnap's browser proof actually runs OCR twice. Its product page alone wouldn't have told me that. B was still in the running, just. I tried a few more ideas around changes in different parts of the screen at different times.
 
-## 02:54 · Physical study and decoder
-Implemented an offline [mesh renderer](Design/Kinetic/Sculptures.cpp) and generated a 1728 × 576, 60 fps, 168-frame [movie](Keysplice/Resources/Kinetic.mp4). Inspected pose and frame sheets, corrected the breathing room and spring scale. Replaced per-frame compression with shared 64-pixel tiles. The command-line probe read the movie in 0.658 s (87.29 MiB compressed payload), found four separate regions with first frames 9, 37, 68, 97 and expanded all 168 frames. The independent prototype clip gave three regions at 11, 37, 62. Next, connect inputs and layered playback in the real app.
+## 02:30 · Two worth building
 
-## 03:00 · Signature moment first
-The real Xcode target launched from .work/Audit/Build/Products/Release/Keysplice.app. The audit build dispatches window-local NSEvents and caches only its own rendered window. Observed the blue plates in isolation then a fan/gear chord, yellow spring and blue retrigger, followed by replay, undo, redo and a window-only light appearance. Opened all seven captures. Logged launch, title and alignment problems. Next, check fixes and expand the interaction into an editing and sharing loop.
+After [172 web searches and 11 Product Hunt queries](UNIQUENESS.md), I found precedents for a passive signal inspector, masked time shifts and video samplers. My second finalist would put separate movements from a single flat clip on different keys. I wanted to try playing them out of order. Both finalists needed working prototypes, one for sampling materials and one for separating motion.
 
-## 03:03 · First verified instrument
-A second run in its own folder passed with D, A+F, S+D and two undo states. New destinations avoid a blocked open on a pre-existing test log. Reviewed titlebar, labels and corrected spacing. Release build succeeds with no warning lines locally. No credentialed services. Next, import, area correction, timing copy, export, and app commands.
+## 02:40 · I picked Keysplice
 
-## 03:06 · Export engine
-Implemented shared playback/export composition, timing text, file choice and a temporary-file writer. QA/ExportProbe.swift used a repeated key and a two-key chord. The MP4 decoded to the expected 109 frames at 60 fps. Worst frame mean absolute RGB error was 1.352 out of 255 on every seventeenth pixel. A second write to the same path was refused. Next, integrate the area editor, score and commands into the UI, then retest these paths through actual user controls.
+I ran both AppKit trials and inspected six window captures. I corrected the early motion starts and added a bundled clip and a watchdog after one slow open. The [results](Research/Trials/Result.txt) and [comparison](UNIQUENESS.md) explain why I chose Keysplice. I wanted three designs that made it obvious what to press. I limited compilation to two jobs and kept input inside the test windows.
 
-## 03:10 · Editing and commands build
-Hooked up the drag destination, macOS menu routing, area editing, frame stepping, source/take score, copy/export controls, guard against losing takes, cancellation, idle/sleep handling and status panels. A fresh build and the seven-scene smoke sequence passed again. Integration is not yet verification of individual controls. Next, exercise every control against its observed window geometry, verify shortcuts and test an independent UI recording, not only the kinetic demo.
+## 02:43 · The private repo
 
-## 03:16 · Control study
-Captured the actual menu list and accessibility tree, timing sheet on an isolated pasteboard, area controls, help, close confirmation, empty and loading states. First mouse-driven pass hit the right key and toolbar commands. The area move and score drag had no effect in this test. Changing event spacing and window movement didn't help. The rebuilt native pointer surface is next. Corrected two unknown accessibility roles and verified them as AXSlider and AXImage.
+I checked ownership and private visibility for [whyyagswhy/Keysplice](https://github.com/whyyagswhy/Keysplice). Before the first push I disabled GitHub Actions on the empty repo and read back `enabled=false`. Builds, tests and temporary captures would stay on this Mac. I went back to the three designs.
 
-## 03:17 · Pointer interactions verified
-Two passes with actual AppKit events moved an area and scrubbed the original. Added explicit checks for down, copy, editor, movement and playhead events. Confirmed only one of the system's two Full Screen entries was visible. No warnings or stderr output in the retest. Next, strengthen the playing feedback, then build a second test from a realistic interface motion.
+## 02:44 · What the first screen had to do
 
-## 03:19 · Traces and readouts
-Inspected the new playing traces, matched guide lighting, real millisecond cues and the smaller drop and replay hints. The live chord showed separate blue, orange and green progress with S held. The score uses darker inks in the light appearance. Next, add the independent interface clip, check window extremes and retest the transport fixes with assertions.
+I started the [design brief](DESIGN.md) and checked that the first private push matched `96efab0`. GitHub showed zero Actions runs. While I worked on three layouts I kept that slow clip in mind. I wanted a bundled first movie and a time limit on preparation.
 
-## 03:24 · Second movie and window sizing
-The copy study generated and verified a real local file copy from the project's own fixture. Its recorded UI occupies 109 KiB. Viewed four frames and measured three automatic areas in 0.242 s. The small-window study found an audit crash, then a real issue. NSHostingView set the minimum to (0,0) after installing the content despite the window's requested minimum. The harness now diagnoses that instead of trapping. Next, test a view-declared minimum, the alternate demo and switching directly from the original to a take.
+## 02:48 · Console
 
-## 03:26 · Layout study complete
-Replayed the interface in order D S A and watched the green check before any progress. Switched from original to replay with two clicks. Opened all ten captures including light, dark, minimum, large, help and editing. Fixed a wrapping name and guide alignment and verified the retest. Next, draw and package the Dock icon, then build the automated correctness suite and scripted acceptance passes.
+I rendered [Sequence](Design/Studies/Sequence.png), [Console](Design/Studies/Console.png) and [Folio](Design/Studies/Folio.png). Console put the keys where I'd expect them under the moving parts. The next test was to flatten the scene into one movie and see whether a key could still move just its own part.
 
-## 03:29 · Icon and build
-Drew four Dock concepts and four refinements. Compared at 340 and 64 px. Chose a dark recess in an ivory key. Generated the 1024 master and ten ICNS representations. Fixed missing icon metadata found by a real NSWorkspace probe. The clean path draws the correct icon. Ad hoc signature checked. Release build succeeded, no warnings. Next, automate the geometry, signal, decode, timing, media and export invariants. CPU usage and all user-facing interactions still need full-round checks.
+## 02:54 · Four moving parts in one movie
 
-## 03:34 · Automated correctness
-Generated tiny, local fixtures with known geometry, motion and duration. The first 16 tests failed six assertions in the portrait case only. Compared the four colored corners independently. After converting the display transform and adding tile and signal coverage, 19 tests pass in 5.35 s, including the original failed assertions. Xcode's IDE test runner could not read the project bundle here. The same bundle runs directly with xcrun xctest. Next, verify compositing against pixel truth, export safety and round trips.
+I wrote an offline [mesh renderer](Design/Kinetic/Sculptures.cpp) and made a [168-frame movie](Keysplice/Resources/Kinetic.mp4) at 1728 × 576 and 60 fps. After looking through the poses and frames I moved the parts farther apart and made the spring bigger.
 
-## 03:36 · Decode, composition, export
-The full suite now has 26 tests. Added every-pixel checks for waiting, simultaneous, restarted and held regions, protection of pre-existing files, actual cancellation, bad input, silence and timing-sheet delivery. Found and fixed a color-matrix mismatch on a small rotated MP4. All 26 passed in 8.83 s. Next, test the native Mac panels and background-safe window actions before repeating them in the full acceptance runs.
+I switched from compressing full frames to sharing 64-pixel tiles. The command-line probe read the movie in 0.658 s, stored 87.29 MiB of compressed pixels and expanded all 168 frames. It found four areas starting at frames 9, 37, 68 and 97. On the separate prototype clip it found three at 11, 37 and 62. I could now connect those areas to the keys.
 
-## 03:39 · System sheets
-Verified the actual Open and Export sheets opened by keyboard and buttons. Their Cancel actions kept the same clip and take. Standard panels use NSRemoteView. Three selection paths did not expose a selected URL before dismissal. The suspected foreign Save path was refused. Added extra project-only checks at the audit callbacks and will test the system OK actions. A thumbnail tool now assembles only project-window captures for visual inspection.
+## 03:00 · The first chord
 
-## 03:52 · Verified native Open and Save
-An existing, authorized Cua driver had Accessibility and display access even though the shell's automation tool did not. Used only the window-bound session. External AX selected the generated Transfer.mp4 inside the panel. The Save sheet's initial visible destination differed from the requested one. Navigated its folder browser to the isolated project test folder and checked each selection. Confirmed the proposed URL and displayed name before pressing Export. Decoded the new file in the app, verified the matching count and inspected 87 frames / 60 fps / 1536 × 576 / no audio with ffprobe. Opened the actual native sheet and post-export window captures. The Cua session has ended. Next, build repeatable real-window tests for all remaining controls, stress, frame pacing and the five rounds.
+I launched `.work/Audit/Build/Products/Release/Keysplice.app` from the Xcode build. This version sends window-local NSEvents and captures just its own window. I watched the blue plates move alone, played the fan and gear together, then tried the yellow spring and restarted the plates. I replayed the take, tried undo and redo and switched just that window to light mode. The seven captures turned up problems with the launch, title and alignment to fix before I added editing.
 
-## 03:54 · Display link and idle baseline
-The in-window playback test saw 168/168 source frames, 110/110 take frames and 168/168 after five clip swaps. All hit draw(). The 95th percentile callback interval was 16.69 ms on this run. Idle CPU was 0.049, 0.073 and 0.052% of one core. The display link stopped each time. Five warm reload pairs used 300.8, 305.2, 307.7, 303.5 and 302.9 MiB physical footprint. After unloading, 235.7 MiB remained, including test and framework caches. Check actual tile lifetime next. Inspected the [23 sampled frames](Documentation/Evidence/Playback.jpg). Further work covers the comprehensive UI harness and testing under load.
+## 03:03 · Playing it twice
 
-## 03:57 · Walkthrough instrumentation
-Named in-window controls and menu dispatch now supply a repeatable performance and editing path. Added region placement at normalized positions, control-role checks, scoped URL pasteboards and weak frame references for the next memory pass. Swift 6.4 objected to unmutated local weak variables under warnings-as-errors. Used two weak observation objects instead. This is harness calibration, not a counted round.
+I ran it again in a fresh folder so an existing test log wouldn't block the launch. D, A+F, S+D and two undo states passed. I checked the title bar, labels and spacing. Release built without warnings and needed no service credentials. The next pieces were Open, area edits, Copy Timing, export and menus.
 
-## 04:01 · Editor and keyboard measurements
-The independent editor path passed, including actual moves, corner resize, reversed drag, tiny and overlapping boxes, motionless region rejection, undo, redo and re-detection. Keyboard generation fixed the observed Redo problem. Reviewed all 9 editor captures. Changing draft areas left old cues on the ruler. Implemented a reusable draft analysis and added checks. Also changed the Help binding to match the keyboard's shifted slash. Retesting.
+## 03:06 · Could I export the same take?
 
-## 04:06 · Import, export and timing
-The editor now immediately shows a changed draft, verified with an empty score and a two-region manual score. The writer round trip passed. Cancel, export progress, silent size and duration, overwrite rejection and recovery all worked. Reviewed the drop zone and 17 further file captures, including oversized, rotated, unreadable, variable-frame-rate and Unicode cases. Their content centered correctly. Still investigating the confirmation click in a background window and sandbox diagnostics during test drops. Next, test rapid input, cancellation and sizing.
+Playback and export now use the same drawing code. I added the timing sheet, a file picker and a writer that works in a temporary file. `QA/ExportProbe.swift` played a repeat and a chord. The MP4 decoded to the expected 109 frames at 60 fps. Sampling every seventeenth pixel gave a worst frame mean absolute RGB error of 1.352 out of 255. The writer refused a second export to that path. I still had to exercise export, the ruler and area edits through the window.
 
-## 04:11 · Stress and windows
-Held keys, auto-repeat suppression, 32 rapid clicks, 128-hit overflow recovery, ten-second wrap, background cancellation, simulated workspace sleep and wake, and an in-process Reduce Motion override passed. Reviewed every layout from 730 × 578 to 1960 × 905 points. About, Zoom, Minimize, restore, Hide and actual macOS full screen and return worked. The standard About icon was stale. Testing an explicit application icon. AXPress reached the destructive button. Import retest with a cross-process file board produced no extension errors. Weak probes released both edge tiles and the display surface after five clip pairs. No counted rounds yet. Next, more keyboard and pointer checks.
+## 03:10 · Controls in the window
 
-## 04:15 · Rehearsal passed
-The combined trial finished normally, with 363 logged checks and 67 window images. All 168 source frames, 109 remixed frames and 168 warmed frames were observed in draw. Explicit About options fixed the missing icon. Verified Discard with an external, window-only Accessibility press, with internal AXPress and with the new Command-D. Return and Escape preserve the take. Checked unified logs. A standalone AppKit/AVFoundation program reproduced the automatic connection, power statistics and libxpc messages on this host. A cross-process pasteboard resolved the stderr extension issue but unified logging still has some file URL diagnostics. Next, add offline and animation measurements and test the native service handoff in formal rounds.
+I wired up drag and drop, menus, area edits, frame stepping, the original and take timelines, copying and export. I also added take protection, cancellation, idle and sleep handling and status panels. A fresh build got through the seven scenes again. I needed to try each button and shortcut where it actually appeared, then repeat the test with a recording of an interface.
 
-## 04:18 · Network denial and key travel
-Saved and pushed c9b81f7 after verifying the private repo still had Actions disabled. The test-only profile denied a local socket bind with EPERM, without changing network or system settings. Imports, including the failure list, passed under that profile. Added a 21-image sequence centered on the third key and inspected it. Two strikes interrupted the spring, both arrived, and Escape restored the previous state. The overlay revealed a brief first-cue crossfade. Next, include these checks in round 1 and fix it.
+## 03:16 · Two drags did nothing
 
-## 04:19 · Acceptance 1 started
-All 26 core tests passed in 18.68 seconds. The fresh running app also verified the process-only bind restriction. File panels and all the bad-input recovery paths have passed so far. Collecting first-run, editor, file, stress, transport, draw and physical key samples as separate contact sheets for review. Known issue is the moving cue label.
+I captured the menus, accessibility tree, timing sheet on a private pasteboard, editing controls, Help, close warning, empty window and loading state. Clicks reached the key and toolbar. Dragging an area and scrubbing the ruler both failed. Changing the event spacing and moving the window didn't help. I replaced the pointer surface with a native view and fixed two unknown accessibility roles. They now read AXSlider and AXImage. The drags still needed a retest.
 
-## 04:24 · Round 1 observed and reviewed
-The app logged 366 checks. The next launch opened and exported the independent copy through real macOS file panels. Verified 87 video frames and silence. Inspected every capture, recorded ten design issues and the no-instructions walk in ISSUES.md. The live gesture is fun but comparing exact timing was too hard. Redesign the ruler and retest, including time differences between two unequal-length movies. [First review](Documentation/Reviews/round-1).
+## 03:17 · Both drags worked
 
-## 04:26 · First redesign
-The ruler now identifies what it is measuring and can flip between a take and its source. Wrote a boundary test and a running interaction that freezes a replay, crosses to the short end and restores the initial time. Also separated the cue type from the spring, added a recording-only red indicator, strengthened guide tags, named Copy Timing and improved the drop, scale, no-motion and over-limit messages. Checking the rendered changes.
+In two runs, AppKit events moved a box and scrubbed the original. I added checks for key down, copy, editor, movement and playhead events. Only one of the system's two Full Screen entries was visible. The retest had no warnings or stderr output. I wanted clearer feedback while playing and a second clip from a real interface.
 
-## 04:31 · Gesture and native shortcuts
-The comparison study and its boundary and replay checks passed. The new immediate press is visible in the next key crop. The menu-item checks for Command-W, Command-Q with an unsaved take, Command-M and Command-H succeeded. The full-screen shortcut probe identified a system-modified menu item. Checking the actual menu with the audit window as receiver. Improved key capture scheduling under load. Prepared the first README and physical verification list.
+## 03:19 · Watching a chord
 
-## 04:31 · Native screen retest
-Using the real View menu confirmed Globe-F entered full screen and Control-Command-F exited. Title and geometry matched both states. The next run repeats the full walkthrough including the new comparison and key-release checks.
+The blue, orange and green traces advanced independently while S held still. I checked the matching guide lights, millisecond cues and the smaller drop and replay hints. In light mode the ruler uses darker colors. I was ready to try the second clip, the smallest and largest windows and the playback switches.
 
-## 04:33 · Acceptance 2
-The 27-test suite, including the new comparison test, passed in 39.48 s during a busy period. The live run passed the same-time menu, button, B shortcut, shorter-side hold and longer-side restoration. The observed shortcuts now go through the real full-screen menu and targeted copies of standard command items. Watching the remaining checks and measuring draw calls independently.
+## 03:24 · A real file copy
 
-## 04:38 · Round 2 observed and reviewed
-Reviewed all 116 captures plus the four panel host windows. Both native equivalents worked, the independent service export contained 87 video frames, and no measured frame was missing. One late display callback while the Mac was busy. The 10-part critique and independent first-use walkthrough are in ISSUES.md. Next, reproduce two suspected bugs, improve contrast and accessibility, and support starting from a Finder movie.
+I recorded a local copy of a test file from this project and verified the copy. The movie took 109 KiB. I inspected four frames. Keysplice found three areas in 0.242 s.
 
-## 04:40 · Stacked regions and keyboard regression
-Reproduced both suspected bugs in the running app. Captured the missing A tag and the S key still pressed 290 ms after release. Added position, edge and dense-layout tests, revised spoken descriptions, protected smaller cue text, fixed modifier handling and disabled the scrub cursor while recording. Rechecking those exact cases. Also changed the audit pasteboard writer to remain available during consumption.
+Shrinking the window first crashed the test, then exposed a bug. After I installed the content, NSHostingView reset the minimum to (0,0). The test now reports that instead of crashing. I wanted to set the minimum on the view, try the other demo and switch straight from original to take.
 
-## 04:44 · Crowded layout verified
-The two failing cases now pass. Checked both release modifiers, the four visible tags, spoken movie and key labels, idle and recording symbols, ruler, and comparison direction. All 30 tests passed in 11.39 s. File inputs passed through the second process with no errors for ordinary files. Next, add the direct movie opening path and test blocked and cold launch behavior.
+## 03:26 · The checkmark came first
+
+I played D, S, A and watched the green checkmark appear before the bar moved. Two clicks took me from the original to the replay. I reviewed ten captures including light, dark, minimum, large, Help and editing. A name wrapped and a guide was off. Both looked right on the retest. I turned to the Dock icon and the automated tests.
+
+## 03:29 · The Dock icon at 64 pixels
+
+I drew four icons and four variations and compared them at 340 and 64 px. I picked the dark recess in an ivory key, made the 1024 master and generated ten ICNS sizes. An NSWorkspace probe caught missing icon metadata. With that fixed, a clean launch showed the right icon. The ad hoc signature checked out and Release built without warnings. I still needed tests for geometry, motion, decoding, timing and export, then full runs to check CPU use and the controls.
+
+## 03:34 · Six failures, all in portrait
+
+I made small clips with known positions, movement and duration. Of the first 16 tests, only the portrait case failed, on six assertions. I compared the four colored corners independently, converted the display transform and added tile and motion tests. All 19 tests passed in 5.35 s, including those six assertions. Xcode's IDE runner couldn't read the project bundle here. I ran the same bundle directly with `xcrun xctest`. I still wanted to check the composite pixel by pixel and reopen the export.
+
+## 03:36 · Every pixel
+
+I checked what happens to waiting, simultaneous, restarted and held areas at every pixel. The file tests covered existing destinations, cancellation, bad input, silence and delivery of the timing sheet. A small rotated MP4 exposed a color matrix mismatch. After the fix, all 26 tests passed in 8.83 s. The Mac file panels and background window actions needed a separate pass.
+
+## 03:39 · The panels opened, but what did they select?
+
+I opened the standard Open and Export sheets with both buttons and shortcuts. Cancel kept the clip and take. The panels use NSRemoteView. I tried three ways to select a file and couldn't see a selected URL before dismissal. The test refused a Save path that appeared to be outside the project. I added another path check in the callbacks before trying OK. I also made a thumbnail tool for reviewing just the test windows.
+
+## 03:52 · Open and Save in macOS
+
+An existing Cua driver had Accessibility and display access. I used it only on the test windows. I selected the generated Transfer.mp4. Save initially showed a different folder than the one I'd requested. I stepped through the folder browser to the project's test folder, checking each choice, then verified the proposed URL and visible name before pressing Export.
+
+Keysplice decoded the result and the count matched. I confirmed 87 frames at 60 fps, 1536 × 576 and no audio with ffprobe, looked at the sheet and result captures and ended the Cua session. The remaining controls, stress tests and frame measurements needed to be repeatable over at least five rounds.
+
+## 03:54 · Idle and playback measurements
+
+The view drew 168/168 source frames, 110/110 take frames and 168/168 after five clip swaps. The 95th percentile callback interval was 16.69 ms. The display link stopped each time. Idle CPU measured 0.049, 0.073 and 0.052% of one core.
+
+Five warm reload pairs used 300.8, 305.2, 307.7, 303.5 and 302.9 MiB. After unloading, 235.7 MiB remained, including test and framework caches. I inspected [23 sampled frames](Documentation/Evidence/Playback.jpg). To see whether the app was holding on to tiles, I'd need to track a tile directly during the next window test.
+
+## 03:57 · Making the walkthrough repeatable
+
+The test can now find controls by name and run menu commands. I added box placement by relative position, role checks, private URL pasteboards and weak references to frames. Swift 6.4 warned about local weak variables that never changed, which stopped the build under warnings-as-errors. Two small objects now hold the weak references. I was still setting up the tests, so I left this run out of the round count.
+
+## 04:01 · Old cues under a new box
+
+The editor test moved and resized a box, dragged backwards, tried tiny and overlapping boxes, rejected a still area and checked undo, redo and automatic detection. Correcting how the test sent keys fixed Redo. When I opened all 9 editor captures I spotted old cues on the ruler after a box changed. I gave the draft its own reusable analysis and added checks. I also changed Help to match Shift and slash on the keyboard. Both needed a retest.
+
+## 04:06 · Export and recovery
+
+An empty ruler and a two-area manual layout both reflected edits immediately. I cancelled a write, watched progress, checked the silent movie's dimensions and duration, tried to overwrite it and recovered. I reviewed the drop target and 17 more file captures, including oversized, rotated, unreadable, variable-frame-rate and Unicode cases. The content stayed centered. I was still looking into a confirmation click in a background window and sandbox messages on drops. Rapid input, cancellation and sizing came next.
+
+## 04:11 · Testing the limits
+
+I held keys, checked repeat suppression, clicked 32 times quickly, ran past 128 taps and hit the ten-second limit. Background cancellation, simulated workspace sleep and wake and an in-process Reduce Motion override passed. I checked layouts from 730 × 578 to 1960 × 905 points and tried About, Zoom, Minimize, restore, Hide and a trip into and out of full screen. About showed an old icon. I'd try setting it explicitly.
+
+AXPress reached Discard. Drops from a second process left no extension errors on stderr. After five clip pairs the weak references to both edge tiles and the display surface cleared. I still had keyboard and pointer checks to do before counting a round.
+
+## 04:15 · Rehearsal
+
+The rehearsal finished with 363 checks and 67 window images. I counted all 168 source frames, 109 retimed frames and 168 warm frames at draw. Passing the icon to About fixed it. Discard worked through an external Accessibility press on the window, an internal AXPress and the new Command-D. Return and Escape kept the take.
+
+A separate AppKit and AVFoundation program reproduced the automatic connection, power statistics and libxpc messages on this Mac. The second pasteboard process cleared the stderr error, though file URL messages remained in the system log. Before the first full run I wanted to test without networking, capture key travel and repeat the handoff to the file service.
+
+## 04:18 · Offline with a key halfway up
+
+I verified Actions was still off in the private repo and pushed `c9b81f7`. A profile limited to the test process denied a local socket bind with EPERM. The Mac's network and system settings stayed as they were. The import tests passed, including the bad files.
+
+I looked at 21 images centered on the third key. Both taps registered when I interrupted the spring, and Escape brought the old state back. For a moment the first cue faded through the next one. I put that on the list for round 1.
+
+## 04:19 · Round 1 begins
+
+All 26 tests passed in 18.68 seconds. The running app confirmed the socket restriction. The panels and bad file recovery cases had passed so far. I was making separate sheets for the first launch, editor, files, stress tests, playback controls, movie frames and key travel. I knew to look for the moving cue label.
+
+## 04:24 · The first comparison was too hard
+
+In [round 1](Documentation/Reviews/round-1) the app logged 366 checks. A second launch opened and exported the separate copy study through the macOS panels. I checked for 87 video frames and silence. After looking through every capture, I wrote down ten design issues and a first-use walkthrough in ISSUES.md. Playing the keys was fun. Getting back to the same instant in both movies was hard. I wanted to try a new ruler with two movies of different lengths.
+
+## 04:26 · A ruler for comparing two frames
+
+The ruler now tells you whose timing you're looking at. You can flip between the take and the source. I wrote a boundary test and a window test that freezes playback, goes to the shorter end and gets back to the starting time. I separated the cue text from the spring, kept the red light for recording, brightened the letters, named Copy Timing and rewrote the messages for drops, scaling, still clips and files over the limit. I needed to see it all in the window.
+
+## 04:31 · Key presses and Mac shortcuts
+
+The timing comparison passed at the boundary and during replay. The next crop of the key showed the immediate press. The menu checks passed for Command-W, Command-Q with an unsaved take, Command-M and Command-H. AppKit had changed a full-screen item, so I needed to try the installed menu with the test window as its target. I also changed the key capture schedule under load and wrote the first README and hands-on checklist.
+
+## 04:31 · Two ways out of the window
+
+On the actual View menu, Globe-F entered full screen and Control-Command-F left it. The title and window size matched each state. I added the comparison and key release checks to the next walkthrough.
+
+## 04:33 · Round 2 begins
+
+All 27 tests passed in 39.48 s on a busy Mac. The button, menu and B shortcut kept the same time. I could hold at the end of the shorter clip and get back to the right place in the longer one. The shortcut tests use the installed full-screen menu and copies of standard command items aimed at the test window. I counted draws separately as the rest of the walkthrough ran.
+
+## 04:38 · Two suspicions after round 2
+
+I inspected 116 captures and four windows behind the panels. Both full-screen shortcuts worked. The separate file service test exported 87 video frames. One display callback ran late but every measured frame reached the view. The ten design notes and the first-use walkthrough are in ISSUES.md. I wanted to try a crowded layout and a key release with a modifier down. Contrast, spoken descriptions and opening a movie from Finder also needed work.
+
+## 04:40 · A disappeared and S stuck
+
+I got both failures in the running app. A vanished under another label and S was still down 290 ms after release. I added tests for placement, edges and crowded layouts. I revised the spoken descriptions, made the small cues easier to read, fixed modifier handling and removed the scrub cursor during recording. The pasteboard writer now stays alive until the test finishes reading. I ran the two failures again.
+
+## 04:44 · Four letters back in view
+
+Both modifier tests released the key and all four letters were visible. I checked the spoken movie and key labels, idle and recording symbols, ruler and direction of the comparison. All 30 tests passed in 11.39 s. Ordinary files from the second process left no errors. I could move on to opening a movie from Finder, both on a cold launch and with something in the way.
 
 ## 04:46 · Open With
-The native app cold-launched with Tests/Fixtures/Steps.mp4, reported four regions, showed the expected file, and exited. It is newly listed as a viewer and is not the MP4 default. A separate run passed unsaved take, active area draft, repeated open, multi-selection, guide and during-load behavior. The cached view image of a native NSAlert misses its material and button label. Check it through the window server before accepting.
 
-## 04:49 · Direct-open regressions complete
-Verified the sheet through the window server. A test-only read of an additional file inside Documents timed out in CoreMedia's open call. Rechecked with the document passed explicitly through LaunchServices and a separate bundled supersession test. Both passed. The ordinary offline run with both local fixtures passed too. No global permission changes. Next, extend checks for active dialogs, keyboard focus and breakpoint sizes, clean up the early probes, then run the third full round.
+I launched Keysplice with `Tests/Fixtures/Steps.mp4`. It showed the right file, found four areas and exited. Finder listed Keysplice as a viewer and kept the current MP4 default. A separate run covered an unsaved take, an open area edit, repeat requests, multiple files, the guide and loading. The cached picture of an NSAlert lost its background and button label. I needed to see the window server's version.
 
-## 04:52 · Breakpoint inspection
-At 815 pt Kinetic disappeared into an ellipsis while the smaller 814 pt window showed the whole name. Separated the return of the brand mark and the longer control labels. Added a width assertion and three more visual probes. Native guards during pending choices, dialogs and export passed. The focus ring appeared around the timeline, and arrows stepped as expected. Removed two early layout diagnostics superseded by named-control tests.
+## 04:49 · A file stalled in CoreMedia
 
-## 04:54 · Keyboard and modal confirmations
-The seven boundary widths, active key event dispatch and actual three native alert buttons passed in fresh processes. Captured a stale “Export in progress” after the status had already changed to success in the dimmed window. Next, change the wording to remain true throughout and inspect it on a real short export. Keep the application code and exercise code easy to navigate.
+I checked the sheet through the window server. Opening another test file in Documents timed out inside CoreMedia. I passed the document explicitly through LaunchServices and tested a second request with a bundled clip. Both passed. So did the offline run with both local fixtures. I left permissions alone. I still needed to check attached dialogs, keyboard focus and widths where labels change, and remove two early probes before round 3.
 
-## 04:55 · Acceptance 3
-Inspected the three real system alerts after the wording fix and confirmed the export by decoding it. Formatted Swift sources and described the local walkthrough and performance measures in QA/README.md. Release audit built without warnings. All 30 automated tests passed in 14.82 s. Starting the third full run on this build, including all seven header widths. The private remote was last checked at 5f7c71c with Actions disabled.
+## 04:52 · One point wider, one title shorter
 
-## 05:01 · Round 3 observed and reviewed
-All 433 live assertions passed, plus the second native panel launch, fresh 87-frame export and round trip. Opened all contact sheets. Both original passes lost one frame in a 29.6 ms callback. The take was complete. Logged 10 priorities, first-use observations and two harness concerns in ISSUES.md. Next, reproduce guide clicks and inspect display timing. Three complete rounds are archived. At least two full rounds remain.
+At 814 pt I could read “Kinetic”. At 815 pt I got an ellipsis. I brought the mark and the long button labels back at different widths, added a width check and took three more captures. Open requests during a pending decision, a dialog and an export all left the current work intact. I saw the focus ring on the ruler and stepped with the arrows. The named-control tests now cover what the two early layout probes did, so I removed them.
 
-## 05:03 · Two targeted reproductions
-In round-tags1 a pointer press directly on A went to the empty host. Added tests for all four letters, their hidden state, and a hover render. In a separate four-pass playback test the first movie missed frame 38 and the third missed frame 3. Both match late callbacks. The second had one late callback yet drew every frame. Test presentation time separately from event receipt time. Started the fixes for label targeting, portrait margins and the short progress bar.
+## 04:54 · An export finished under its own warning
 
-## 05:06 · Clock and controller retest
-The first guide-click test failed, the second hit each marked movement once and ignored clicks when hidden. Inspected the shared hover and actual pressed letter. All four display-clock runs drew 168/168 frames, including two runs with late callbacks. All 34 tests passed in 25.05 s. The core build is clean. Checking visible renderer progress and the timing sheet against the file-copy export, then retesting the input and editing states.
+Fresh processes passed the seven width checks, active key dispatch and all three native alert buttons. One window showed “Export in progress” over a dimmed success message. I wanted words that would stay true even if the export finished while I read them. A short export would let me check that.
 
-## 05:08 · File and editing retests
-Separate Release runs passed rendering, timing-copy, collision handling, unreadable and malformed input recovery, rapid editor commands and gestures. Opened the visible render progress, export, portrait, failed file and editor screenshots. The private repository is verified through 38a75e1. Next, clarify the developer handoff and cover Cancel by mouse on a long export before acceptance 4.
+## 04:55 · Round 3 begins
 
-## 05:09 · Export interruption
-The additional mouse click on Cancel stopped a nine-second take. No final or temporary file remained. Undo brought back the previous timing. The next attempt exposed a real AXProgressIndicator, exported, decoded, copied the timing including total frame count and withstood an attempted overwrite. Running core tests again before round 4.
+I checked the three system alerts with the new wording and decoded the export. I formatted the Swift files and documented the local walkthrough and measurements in QA/README.md. The Release audit built without warnings. All 30 tests passed in 14.82 s. The third run included all seven header widths. I last checked the private remote at `5f7c71c` with Actions off.
 
-## 05:10 · Acceptance 4
-All 34 tests passed in 16.43 s. Started the full offline process at 9b26ab7. In this run look at actual control positions across window sizes, accessibility, key and movie images, the new progress and failure states, source pacing, and the paired timing and MP4 outputs. No active known blocker.
+## 05:01 · One missing frame, twice
 
-## 05:15 · Round 4 review
-The offline pass completed 454 checks. Read the eight image sheets, the logs, and a closer view of the opening, small editor and guide. A separate Open and Save service run selected the generated project movie, wrote the requested filename inside its test folder, reopened it and checked all 87 frames. FFprobe confirmed one 60 fps video track. Added an example export and an independent decoder check. Reconstructed the expected pictures from the copied cue times and compared samples on every one of 117 frames. No discrepancy above a mean of 1.38 levels per region on a 0 to 255 scale. Next, isolate the writer diagnostic, inspect memory in a fresh process and improve precision and draft handling.
+All 433 window checks passed. A second launch through the system panels exported and reopened 87 frames. I looked at every contact sheet. Both runs of the original missed one frame during a 29.6 ms callback. The take drew every frame. I recorded 10 priorities, my first-use notes and two test issues in ISSUES.md. With three rounds archived and at least two to go, I tried clicking the guide letters and measuring the display clock directly.
 
-## 05:18 · Targeted checks
-In round-tags3 the S rectangle remained visible with G off. In round-editor5 Close ended the area editor and discarded a changed rectangle, as suspected. The minimum size with a take still showed all three captions. Comparing the focus log by its modification date caught a previously run test name. Used round-focus3 to confirm the new direct accessibility increment and decrement each moved one frame. Two writer runs logged a CoreMedia message within milliseconds of clicking Cancel. Added a minimal writer experiment for comparison. The first build of the draft guard rejected an optional window in the accessibility post. Unwrapped the window and rebuilding.
+## 05:03 · A click went to the background
 
-## 05:19 · Draft guard and hidden guides
-Both original failures passed after fixes. Checked the new dismissal message with a take at 730 pt, unchanged key feedback over a clean movie, cancellation of changed boxes, Done and Quit without a take. A standalone writer experiment reproduced -12780 between cancelWriting entry and return using only an empty buffer. The normal 600-frame control had no such diagnostic. The export guard is being tested through temporary file removal.
+In round-tags1 a press right on A landed in the empty host. I added tests for each letter, hidden guides and hover. I started adjusting the click targets, portrait margins and placement around the short progress bar.
 
-## 05:20 · Export guard retest
-Round-writer9 passed with the new interruption guard. Verified the cancellation acknowledgement by eye, the absence of a partial file, the retry's decoded duration and collision protection. Added the independent AVAssetWriter experiment and a filtered log. Next, connect exact cue navigation to the visible and copied frame number.
+In four separate playback runs the first missed frame 38 and the third missed frame 3. Both had late callbacks. The second also had a late callback and still drew every frame. I wanted to test presentation time separately from the time an event arrived.
 
-## 05:22 · Keyboard precision
-Added previous and next cue menu items and Option arrows for distinct start times. Added a zero-based readout, shorter timing sheet table and help rows. The first instrumented comparison raised AXUnknown for the readout. Changed its role, added a value assertion, and launched the retest. Playback and editor shortcuts will be checked again before the fifth walkthrough.
+## 05:06 · The second try hit every letter
 
-## 05:23 · Precision retest
-Round-compare7 passed. Both menu shortcuts matched, the cue readout showed A and F together at frame 20, and the time element returned AXStaticText with an explicit frame zero. Jumping, comparing, stepping, playing from the top and interrupting with an earlier cue all passed. Checking the editor, widths, help and updated test bundle.
+After the first failure, each letter played its area exactly once. Hidden letters ignored clicks. I checked the shared highlight and pressed letter. All four display clock tests drew 168/168 frames, including the two with late callbacks. The core built cleanly and all 34 tests passed in 25.05 s. I turned to the progress indicator, File Copy's timing sheet, file errors and area edits.
 
-## 05:24 · Acceptance 5
-35/35 tests passed in 25.14 s. The editor and size passes succeeded, including the full guide in the smallest window. All internal Markdown links and the physical checks list matched. Starting the fifth complete offline walkthrough. Verify the new timing sheet against a fresh three-key export, review every contact sheet and repeat the macOS panel exercise.
+## 05:08 · Files and edits
 
-## 05:25 · Fifth walkthrough in progress
-Private main verified through 0ae7110 with Actions still disabled. Checked the small caption colors against the shell. The first version of the cue label used the bar colors, leaving the dark red and the light yellow and green below a 4.5 to 1 target. Prepare a palette regression test and use separate inks for those letters. The fifth run has reached its macOS window checks.
+In separate Release runs I exported a take, copied its timing and tried an existing destination, unreadable and malformed inputs, rapid editor commands and gestures. I opened the progress, export, portrait, failed file and editor captures. The private repo matched through `38a75e1`. Before round 4 I wanted to make the timing sheet easier to use in a bug report and try the Cancel button on a long export.
 
-## 05:29 · Round 5 reviewed
-Inspected 96 windows, 46 sequence images, all logs and the four panel hosts. 490 checks passed. The additional native panels confirmed the exact project location for Open and Save. Verified 87 silent frames. The current three-key sample from round 5 contains 116 frames and the new table. Its independent comparison passed. A new palette test failed on three small caption combinations, then passed after the lettering change. Next, make the practical example visible on arrival, check narrow and full-screen surfaces, retest the colors and run another full pass.
+## 05:09 · Cancel during a long export
 
-## 05:30 · Visibility refinements
-Added direct demo switching to the title bar, revised menu wording, separate playback values for accessibility, visual-change help and a narrower comparison hint. Added a full-screen alignment check, a four-digit coordinate check and tests for switching demos with a take in progress. Running targeted builds before the next full acceptance.
+Clicking Cancel stopped a nine-second take. I found neither a finished movie nor a temporary file. Undo restored the previous timing. On the next try I found an AXProgressIndicator, exported and decoded the movie, copied the timing with its total frame count and tried to overwrite the file. Keysplice refused. I ran the core tests again.
 
-## 05:31 · Narrow and full-screen retests
-Round-compare8, round-editor8, round-screen4 and round-writer10 passed. Checked the stopped time, cancellation symbol, four-digit positions, full-screen margin, and live finish hint by eye. An inactive mouse click on the destructive action in the demo switch did not activate it. Running a separate scoped confirmation with the window active. No user files involved.
+## 05:10 · Round 4 begins
 
-## 05:32 · Active-window discard verified
-The app and target window reported active and key. A pointer click on Discard Take worked and switched examples. All nine widths passed and the light cue went to frame 36. The test avoids changing macOS first-mouse behavior. Next, run the complete test bundle and sixth acceptance walkthrough from this build.
+All 34 tests passed in 16.43 s. I started the offline walkthrough at `9b26ab7`. I wanted to check the controls at different widths, their accessibility values, key and movie frames, progress and error messages, source pacing and the match between the sheet and the MP4. Nothing was blocking the run.
 
-## 05:32 · Acceptance 6
-36/36 tests passed in 11.43 s. The server's Git ref matches 556bcde, the repository is private, Actions are off, run count zero. The commits API initially returned the previous ref right after pushing. Confirmed with ls-remote. Started the sixth offline walkthrough, sheet collection and independent movie check.
+## 05:15 · Checking the export against the timing sheet
 
-## 05:33 · Clean build preparation
-The sixth instrumented run has passed the basic, comparison, editor and file stages. Its independent movie check will use the actual three starts from the run. A clean local clone at 556bcde is queued after the display measurement so the compiler does not affect frame pacing. It will build the uninstrumented application for the production gallery.
+The offline run passed 454 checks. I read the logs and eight image sheets and took a closer look at the first window, narrow editor and guide. In a separate Open and Save run I selected the generated movie, saved it under the requested name in its test folder and checked all 87 frames after reopening it. ffprobe found one 60 fps video track.
 
-## 05:35 · Sixth walkthrough
-519 checks passed. Compared 103 windows, 23 actual key poses and 23 movie samples. 445/445 frame indices reached AppKit draw with no late display callbacks. The largest draw gap measured 25.50 ms. Measured 0.047% and 0.062% of one CPU in the last two idle samples. The warmed pair footprint changed by 2.4 MiB. Both release checks passed. The independent reader checked 117 frames of the latest export. The clean clone at 556bcde built Release without warnings and passed local code signature and movie comparisons. Completing the sixth separate file-service run and release gallery.
+I added an example and a separate decoder check. I used the copied cue times to work out what the picture should look like on all 117 frames. No area had a mean difference above 1.38 on a scale of 0 to 255. The next questions were where the writer message came from, how much memory a fresh process used, how to land on a frame and how to keep an unfinished edit.
 
-## 05:36 · Native service and critique complete
-The sixth service run saved a silent 87-frame H.264 movie and reopened it. Confirmed the project folder, filename and stream with a separate reader. Completed the ten-part design review and first-use walkthrough. The sixth pass found no new functional or visual blocker. Next, launch the normal app from the clean checkout to verify the production window and gather the final screenshots.
+## 05:18 · Two more failures
 
-## 05:43 · Production captures
-Launched the actual arm64 Release at its exact path in the clean checkout. Captured its active window in graphite, then relaunched with a process-local light appearance. Both quits succeeded. Verified an A and F chord on frame 8, both versions on frame 21, and File Copy with the same timing as the 116-frame sample. Captured the held F key and keyboard edits to S. The screenshot and key-post preflights on the local helper returned true without a settings change. First attempt at an optional movie of that one window failed in graphics initialization in the separate helper. Initializing AppKit there and checking the second attempt.
+In round-tags3 I could still see the S box with G off. In round-editor5, Close discarded a box I'd just changed. All three captions did fit at minimum size with a take. I caught an old focus log by its date and reran the test as round-focus3. Both direct accessibility actions moved the picture by one frame.
 
-## 05:46 · Production gallery
-Reviewed all 14 window screenshots and the 24-frame contact sheet for the silent demonstration. Both the before and after pairs have matching frame clocks. Verified the 960-frame constant-rate local preview by full decode. Quit the production process with Command-Q. Linked the gallery, export and test results from the README. Next, verify the tracked documents and build, test, package and launch again from a clean checkout.
+Two writer tests logged a CoreMedia message within milliseconds of Cancel. I made a small writer experiment to compare. The first build that protected the draft wouldn't compile because the accessibility announcement needed a window. I unwrapped the optional and rebuilt.
 
-## 05:47 · Packaged release
-Clean clone f7cd31e built Release and passed 36/36 tests in 8.9 s of test time. Both builds were warning-free. Git status stayed clean. The local bundle passed strict signature verification before and after ZIP extraction. The archive test and recursive comparison passed. Checked the rendered NSWorkspace icon. Launched dist/Keysplice.app, confirmed four areas, played a chord and compared frame 22. Reset and quit. Verified 116 frames with the independent decoder. GitHub private main matched, Actions off with zero runs.
+## 05:19 · Keeping an edit and hiding a guide
 
-## 05:48 · Reopen and final delivery audit
-Reopened the sample MP4 from macOS in the packaged app. Three fresh regions. Option-Right advanced from D on frame 0 to S on 29 to A on 61. Retimed it again, compared frame 51 in the real window and quit. [Receipt and screenshots](Documentation/Verification/README.md). No new app issue. README includes the outstanding physical checks. The only changes since the clean build are this documentation and evidence. The last build, test, package and launch with the receipt included are logged beside the local app in dist/VERIFY.txt so the commit being checked stays unchanged.
+Both failures passed on the retest. I checked the new message at 730 pt with a take, hovered over a clean movie and saw the key light up. I tried Cancel after changing boxes, then Done and Quit without a take.
 
-## 2026-12-26 07:41 UTC · Public release preflight
-Prepared a release branch from 06d0f2a, the stable app. Read the current [T3 Code README](https://github.com/pingdotgg/t3code#readme) for structure. Reviewed all seven remote branches, 71 commits, 610 file objects and the PR text and comments. The two pattern hits were the system DetachedSignatures path and a Retina filename. Reviewed OCR and contact sheets for 93 stills and representative frames of all 15 videos, including archived versions, plus the local silent walkthrough. The audio-only fixture is a quarter second. No personal recording or credential surfaced. The owner account can administer this repository. No workflows or runs. No Developer ID Application identity is available. Next build a universal Mac release, generate release art and document the source build and signing status. No visibility change yet.
+The separate writer logged -12780 between entering and returning from cancelWriting with just an empty buffer. The 600-frame control didn't. I needed to check what happened if I tried to quit before the temporary file was gone.
+
+## 05:20 · Quitting during cleanup
+
+Round-writer9 passed. I saw the cancellation message and checked that no partial movie remained. I decoded the next export to check its duration and tried saving over it. The original stayed intact. I added the AVAssetWriter experiment and its filtered log. I wanted the next keyboard jump to land on the exact frame in the timing sheet.
+
+## 05:22 · Jumping between taps
+
+I added previous and next cue commands and Option arrows for distinct starts. The clock now counts frames from zero. I shortened the timing table and added the commands to Help. The first comparison test reported AXUnknown for the clock. I fixed its role, added a check for the value and started a retest. Playback and editor shortcuts still needed another look before round 5.
+
+## 05:23 · Two keys on frame 20
+
+Round-compare7 passed. Both menu shortcuts landed where I expected. The clock showed A and F together at frame 20 and reported AXStaticText with an explicit frame zero. I jumped, compared, stepped, played from the beginning and interrupted playback with an earlier cue. The remaining checks covered editing, widths, Help and the updated tests.
+
+## 05:24 · Round 5 begins
+
+All 35 tests passed in 25.14 s. The editor and sizing checks passed, including the full guide in the smallest window. I checked the internal Markdown links and made sure the hands-on checklist matched the README. I started the fifth offline walkthrough with a fresh three-key export to compare to the sheet, a gallery to inspect and the system file panels to repeat.
+
+## 05:25 · Three letters below the contrast target
+
+Private main matched `0ae7110` with Actions off. The fifth run had reached the Mac window checks. I measured the small cue letters against the case. They used the bar colors, which put red in dark mode and yellow and green in light mode below 4.5 to 1. I wanted a test for those combinations and separate colors for the type.
+
+## 05:29 · The 116-frame example
+
+I reviewed 96 windows, 46 sequence images, the logs and four windows behind the panels. All 490 checks passed. In the extra panel run I confirmed the project folder for both Open and Save and checked 87 silent frames. The three-key example came from this round. Its 116 frames matched the new table in the independent check.
+
+The color test failed on the three combinations I'd measured. It passed after I changed the letters. I wanted one more full pass to see the new colors, put File Copy where people could find it and check the narrowest window and full screen.
+
+## 05:30 · Both demos in the title bar
+
+I put a switch in the title bar, renamed menu items, gave playback controls their own spoken values, explained the motion traces and shortened the comparison hint. The new tests check full-screen alignment, a four-digit coordinate and switching demos partway through a take. I tried those cases on their own first.
+
+## 05:31 · An inactive window ignored Discard
+
+Round-compare8, round-editor8, round-screen4 and round-writer10 passed. I looked at the stopped clock, cancellation symbol, four-digit positions, full-screen margin and live Finish hint. I couldn't discard the test take by clicking in an inactive window. I set up a separate run with just the test window active and no personal files.
+
+## 05:32 · Discard in the active window
+
+I checked that the app was active and the window was key before clicking Discard Take. It worked and switched demos. All nine widths passed and the light appearance showed the cue at frame 36. I left macOS's first-click behavior alone and prepared the full tests and sixth walkthrough.
+
+## 05:32 · Round 6 begins
+
+All 36 tests passed in 11.43 s. The commits API briefly showed the previous commit after the push. I confirmed `556bcde` with ls-remote. The repo was private with Actions off and zero runs. I started the sixth offline walkthrough, contact sheets and independent movie check.
+
+## 05:33 · Keeping the compiler out of the measurement
+
+The sixth run had passed the basic, comparison, editor and file checks. I planned to give the independent reader the three starts from this take. I queued a clean local clone of `556bcde` after the display tests so the compiler wouldn't compete with playback. That build would give me the regular app for the gallery.
+
+## 05:35 · All 445 frames
+
+The sixth run passed 519 checks. I compared 103 windows, 23 key positions and 23 movie samples. All 445/445 frames reached AppKit draw. No display callback ran late and the longest gap between draws was 25.50 ms. The last two idle samples used 0.047% and 0.062% of one core. Warm memory use changed by 2.4 MiB across the pairs. Both release checks passed.
+
+The independent reader checked 117 frames. The clean clone of `556bcde` built Release without warnings, and its local signature and movies checked out. I still had the sixth file service test and the gallery to finish.
+
+## 05:36 · Last panel run and design review
+
+The sixth panel run saved and reopened an 87-frame silent H.264 movie. I checked the project folder and filename and used a separate reader to confirm the stream. I finished the ten design checks and the first-use walkthrough. I found no new bug or visual issue worth changing. I could now launch the regular app from the clean checkout for screenshots.
+
+## 05:43 · Capturing the Release window
+
+I launched the arm64 Release build at its exact path and captured its window in graphite. I quit and relaunched with light mode set only for that process. Both quits worked. I checked the A and F chord on frame 8, both versions on frame 21 and File Copy at the same times as the 116-frame sample. I also captured a held F and keyboard edits to S.
+
+The local helper already had access to take screenshots and post keys. I changed no settings. The separate recorder failed to start its graphics system on my first attempt to film that window. I initialized AppKit in the helper and tried again.
+
+## 05:46 · Gallery and preview
+
+I looked at all 14 screenshots and the 24-frame sheet for the silent preview. Both pairs of comparison shots showed matching clocks. I decoded the whole 960-frame constant-rate preview, quit the app with Command-Q and linked the gallery, export and tests from the README. I still wanted one clean build, test, packaging and launch with the tracked documents in place.
+
+## 05:47 · Opening the packaged copy
+
+A clean clone at `f7cd31e` built Release. All 36 tests passed in 8.9 s. Neither build printed warnings and Git stayed clean. The local app passed strict signature checks before and after ZIP extraction. The archive test and recursive comparison passed too. I checked the icon through NSWorkspace, launched `dist/Keysplice.app`, found four areas, played a chord and compared frame 22. I reset the take and quit. The independent decoder checked 116 frames. Private main matched with Actions off and zero runs.
+
+## 05:48 · Playing the export again
+
+I opened the sample MP4 from macOS in the packaged app. It found three areas from scratch. Option-Right took me from D at frame 0 to S at 29 to A at 61. I changed the timing again, compared frame 51 in the window and quit. I found no new issue. The README lists the hands-on checks that remain.
+
+Only documentation and [verification screenshots](Documentation/Verification/README.md) had changed since the clean build. I kept the final build, test, packaging and launch log beside the app in `dist/VERIFY.txt` so the commit under test wouldn't change.
+
+## 2026-12-26 07:41 UTC · Before making the repo public
+
+I branched from `06d0f2a` and read the [T3 Code README](https://github.com/pingdotgg/t3code#readme) for a sense of how much to put on the front page. I reviewed seven remote branches, 71 commits, 610 file objects, pull requests and comments. Two matches in the text scan turned out to be the system DetachedSignatures path and a Retina filename.
+
+I checked the OCR and contact sheets for 93 stills and sampled all 15 videos, including older versions, plus the local silent walkthrough. The audio-only fixture lasts a quarter second. I found no personal recording or credential. The owner account had admin access. The repo was still private with no workflows or runs. I couldn't find a Developer ID Application identity. My plan was a universal build, release artwork and instructions for building locally that explained the signature.
 
 ## 07:44 · Artwork and signing
-Generated and inspected the two matching Four Keys illustrations. Encoded the public versions as WebP without embedded metadata. Drew a four-stroke mark, two monochrome variants and custom Keysplice lettering in Swift. Rendered transparent PNGs and inspected the outlines. The first universal Xcode build passed both architecture and signature checks with no compiler warnings. The command-line-only route exposed a missing SwiftUI macro. Two direct attribute variants failed. An explicit property wrapper and a type alias both type-checked. Retesting the alias with the full app. Next assemble the public gallery, disk image and clean checkout.
 
-## 07:52 · Universal app and local builds
-Updated the public version to 1.0.0. The standalone Swift 6.4.4 toolchain compiled the release with explicit state storage and no Xcode project build. It launched with four movements, switched to File Copy and back. The Xcode release produced both slices and a hardened ad hoc signature. All 36 tests and 519 UI checks passed. Recorded one late callback and the launch probe timeout in ISSUES.md. Strict local byte checks rejected the first image. Enabled Xcode stripping for public builds, verified zero home paths in the new image and launched the extracted copy. Next inspect Finder presentation, finish the guide and repeat from a clean checkout.
+I generated and inspected two Four Keys illustrations and saved the public copies as WebP without embedded metadata. I drew a four-stroke mark, two single-color versions and custom Keysplice lettering in Swift. I rendered transparent PNGs to check the outlines.
 
-## 07:55 · Installer and public documentation
-The compressed image passed read-only mounting, hash verification, signature checks, binary comparison and launch with both examples. Inspected the real Finder window twice and corrected its bottom text. Added 1× and 2× installation art, a link preview, a four-second WebP from the release video, plus gallery links and a field-tested guide. Moved the extended shortcut reference out of the README. Added a disclosure about the signing status, a local source route and a minimal problem report form. No workflow was added. Next render the repository page, validate the links and build from a clean checkout.
+The first universal Xcode build passed both architecture and signature checks without warnings. The Command Line Tools alone couldn't find a SwiftUI macro. Two variations on the attribute failed. An explicit property wrapper and a type alias both type-checked. I wanted to try the alias in the whole app before finishing the gallery, disk image and clean build.
 
-## 08:00 · Clean release candidate
+## 07:52 · Two ways to build 1.0.0
 
-Cloned `07be431` with no build products or hard links. Built both architectures with two jobs. The stripped executable contained no home or compiler paths. Verified the signature and launch, switched demos twice, mounted the compressed disk read-only and repeated those checks on an extracted copy. Inspected the final Finder window. Verified all 22 artwork kit entries against their source files and staged the app, disk, checksum, preview and kit under `dist/1.0.0`. Parsed GitHub’s rendered README at widths of 390, 820 and 990 pixels. All images loaded, the page fit each viewport, and both appearances and the still preview were selected as expected.
+I set the public version to 1.0.0. With explicit state storage I could build it using Swift 6.4.4 alone. I launched the app, saw four movements, switched to File Copy and came back. Xcode produced both architectures with a hardened ad hoc signature. All 36 tests and 519 window checks passed. I recorded one late callback and a launch probe timeout in ISSUES.md.
 
-The unit suite passed all 36 tests. Rechecked all seven remote heads, pull request text, review comments, release notes and the release branch for private data. The scanner matched only system references, guard strings and image size suffixes. Actions remained disabled with zero runs. Next, finish the isolated UI suite, verify standalone and translated launches, then publish and download the exact verified files. Developer ID and physical hardware checks remain open.
+The first disk image failed the raw byte check. I enabled stripping in Xcode, checked that the new image contained zero home paths and launched the extracted app. I still had to open the installer in Finder, finish the guide and rebuild from a clean checkout.
 
-## 08:03 · Verification before publication
+## 07:55 · Finder clipped the last line
 
-The clean checkout passed 519 UI checks with IP access blocked. Inspected all eight contact sheets covering 103 window states, 23 movie frames and 23 key samples. The first playback displayed 168/168 frames with one 29.64 ms callback, the recorded take 108/108, and the warmed run 168/168 with no late callbacks. The final idle sample used 0.078% of one core. No compiler warnings appeared. The independent Command Line Tools build launched and switched demos in both directions. So did the Intel slice isolated from the signed release, running under Rosetta. This leaves physical Intel validation open.
+The compressed image mounted read-only. I checked the hash, signature and binary, then launched both demos. I opened the Finder window twice to catch and fix the clipped text. I added 1× and 2× installer art, a link preview, a four-second WebP from the release movie and links to the gallery. I moved the long shortcut list into the guide and added a signing note, a local build command and a short problem report form. I left workflows out. I wanted to see the rendered repo page, check the links and build from a clean checkout.
 
-Updated the project description and topics. The source for v1.0.0 is the tested commit `07be431`. Only this progress log has moved since. Next, verify the four release downloads in the private repository, change its visibility and test anonymous access. No workflows or license have been added.
+## 08:00 · A clean release candidate
 
-## 08:04 · GitHub release prepared
+I cloned `07be431` without hard links or build products and built both architectures with two jobs. The stripped executable had no home or compiler paths. I checked the signature, launched the app and switched demos twice. I repeated the checks on a copy extracted from the read-only mount and looked at the final Finder window. All 22 artwork kit entries matched the source files. I put the app, disk image, checksum, preview and kit in `dist/1.0.0`.
 
-Pushed main and the annotated v1.0.0 tag together. Published the [release](https://github.com/whyyagswhy/Keysplice/releases/tag/v1.0.0) while access was still private. Downloaded all four files both from the draft and from the published release. Sizes, digests and file contents matched the tested copies. The disk image passed the checksum, mounted read-only and contained the expected Finder layout and signed universal app. The extracted app matched the build and switched demos twice. GitHub Actions remained off.
+I checked GitHub's rendering at 390, 820 and 990 pixels. All the images loaded and the page fit at each width. I checked both appearances and the still preview. All 36 tests passed.
 
-The custom link card is in the [artwork collection](Design/Brand/README.md) and ZIP. The browser had no authenticated GitHub settings session and the connected repository tools have no setting for a custom social image. Keep GitHub’s default preview. Next, change visibility and test the public links and downloads without credentials.
+I reviewed the seven remote heads, pull request descriptions, review comments, release notes and release branch again. Only system references, path checks and image size suffixes triggered the scan. Actions was off with zero runs. The remaining steps were the isolated window tests, standalone and translated launches and a comparison of the downloads. Developer ID and the hardware checks were still open.
 
-## 08:07 · Public release verified
+## 08:03 · Last checks before publication
 
-[Keysplice](https://github.com/whyyagswhy/Keysplice) is public. A signed-out visit showed the custom wordmark, preview and comparison images. Followed the download link to [1.0.0](https://github.com/whyyagswhy/Keysplice/releases/tag/v1.0.0) and checked the tagged build instructions. Downloaded all eight README image sources and confirmed their types and contents. The gallery, guide, artwork, prompts and performance study loaded publicly.
+The clean checkout passed 519 window checks with IP access blocked. I looked at all eight sheets covering 103 window states, 23 movie frames and 23 key samples. The view drew 168/168 original frames with one 29.64 ms callback, 108/108 take frames and 168/168 warm frames with no late callback on that last run. The final idle sample used 0.078% of one core. Neither build printed warnings.
 
-A fresh anonymous clone built with the standalone Apple Command Line Tools, launched and played both examples. All 233 entries from the tagged GitHub source ZIP matched the tested checkout and the scripts retained executable permissions. The four public release downloads matched byte for byte. The downloaded image verified, mounted read-only and produced the same app. The extracted copy opened Kinetic, switched to File Copy and returned to Kinetic. This command-line download and local launch did not test Gatekeeper on another Mac.
+I switched demos in both directions in the standalone Command Line Tools build and the Intel slice of the signed release under Rosetta. I still haven't tried a physical Intel Mac. I updated the repo description and topics. The source for v1.0.0 is `07be431`. Only this log had changed since the test. I planned to check all four downloads in private, make the repo public and try again signed out. I added no workflows or license.
 
-GitHub Actions remained disabled with zero runs. The five performance proposals are still separate, open and mergeable. The distribution and hardware limits are in the [release guide](Documentation/Release.md) and [README](README.md).
+## 08:04 · Checking the downloads in private
+
+I pushed main and the annotated v1.0.0 tag together and published the [release](https://github.com/whyyagswhy/Keysplice/releases/tag/v1.0.0) while the repo was private. I downloaded all four files from the draft and again from the published release. Sizes, digests and contents matched the tested copies. The disk image passed its checksum, mounted read-only and opened with the expected Finder layout. The extracted universal app matched the signed build and switched demos twice. Actions stayed off.
+
+The custom link card is in the [artwork collection](Design/Brand/README.md) and ZIP. The browser was signed out of GitHub settings and the connected tools couldn't set a social image. I kept GitHub's default preview and moved on to the public links and downloads.
+
+## 08:07 · Opening the public repo signed out
+
+[Keysplice](https://github.com/whyyagswhy/Keysplice) is public. Signed out, I saw the wordmark, preview and comparison images. I followed the [1.0.0 download link](https://github.com/whyyagswhy/Keysplice/releases/tag/v1.0.0), checked the tagged build instructions and downloaded all eight README image sources to check their types and contents. The gallery, guide, artwork, prompts and performance study all opened.
+
+I built an anonymous clone with Apple's Command Line Tools, launched it and played both examples. All 233 entries in the tagged source ZIP matched the checkout and the scripts kept their executable permissions. The four public downloads matched byte for byte. I checked the disk image and mounted it read-only. The extracted app opened Kinetic, switched to File Copy and came back. This command-line download and launch on the build Mac left Gatekeeper on a second Mac untested.
+
+Actions was still off with zero runs. All five performance proposals were open and mergeable. The [release guide](Documentation/Release.md) and [README](README.md) explain the distribution and hardware limits.
 
 ## 08:13 · Editorial pass, 26 December 2026
 
@@ -272,3 +387,7 @@ The screenshot gallery now tells you where to look in each pair of frames. The t
 ## 08:24 · Design and research
 
 I checked the seven-point key press and 180 ms return against the view code. The design notes now explain why I picked Console and how the two demos differ. A comparison with the published files found the same 42 numbered ideas, 172 web searches and 11 Product Hunt lookups. All the original research links and both illustration prompts are still there. Next are the issue and progress logs.
+
+## 08:34 · What the old bug reports caught
+
+I rewrote the six walkthroughs and the build log, keeping the timestamps, evidence links and issue numbers. R2.17 caught a regression in my draft. An alert could say an export was still running after it finished. I changed the words and had the test leave that alert open until the movie finished writing. I also hit a test name that waits for a manual click. I documented it and used an unattended name. All 36 tests and 519 window checks passed, and I read the revised alerts in the captures. Next I'll check the command-line messages and the public performance notes.

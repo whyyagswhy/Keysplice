@@ -32,7 +32,9 @@ Keysplice captures its own views without screen recording permission. Some title
 
 ## Run just one part
 
-Replace `round-local` in the second command with one of these names. Only use the contact sheet command after a full run.
+For the full unattended run, stick with `round-local`. The runner looks for keywords anywhere in the name. A name containing `-alert` or `-dialogs` makes it wait for someone to click OK, even if it starts with `round-local`.
+
+For a shorter test, replace `round-local` in the second command with one of these names. Only use the contact sheet command after a full run.
 
 | Run | What to look at |
 | --- | --- |

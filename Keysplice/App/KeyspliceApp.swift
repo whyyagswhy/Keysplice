@@ -90,14 +90,14 @@ final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 alert.messageText = "Finish editing areas first"
                 alert.informativeText = "Choose Done or Cancel in Areas, then try opening the clip again."
             } else if deck.exporting {
-                alert.messageText = "Your take is still exporting"
-                alert.informativeText = "Open the clip again when the export finishes."
+                alert.messageText = "Couldn’t open the clip during export"
+                alert.informativeText = "Try opening the clip again after the export finishes."
             } else if deck.pending != nil {
                 alert.messageText = "You have an unsaved take"
                 alert.informativeText = "Choose Keep Take or Discard Take, then open the new clip again."
             } else {
-                alert.messageText = "Another dialog is open"
-                alert.informativeText = "Close the dialog, then try opening the clip again."
+                alert.messageText = "A file dialog was open"
+                alert.informativeText = "Try opening the clip again once the dialog closes."
             }
             alert.addButton(withTitle: "OK")
             busyAlert = alert

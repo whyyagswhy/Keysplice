@@ -89,7 +89,7 @@ extension Audit {
         app.application(NSApp, open: [fixture("Steps")])
         try expect(deck.clip == nil && app.busyAlert != nil, "dialog keeps priority")
         open.cancel(nil)
-        try await dismissBusy("Another dialog is open", shotName: "23a-busy")
+        try await dismissBusy("A file dialog was open", shotName: "23a-busy")
         try expect(deck.clip == nil && deck.available, "cancel empty open")
         try await click("Try the Demo", settle: 40)
         if deck.loading {
@@ -183,9 +183,11 @@ extension Audit {
         try expect(deck.exporting && progress?.role == "AXProgressIndicator", "visible rendering progress")
         try snapshot("28-rendering")
         app.application(NSApp, open: [fixture("Steps")])
-        try await dismissBusy("Your take is still exporting", shotName: "28a-busy")
-        try expect(deck.state == state && deck.clip?.name == "Delivery", "export rejects Finder replacement")
+        // The export can finish while the alert is still up. Read it in that state.
         for _ in 0..<300 where deck.exporting { try await pause(60) }
+        try expect(!deck.exporting && deck.state == state && deck.clip?.name == "Delivery",
+                   "the original take finished exporting while Finder waited")
+        try await dismissBusy("Couldn’t open the clip during export", shotName: "28a-busy")
         try expect(deck.ready && !deck.hasUnsavedTake && deck.exported == state, "successful export")
         try await shot("29-exported")
         let proof = try await Decoder.read(file)
