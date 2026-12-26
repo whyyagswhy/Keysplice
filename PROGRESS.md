@@ -443,3 +443,7 @@ Twelve passes through four movies finished with the stage and the last tile gone
 ## 19:45 UTC · Checking the size of the playback gain
 
 I reran both demos six more times per build. With eight runs on each side the whole-app CPU difference for playing File Copy fell from 42% to 3%. Replaying the take used 9% more. I kept all [210 rows](QA/Hunt/partial-windows.csv) and will check the take compositor separately. I also checked that the ranking rejects missing, repeated, zero, negative and nonnumeric samples as well as a mistyped ratio.
+
+## 19:51 UTC · Checking replay separately
+
+The isolated take test didn't reproduce the extra CPU cost for File Copy in the window. All 1,300 complete image buffers matched. I saved the [six timing pairs for each movie](QA/Hunt/take-direct.csv) with the window results. The longer memory check is still running.

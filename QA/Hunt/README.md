@@ -113,3 +113,5 @@ QA/Hunt/pair.sh 2c13be4 e4972f0 lifetime "${demos[@]}" "$clips"/{holds,dense}.mp
 ```
 
 The runs above used A, B, B, A order. I repeated `take` and `source` three times with just the two demos. The rows ending in `-1` and `-3` used B, A, A, B order. The rows ending in `-2` used A, B, B, A. To reverse the order in the commands, swap the two commits and switch the labels when you read the results. Use all eight values per build to get the demo medians.
+
+For the [separate take timings](take-direct.csv), run `QA/measure-takes.sh 2c13be4 "$clips/holds.mp4" "$clips/dense.mp4"` from the new painter branch. It adds the two bundled demos. Each pair times the full take on the calling thread and measures elapsed time. The [take test](../TakeProbe.md) excludes the first pass and compares every pixel outside the timer.

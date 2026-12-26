@@ -336,3 +336,5 @@ The [measurements](10WH.md) separate time in the controller, drawing and the ent
 
 * Stepping forwards and backwards in File Copy kept unpacking unchanged tiles. Copying the last good picture and replacing the changed tiles brought main-thread CPU per step from 1,880 to 97 µs. A clip made of random noise is a poor case for reuse. In that test the painter falls back to unpacking the full image and used up to 3% more CPU.
 * The first draft of the memory check failed to compile with warnings treated as errors. Swift warned about two local weak variables. I moved them onto a small object that observes the view and a tile without holding either one alive.
+
+* The File Copy take went from 523 to 570 ms of process CPU in the window. Timing just the take painter gave 66.9 and 61.2 ms on the calling thread. The pictures matched. I couldn't reproduce the increase in the painter itself, so I left the slower result in the report.
