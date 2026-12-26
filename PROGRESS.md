@@ -7,3 +7,6 @@ Started in an empty project directory. Initialized a separate local Git reposito
 
 ## 02:18 · Preflight complete
 Web search returned the requested [Skydive repository](https://github.com/PallavAg/skydive-mac-cli) and usage page. No external agent or account needed. The referenced scour-the-web file was absent from the local skill folders. Used its archived skill text from the skill lookup for discovery and source checks. A Swift 6 AppKit probe compiled, signed locally, launched with open and exited. One attached screen. A real NSButton received a window-local down/up pair and Return through NSApplication's event queue (2/2). Opened the [780 × 384 capture](Research/Preflight/Window.png) from the running window and confirmed its count. This avoids global automation or screen permissions. The first Swift pass needed explicit Swift 6 main actor semantics. Next, generate ideas and search for equivalents.
+
+## 02:21 · Divergence
+[42 raw ideas and six hypotheses](Research/Ideas.md) recorded before the market scan. Next, search for behavior, tools and substitutes, keeping an auditable log. Known constraint is a single physical display.
