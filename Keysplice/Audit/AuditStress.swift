@@ -135,6 +135,16 @@ extension Audit {
         escape()
         try await resize(1080,710)
         try snapshot("57-light")
+        for w in [789,790,815,899,900,939,940] {
+            try await resize(CGFloat(w),586)
+            let label = try target("Kinetic")
+            try expect(label.frame.width >= 40, "demo title readable at \(w) pt")
+            let buttons = nodes().filter { $0.role=="AXButton" && !$0.frame.isEmpty }
+            let safe = CGRect(x:-1,y:-1,width:CGFloat(w)+2,height:588)
+            try expect(buttons.allSatisfy { safe.contains($0.frame) },"button bounds at \(w) pt")
+            try snapshot("57-\(w)")
+        }
+        try await resize(1080,710)
         key("f",3)
         try await pause(130)
         key("s",1)

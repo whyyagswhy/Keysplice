@@ -3,11 +3,12 @@ import SwiftUI
 struct Header: View {
     let deck: Deck
     let palette: Finish
-    let compact: Bool
+    let width: CGFloat
+    private var compact: Bool { width < 900 }
 
     var body: some View {
         HStack(spacing: 10) {
-            if !compact { Mark() }
+            if width >= 790 { Mark() }
             Text("Keysplice")
                 .font(.system(size: 21, weight: .bold)).tracking(-0.6).fixedSize()
             if let clip = deck.clip {

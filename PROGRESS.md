@@ -127,3 +127,9 @@ The native app cold-launched with Tests/Fixtures/Steps.mp4, reported four region
 
 ## 04:49 · Direct-open regressions complete
 Verified the sheet through the window server. A test-only read of an additional file inside Documents timed out in CoreMedia's open call. Rechecked with the document passed explicitly through LaunchServices and a separate bundled supersession test. Both passed. The ordinary offline run with both local fixtures passed too. No global permission changes. Next, extend checks for active dialogs, keyboard focus and breakpoint sizes, clean up the early probes, then run the third full round.
+
+## 04:52 · Breakpoint inspection
+At 815 pt Kinetic disappeared into an ellipsis while the smaller 814 pt window showed the whole name. Separated the return of the brand mark and the longer control labels. Added a width assertion and three more visual probes. Native guards during pending choices, dialogs and export passed. The focus ring appeared around the timeline, and arrows stepped as expected. Removed two early layout diagnostics superseded by named-control tests.
+
+## 04:54 · Keyboard and modal confirmations
+The seven boundary widths, active key event dispatch and actual three native alert buttons passed in fresh processes. Captured a stale “Export in progress” after the status had already changed to success in the dimmed window. Next, change the wording to remain true throughout and inspect it on a real short export. Keep the application code and exercise code easy to navigate.

@@ -23,6 +23,15 @@ extension Audit {
         try await ready()
         try expect(deck.clip?.name == "Kinetic" && deck.areas.count == 4 && !deck.hasTake,"fresh launch")
         try snapshot("01-first")
+        if mode.contains("-dialogs") {
+            try await closeStudy()
+            try await exportStudy()
+            try Data("Three native alerts confirmed. Export decoded and checked.".utf8)
+                .write(to:root.appendingPathComponent("verified.txt"), options:.withoutOverwriting)
+            return
+        }
+        if mode.contains("-sizing") { try await layoutRound(); return }
+        if mode.contains("-focus") { try await focusStudy(); return }
         if mode.contains("-direct") { try await directStudy(); return }
         if mode.contains("-tricky") { try await trickyStudy();return }
         if mode.contains("-native") {
@@ -64,6 +73,7 @@ extension Audit {
         }
         if mode.contains("-editor") { try await editorStudy(); return }
         if !mode.contains("-files") {
+            try await focusStudy()
             try await performanceStudy()
             try await editorStudy()
         }

@@ -10,65 +10,52 @@ extension Audit {
         try await pause(240)
     }
 
+    func focusStudy() async throws {
+        trace("keyboard navigation")
+        let saved = window.firstResponder
+        var receivedFocus = false
+        for i in 0..<4 {
+            if i==3 { window.selectPreviousKeyView(nil) }
+            else { window.selectNextKeyView(nil) }
+            try await pause(90)
+            print("FOCUS", i, String(describing:window.firstResponder.map { type(of:$0) }))
+            if window.firstResponder is NSView { receivedFocus = true }
+            if i==0 { try snapshot("01a-tab") }
+        }
+        try expect(receivedFocus,"keyboard can reach a SwiftUI control")
+        arrow(124)
+        try expect(deck.head.frame==1,"focused frame step")
+        arrow(123)
+        try expect(deck.head.frame==0,"focused frame back")
+        window.makeFirstResponder(saved ?? window)
+        try await pause(100)
+
+        func throughApplication(_ down: Bool, repeating: Bool = false) throws {
+            guard let event = NSEvent.keyEvent(with: down ? .keyDown : .keyUp,
+                        location:.zero, modifierFlags:[],timestamp:ProcessInfo.processInfo.systemUptime,
+                        windowNumber:window.windowNumber,context:nil,characters:"s",
+                        charactersIgnoringModifiers:"s",isARepeat:repeating,keyCode:1)
+                else { throw CheckFailure("create event for NSApplication") }
+            NSApp.sendEvent(event)
+        }
+        try throughApplication(true)
+        try await pause(165)
+        try expect(deck.pressed.contains(1),"key held via application event dispatch")
+        for _ in 0..<7 { try throughApplication(true,repeating:true) }
+        try expect(deck.take.hits.count == 1 && deck.take.hits.first?.area == 1,"repeat suppression at app level")
+        try throughApplication(false)
+        try await pause(150)
+        try expect(deck.pressed.isEmpty,"key released via application event dispatch")
+        escape()
+        try expect(!deck.hasTake && deck.activity == .idle,"clean after application key release")
+        try await pause(100)
+    }
+
     func ready() async throws {
         for _ in 0..<450 where deck.loading { try await pause(80) }
         if let issue = deck.problem { throw CheckFailure("Open failed. " + issue) }
         try expect(deck.ready, "opened \(deck.clip?.name ?? "?")")
         try await pause(160)
-    }
-
-    func layoutStudy() async throws {
-        try await pause(200)
-        print("minimum",window.minSize)
-        try expect(window.minSize.width >= 730 && window.minSize.height >= 526, "minimum window enforced")
-        try await resize(window.minSize.width,window.minSize.height)
-        try snapshot("01-tiny")
-        let children = window.contentView?.accessibilityChildren() ?? []
-        let title = children.compactMap { $0 as? NSAccessibilityElement }.first { element in
-            element.accessibilityFrame().midX - window.frame.minX < 173
-        }
-        if let title { try expect(title.accessibilityFrame().height < 40, "app title fits one line") }
-        dumpUI(window.contentView!)
-        try menuCommand(.edit)
-        try await pause(180)
-        try snapshot("02-tiny-editor")
-        dumpUI(window.contentView!)
-        key("\u{1b}",53)
-        try menuCommand(.help)
-        try await pause(220)
-        try snapshot("03-tiny-help")
-        key("\r",36)
-        try await resize(1080,710)
-        try expect(shortcut("2",19), "Delivery shortcut")
-        try await ready()
-        try expect(deck.clip?.name == "Delivery" && deck.areas.count == 3, "found three interface movements")
-        try snapshot("04-start")
-        key("d",2)
-        try await pause(330)
-        try snapshot("05-confirm-first")
-        key("s",1)
-        try await pause(470)
-        try snapshot("06-progress")
-        key("a")
-        try await pause(300)
-        key(" ",49)
-        try await pause(90)
-        try snapshot("07-done")
-        try expect(deck.take.hits.map(\.area) == [2,1,0], "reversed interface cues")
-        try await mouse(837,470)
-        try expect(deck.activity == .original, "Original")
-        try await mouse(929,470)
-        try expect(deck.activity == .replay, "Take while original plays")
-        key(" ",49)
-        window.appearance = NSAppearance(named: .aqua)
-        try await resize(730,526)
-        try snapshot("08-tiny-light")
-        try await resize(1498,884)
-        try snapshot("09-large")
-        key("r",15)
-        try menuCommand(.demo)
-        try await ready()
-        try snapshot("10-large")
     }
 }
 #endif

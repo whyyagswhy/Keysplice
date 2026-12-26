@@ -11,7 +11,7 @@ struct Console: View {
             let edge = min(32, max(18, proxy.size.width * 0.024))
             let keys = min(164, max(107, proxy.size.height * 0.194))
             VStack(spacing: 0) {
-                Header(deck: deck, palette: palette, compact: proxy.size.width < 815)
+                Header(deck: deck, palette: palette, width: proxy.size.width)
                 ZStack {
                     if let clip = deck.clip, deck.editor != nil {
                         AreaEditor(deck: deck, clip: clip)

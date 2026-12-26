@@ -85,14 +85,6 @@ import AppKit
             try await panels()
             return
         }
-        if root.lastPathComponent.hasPrefix("layout-") {
-            try await layoutStudy()
-            return
-        }
-        if root.lastPathComponent.hasPrefix("controls-") {
-            try await controlStudy()
-            return
-        }
         try await pause(400)
         try snapshot("01-stage")
         key("d",2)

@@ -3,6 +3,23 @@ import AppKit
 import AVFoundation
 
 extension Audit {
+    func dismissBusy(_ title: String, shotName: String) async throws {
+        for _ in 0..<50 where app.busyAlert?.window.isVisible != true { try await pause(60) }
+        try await pause(360)
+        guard let busy = app.busyAlert, busy.window.isVisible, let ok = busy.buttons.first else {
+            throw CheckFailure("missing “" + title + "”")
+        }
+        try expect(busy.messageText == title && ok.title == "OK" && ok.isEnabled, title)
+        try snapshot(shotName,of:busy.window)
+        if root.lastPathComponent.contains("-dialogs") {
+            for _ in 0..<650 where app.busyAlert != nil { try await pause(100) }
+        } else {
+            ok.performClick(nil)
+        }
+        try await waitForDismissal()
+        try expect(app.busyAlert == nil,"busy guard released")
+    }
+
     func closeStudy() async throws {
         trace("help and replacement")
         try menuCommand(.help)
@@ -23,6 +40,9 @@ extension Audit {
         try menuCommand(.closeClip)
         try await shot("22-discard")
         try expect(deck.pending != nil,"pending clip close")
+        app.application(NSApp,open:[fixture("Steps")])
+        try await dismissBusy("Choose what to do with this take",shotName:"22a-busy")
+        try expect(deck.pending != nil && deck.state == state,"queued choice preserved")
         try await click("Keep Take")
         try expect(deck.state==state && deck.ready,"keep take")
         try expect(shortcut("w",13,flags:[.command,.shift]),"close clip shortcut")
@@ -63,8 +83,10 @@ extension Audit {
         }
         try await click("Open Clip…",settle:180)
         let open = try await sheet()
+        app.application(NSApp,open:[fixture("Steps")])
+        try expect(deck.clip == nil && app.busyAlert != nil,"dialog keeps priority")
         open.cancel(nil)
-        try await waitForDismissal()
+        try await dismissBusy("A file dialog was open",shotName:"23a-busy")
         try expect(deck.clip == nil && deck.available,"cancel empty open")
         try await click("Try the Demo",settle:40)
         if deck.loading {
@@ -119,7 +141,10 @@ extension Audit {
         try expect(!FileManager.default.fileExists(atPath:cancel.path) && deck.state==state && !deck.exporting,
                    "cancel leaves no partial output")
         deck.writeTake(to:file)
+        app.application(NSApp, open:[fixture("Steps")])
         try await shot("28-rendering",wait:30)
+        try await dismissBusy("Export in progress",shotName:"28a-busy")
+        try expect(deck.state == state && deck.clip?.name == "Delivery","export rejects Finder replacement")
         for _ in 0..<300 where deck.exporting { try await pause(60) }
         try expect(deck.ready && !deck.hasUnsavedTake && deck.exported==state,"successful export")
         try await shot("29-exported")
