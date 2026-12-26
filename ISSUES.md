@@ -116,3 +116,30 @@ D is the first thing I want to press. The stack moves as expected. I hit A and F
 * R1.12. Testing the installed Exit Full Screen item with Control-Command-F in a detached NSMenu failed even though the menu action worked and its title switched correctly. AppKit had installed a visible Globe-F item and a hidden Control-Command-F item. A small probe showed a function key modifier is only supported on a system-provided menu item. Test both with the original menu and a bound window.
 
 * R1.12 resolved. Using the installed View menu with the test window as receiver, the visible Globe-F equivalent entered a 1512 × 949 full-screen Space. The hidden Control-Command-F equivalent left it and restored 1080 × 710. The Exit title was visible between the two actions.
+
+## Round 2 · Fit and comparison
+
+[381 checks](Documentation/Reviews/round-2/Checks.txt) · [Window and motion sheets](Documentation/Reviews/round-2)
+
+All 27 tests passed. A clean app launch rejected the network bind, survived the full stress run and exited through Quit. The next process accepted Transfer.mp4 from Open, then wrote and decoded a silent 87-frame MP4 through Save. The shortcut to go to a folder did not reach the service in background delivery. Used the AX file browser, checking the displayed folder at every step. The separate service test again wrote only into its own Panel folder.
+
+Reviewed 70 windows, 23 key positions, 23 movement frames and the second process's four host images. [07a and 07b](Documentation/Reviews/round-2/Console.jpg) show exactly 0.617 s in both pictures with different poses. 07c retains the way back to 2.700 s. The key now moves on the first press sample with no overlapping cue, returns before a retrigger and settles after it. The standby keyboard, size limit, singular instruction, solid drop surface, higher-contrast guide letters, visible Copy Timing action, Scaled label, no-motion suggestion and exact 800 MB error all appeared. R1.1 through R1.12 passed those retests.
+
+168/168, 109/109 and 168/168 distinct draws. One 29.63 ms display callback on the cold original, none late on replay or warm original. 95th percentile 16.69 ms or better. Idle 0.035–0.057% of one core. Five swaps settled to 516.5–518.7 MiB physical and ended 2 MiB higher than the first. Both probes and the stage released. The framework messages from H10 continued, including opaque CoreMedia entries. The short-lived provider still produced eight pairs of file URL errors in the unified log. A small second-process experiment kept the provider alive through consumption, then the same four reads had no logged errors. Integrate and check.
+
+### Designer review, in priority order
+
+1. R2.1. The guide layout aligns a row by its lowest member. A tall movement beside two stacked ones can drag both letters to the same point. Reproduce it visually.
+2. R2.2. The idle Space symbol looks like an accidental horizontal rule, particularly in the [tall window](Documentation/Reviews/round-2/Windows.jpg).
+3. R2.3. A pressed key tints its small gray cue. In the four-key capture the cue needs more contrast against pale gold.
+4. R2.4. “Held” can mean a physical key or a region that never plays. Use distinct language for an omitted region.
+5. R2.5. No spoken element in the first accessibility tree describes the movie. Key values identify timings but do not locate the movement.
+6. R2.6. In live recording the ruler advertises scrubbing and shows the double-ended cursor even though dragging is ignored.
+7. R2.7. The comparison target is small and “B to switch back” does not say which picture comes next.
+8. R2.8. Success and failure feedback both use the same check mark. A failed copy should say so visually too.
+9. R2.9. I can see how to drop a clip into the window. I cannot use a movie as the starting point by opening it with Keysplice in Finder. That is a gap in a Mac file tool.
+10. R2.10. In testing fast combinations, consider the transition from a bare key to a Command shortcut. The modifier filter is ahead of key release. Test whether the light actually sticks.
+
+### First opening from a file
+
+The demo teaches the keys. The first useful thing I want to do with my own file is open it directly from Finder. In the app, the stronger tags make a portrait change easy to find. At first I read “Held” as a hint to keep a key down. I can match the two pictures now, though the two-way arrow deserves a larger target and a more specific hint.

@@ -109,3 +109,9 @@ The comparison study and its boundary and replay checks passed. The new immediat
 
 ## 04:31 · Native screen retest
 Using the real View menu confirmed Globe-F entered full screen and Control-Command-F exited. Title and geometry matched both states. The next run repeats the full walkthrough including the new comparison and key-release checks.
+
+## 04:33 · Acceptance 2
+The 27-test suite, including the new comparison test, passed in 39.48 s during a busy period. The live run passed the same-time menu, button, B shortcut, shorter-side hold and longer-side restoration. The observed shortcuts now go through the real full-screen menu and targeted copies of standard command items. Watching the remaining checks and measuring draw calls independently.
+
+## 04:38 · Round 2 observed and reviewed
+Reviewed all 116 captures plus the four panel host windows. Both native equivalents worked, the independent service export contained 87 video frames, and no measured frame was missing. One late display callback while the Mac was busy. The 10-part critique and independent first-use walkthrough are in ISSUES.md. Next, reproduce two suspected bugs, improve contrast and accessibility, and support starting from a Finder movie.
