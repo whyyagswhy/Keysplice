@@ -1,0 +1,514 @@
+Keysplice  round-4
+Checks  454
+Window captures  88
+Movie samples  23
+Key samples  23
+MEMORY settled physical=391.5 MiB resident=255.5 MiB
+IDLE initial percentOfOneCore=1.291 duration=1.65
+PLAY source percentOfOneCore=38.60 duration=2.834
+PACING source frames=168/168 ticks=170 late=0 tickMedian=16.67 tick95=16.68 tickMax=17.03 draw95=18.85 drawMax=32.35
+MEMORY postSource physical=517.5 MiB resident=347.0 MiB
+PLAY take percentOfOneCore=36.04 duration=1.850
+GAPS take missing [] late tick ["56=29.65"]
+PACING take frames=109/109 ticks=110 late=1 tickMedian=16.67 tick95=16.70 tickMax=29.65 draw95=19.56 drawMax=26.94
+IDLE postPlayback percentOfOneCore=0.045 duration=1.67
+MEMORY postTake physical=430.0 MiB resident=267.6 MiB
+MEMORY pair0 physical=475.0 MiB resident=328.0 MiB
+MEMORY pair1 physical=472.8 MiB resident=332.5 MiB
+MEMORY pair2 physical=475.1 MiB resident=334.4 MiB
+MEMORY pair3 physical=472.9 MiB resident=334.5 MiB
+MEMORY pair4 physical=472.9 MiB resident=334.1 MiB
+GROWTH afterWarmup=-2.2 fromFresh=81.4 MiB
+PLAY warmed percentOfOneCore=35.06 duration=2.813
+PACING warmed frames=168/168 ticks=169 late=0 tickMedian=16.67 tick95=16.68 tickMax=16.97 draw95=18.17 drawMax=19.91
+IDLE final percentOfOneCore=0.217 duration=1.65
+MEMORY unloaded physical=406.1 MiB resident=335.2 MiB
+PASS
+
+OK local test port refused with offline profile
+OK opened Kinetic
+OK fresh launch
+• keyboard navigation
+OK keyboard can reach a SwiftUI control
+OK focused frame step
+OK focused frame back
+OK key held via application event dispatch
+OK repeat suppression at app level
+OK key released via application event dispatch
+OK clean after application key release
+• instruments
+OK 4 accessible keys
+OK adjustable time
+OK no unnamed roles
+OK named movie
+OK position described
+OK validation about
+OK validation open
+OK validation demo
+OK validation delivery
+OK validation export
+OK validation closeClip
+OK validation undo
+OK validation redo
+OK validation copy
+OK validation edit
+OK validation source
+OK validation play
+OK validation reset
+OK validation keyA
+OK validation keyS
+OK validation keyD
+OK validation keyF
+OK validation guides
+OK validation compare
+OK validation help
+OK empty take guard
+OK click enabled Original
+OK source button
+OK click enabled Original
+OK source stop
+OK O starts playback
+OK space pauses original
+OK enabled Play Original
+OK enabled Stop Original
+OK scrub to 55 percent
+OK arrow frame steps
+OK G hides guides
+OK enabled Show Key Guides
+OK guides menu
+OK click enabled Play movement D
+OK keycap down
+OK click enabled Finish
+OK finish keeps the sequence
+OK click enabled Take
+OK take button
+OK click enabled Take
+OK take pauses
+OK scrub take
+• compare
+OK matched original
+OK click enabled Compare at current time
+OK matched take
+OK enabled Compare at Current Time
+OK scrub sets a new time
+OK shorter side holds its last picture
+OK restored long clock
+OK arrow releases comparison
+OK freeze during replay
+OK identical aligned take
+OK click enabled Original
+OK click enabled Take
+OK source to replay switch
+OK click enabled Copy timing sheet
+OK copied actual timing
+OK enabled Copy Timing Sheet
+shortcut c true
+OK copy shortcut
+OK same cue sheet
+OK click enabled Reset
+OK reset click
+shortcut z true
+OK undo shortcut
+OK undo recovered last take
+shortcut z true
+OK redo shortcut
+OK redo reset
+OK enabled Undo
+OK undo menu
+OK enabled Redo
+OK redo menu
+OK stage click
+OK escape removes live attempt
+OK enabled Play Movement D
+OK enabled Play Movement F
+OK enabled Play Movement A
+OK enabled Play Movement S
+OK enabled Finish Take
+OK four key menu cues
+OK enabled Play Take
+OK play menu
+OK enabled Reset Take
+OK reset menu
+OK R clears
+OK space plays without take
+OK escape exits playback
+shortcut z true
+OK undo live
+OK live undo discards only current
+• editor
+OK click enabled Areas
+OK editor button
+OK click enabled Select area F
+OK select F
+OK click enabled Select area A
+OK click enabled Select area D
+OK click enabled Select area S
+OK select by buttons
+OK move and resize with arrows
+OK click enabled Cancel
+OK cancelling retains take
+shortcut r true
+OK edit shortcut
+OK click enabled Remove
+OK remove
+OK click enabled Add
+OK add
+OK delete
+OK keyboard add
+OK click enabled Clear All
+OK clear areas
+OK empty areas not committed
+OK reject tiny box
+OK draw quiet region
+OK click enabled Done
+OK motionless area stays editable
+OK click enabled Clear All
+OK draw A
+OK overlap rejected
+OK draw backwards
+OK resize corner
+OK move A
+OK live score for two areas
+OK click enabled Done
+OK new mapping clears take
+OK enabled Undo
+OK undo area change restores take
+OK enabled Redo
+OK redo mapping
+OK enabled Adjust Areas…
+OK click enabled Auto Detect
+OK redetect and commit with Return
+OK enabled Adjust Areas…
+OK escape cancels editing
+• help and replacement
+OK enabled How to Play
+OK click enabled Got It
+OK close guide button
+shortcut / true
+OK how to play shortcut
+OK guide shown
+OK guide return
+OK enabled How to Play
+OK enabled Close Clip
+OK pending clip close
+OK Choose what to do with this take
+OK sheet dismissed
+OK busy guard released
+OK queued choice preserved
+OK click enabled Keep Take
+OK keep take
+shortcut w true
+OK close clip shortcut
+OK return is safe in discard
+OK enabled Open Delivery Demo
+OK cancel replacement
+OK keyboard Close Window
+OK guard window close
+OK keyboard Quit Keysplice
+OK guard app quit
+OK enabled Open Delivery Demo
+OK accessibility press Discard Take
+OK opened Delivery
+OK AX discard and replace
+OK enabled Close Clip
+OK explicit discard shortcut
+OK discard cleared clip
+OK empty disables undo
+OK empty disables redo
+OK empty disables reset
+OK empty disables copy
+OK empty disables guides
+OK empty disables keyA
+OK empty disables edit
+OK empty disables play
+OK empty disables export
+OK click enabled Open Clip…
+• Panel NSOpenPanel attached=true visible=true
+OK dialog keeps priority
+OK A file dialog was open
+OK sheet dismissed
+OK busy guard released
+OK cancel empty open
+OK click enabled Try the Demo
+OK click enabled Cancel
+OK cancel demo
+shortcut 1 true
+OK kinetic demo shortcut
+OK opened Kinetic
+OK reload example
+OK enabled Open Delivery Demo
+OK opened Delivery
+OK file copy example
+OK file copy in reverse
+• output
+OK click enabled Export
+• Panel NSSavePanel attached=true visible=true
+OK export presents save panel
+OK sheet dismissed
+OK cancel save
+shortcut e true
+OK export shortcut
+• Panel NSSavePanel attached=true visible=true
+OK sheet dismissed
+OK enabled Export Take…
+• Panel NSSavePanel attached=true visible=true
+OK sheet dismissed
+OK writer launched
+OK protect unfinished export
+OK cancel leaves no partial output
+OK long render setup
+OK long export in progress
+OK click enabled Cancel
+OK cancel button leaves no partial movie
+OK render intermediates removed
+OK restore short performance after cancelling
+OK visible rendering progress
+OK Couldn’t open during export
+OK sheet dismissed
+OK busy guard released
+OK export rejects Finder replacement
+OK successful export
+OK decode result, size, silence
+OK copied timing matches the exported take
+OK existing destination error
+OK original remains identical
+OK click enabled Dismiss
+OK dismiss export error
+OK enabled Close Clip
+OK export permits safe close
+• input and malformed recordings
+OK file URLs on isolated board
+OK show drop target
+OK accept a file board
+OK opened Steps
+OK independent 2 by 2 recording
+OK file URLs on isolated board
+OK reject multi-file drop
+OK multi-drop leaves current clip
+OK file URLs on isolated board
+OK accepts drop
+OK dropped Still.mp4
+OK reader returned
+OK no motion
+OK click enabled Draw Areas
+OK click enabled Auto Detect
+OK manual for still
+OK click enabled Cancel
+OK click enabled Open Another Clip…
+• Panel NSOpenPanel attached=true visible=true
+OK sheet dismissed
+OK file URLs on isolated board
+OK accepts drop
+OK dropped Portrait.mp4
+OK reader returned
+OK portrait orientation
+OK file URLs on isolated board
+OK accepts drop
+OK dropped Cinema.mp4
+OK reader returned
+OK 4K scaled
+OK original coordinates retained
+OK file URLs on isolated board
+OK accepts drop
+OK dropped Sparse.mp4
+OK reader returned
+OK variable-frame-rate gap fill
+OK made a new unreadable local fixture
+OK file URLs on isolated board
+OK accepts drop
+OK dropped Long.mp4
+OK reader returned
+OK friendly error tooLong
+OK failed file named in the error
+OK recover after tooLong
+OK file URLs on isolated board
+OK accepts drop
+OK dropped Single.mp4
+OK reader returned
+OK friendly error tooShort
+OK failed file named in the error
+OK recover after tooShort
+OK file URLs on isolated board
+OK accepts drop
+OK dropped Silence.mp4
+OK reader returned
+OK friendly error noVideo
+OK failed file named in the error
+OK recover after noVideo
+OK file URLs on isolated board
+OK accepts drop
+OK dropped Wide.mp4
+OK reader returned
+OK friendly error unusableSize
+OK failed file named in the error
+OK recover after unusableSize
+OK file URLs on isolated board
+OK accepts drop
+OK dropped corrupt.mp4
+OK reader returned
+OK friendly error unreadable
+OK failed file named in the error
+OK recover after unreadable
+OK file URLs on isolated board
+OK accepts drop
+OK dropped too-big.mp4
+OK reader returned
+OK friendly error fileLimit
+OK failed file named in the error
+OK recover after fileLimit
+OK file URLs on isolated board
+OK accepts drop
+OK dropped unreadable.mov
+OK reader returned
+OK friendly error cannotRead
+OK failed file named in the error
+OK click enabled Dismiss
+OK recover after cannotRead
+OK file URLs on isolated board
+OK accepts drop
+OK dropped unsupported.jpg
+OK reader returned
+OK friendly error unsupported
+OK failed file named in the error
+OK recover after unsupported
+OK file URLs on isolated board
+OK accepts drop
+OK dropped Release Candidate 13 · どうぞ 🎚️ Long Long Long Long Long Long Long Long Long Long Long Long Long Long Long Long Long Long Long Long Long Long Long Final.mov
+OK reader returned
+OK long Unicode file
+OK enabled Open Clip…
+• Panel NSOpenPanel attached=true visible=true
+OK sheet dismissed
+shortcut o true
+OK open shortcut
+• Panel NSOpenPanel attached=true visible=true
+OK sheet dismissed
+shortcut 2 true
+OK interface shortcut
+OK opened Delivery
+OK interface shortcut result
+OK enabled Open Kinetic Demo
+OK opened Kinetic
+OK return to demo
+• Finder, Dock and open documents
+OK Finder respects an unsaved performance
+OK cancel keeps exact performance
+OK enabled Adjust Areas…
+OK single busy sheet
+OK actionable busy alert
+OK sheet dismissed
+OK opening a movie preserves uncommitted work
+OK direct multi-file guard
+OK enabled How to Play
+OK opened Steps
+OK direct file from guide
+OK opened Portrait
+OK last request wins while loading
+OK opened Kinetic
+• clicking guide letters
+OK tap guide A
+OK tap guide S
+OK tap guide D
+OK tap guide F
+OK hidden guide is inert
+• crowded guides and modifier release
+OK four staggered blocks
+OK Command held at letter release
+OK Control held at letter release
+OK interrupted take abandoned
+• stress
+OK opened Kinetic
+OK held key never autorepeats
+OK release after hold
+OK 32 rapid click events
+OK 128 bounded taps
+OK overflow starts fresh take
+OK escape preserves full take
+OK undo entire full take
+OK last partial frame wraps to fresh take
+OK previous ten seconds intact
+OK rapid abort
+OK process-local sleep stops live take
+OK process-local wake releases keys
+OK click enabled Reset
+OK key-window loss clears latch
+OK cancelled tasks cannot install later
+OK motion preference
+• layouts
+OK tiny window constrained
+OK one-line title
+OK click enabled Areas
+OK click enabled Cancel
+OK enabled How to Play
+OK demo title readable at 789 pt
+OK button bounds at 789 pt
+OK demo title readable at 790 pt
+OK button bounds at 790 pt
+OK demo title readable at 815 pt
+OK button bounds at 815 pt
+OK demo title readable at 899 pt
+OK button bounds at 899 pt
+OK demo title readable at 900 pt
+OK button bounds at 900 pt
+OK demo title readable at 939 pt
+OK button bounds at 939 pt
+OK demo title readable at 940 pt
+OK button bounds at 940 pt
+OK click enabled Reset
+OK reset after geometry changes
+• key travel
+OK interrupt and retrigger
+OK spring released on its own
+OK clean release
+• app and window commands
+OK enabled About Keysplice
+OK close about
+OK native Zoom
+OK zoom
+OK native Zoom
+OK zoom back
+OK keyboard Minimize
+OK minimize
+OK restore
+OK keyboard Hide Keysplice
+OK hide
+OK unhide
+• native full screen
+OK exit menu label
+OK exit full screen
+OK Control-Command-F binding
+OK Globe-F binding
+OK opened Kinetic
+OK display link stopped initial
+OK playback ends source
+OK last frame source
+OK captured sequence source
+OK five cues recorded
+OK playback ends take
+OK last frame take
+OK captured sequence take
+OK display link stopped postPlayback
+OK opened Delivery
+OK Delivery restored
+OK opened Kinetic
+OK Kinetic restored
+OK opened Delivery
+OK Delivery restored
+OK opened Kinetic
+OK Kinetic restored
+OK opened Delivery
+OK Delivery restored
+OK opened Kinetic
+OK Kinetic restored
+OK opened Delivery
+OK Delivery restored
+OK opened Kinetic
+OK Kinetic restored
+OK opened Delivery
+OK Delivery restored
+OK opened Kinetic
+OK Kinetic restored
+OK playback ends warmed
+OK last frame warmed
+OK display link stopped final
+OK released output and clip tiles

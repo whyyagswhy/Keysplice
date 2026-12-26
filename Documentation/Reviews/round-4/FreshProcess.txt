@@ -1,0 +1,21 @@
+MEMORY settled physical=230.7 MiB resident=228.7 MiB
+IDLE initial percentOfOneCore=0.053 duration=1.68
+PLAY source percentOfOneCore=28.64 duration=2.830
+PACING source frames=168/168 ticks=169 late=0 tickMedian=16.67 tick95=16.68 tickMax=16.71 draw95=18.04 drawMax=23.44
+MEMORY postSource physical=311.6 MiB resident=293.0 MiB
+PLAY take percentOfOneCore=25.63 duration=1.852
+PACING take frames=110/110 ticks=111 late=0 tickMedian=16.67 tick95=16.68 tickMax=16.73 draw95=17.95 drawMax=19.47
+IDLE postPlayback percentOfOneCore=0.072 duration=1.60
+MEMORY postTake physical=240.4 MiB resident=296.7 MiB
+MEMORY pair0 physical=309.7 MiB resident=309.5 MiB
+MEMORY pair1 physical=314.0 MiB resident=296.8 MiB
+MEMORY pair2 physical=311.3 MiB resident=279.2 MiB
+MEMORY pair3 physical=314.3 MiB resident=259.8 MiB
+MEMORY pair4 physical=316.6 MiB resident=260.2 MiB
+GROWTH afterWarmup=6.8 fromFresh=85.9 MiB
+PLAY warmed percentOfOneCore=30.36 duration=2.823
+PACING warmed frames=168/168 ticks=169 late=0 tickMedian=16.67 tick95=16.69 tickMax=17.14 draw95=18.54 drawMax=34.15
+IDLE final percentOfOneCore=0.112 duration=1.61
+MEMORY unloaded physical=96.5 MiB resident=230.6 MiB
+OK released output and clip tiles
+PASS

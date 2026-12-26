@@ -151,3 +151,9 @@ Separate Release runs passed rendering, timing-copy, collision handling, unreada
 
 ## 05:09 · Export interruption
 The additional mouse click on Cancel stopped a nine-second take. No final or temporary file remained. Undo brought back the previous timing. The next attempt exposed a real AXProgressIndicator, exported, decoded, copied the timing including total frame count and withstood an attempted overwrite. Running core tests again before round 4.
+
+## 05:10 · Acceptance 4
+All 34 tests passed in 16.43 s. Started the full offline process at 9b26ab7. In this run look at actual control positions across window sizes, accessibility, key and movie images, the new progress and failure states, source pacing, and the paired timing and MP4 outputs. No active known blocker.
+
+## 05:15 · Round 4 review
+The offline pass completed 454 checks. Read the eight image sheets, the logs, and a closer view of the opening, small editor and guide. A separate Open and Save service run selected the generated project movie, wrote the requested filename inside its test folder, reopened it and checked all 87 frames. FFprobe confirmed one 60 fps video track. Added an example export and an independent decoder check. Reconstructed the expected pictures from the copied cue times and compared samples on every one of 117 frames. No discrepancy above a mean of 1.38 levels per region on a 0 to 255 scale. Next, isolate the writer diagnostic, inspect memory in a fresh process and improve precision and draft handling.

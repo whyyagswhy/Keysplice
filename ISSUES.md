@@ -200,3 +200,30 @@ I could immediately swap the order of the four objects. On the sparse grid, wher
 * R3.6 clarification. The editor did show the arrow hint before making a take. It disappeared when editing a take because the undo notice replaced it. Keep both. R3.7–9 now identify the failed filename, cover all three input types and describe the stop action. A focused writer test will check the progress state and save a timing sheet from the test-only clipboard alongside the exported example.
 
 * R3.6–9, 11 retest. Inspected the arrows and undo note together at 1080 pt with a take. The file tests checked each failed filename, dismissal and restoration of Sparse. In the portrait render A now sits beside the right column. The three Delivery letters share their baseline. In the writer test “Rendering your take” and Cancel were present before the app received the second open request. The one-key movie had 87 video frames at 60 fps. The sheet said 1450 ms. The cue delta wording could be misread as measured from frame zero. Specify which start the delta uses and put exact frame numbers beside the rounded milliseconds.
+
+## Round 4 · Can I reproduce that exact moment?
+
+[454 checks](Documentation/Reviews/round-4/Checks.txt) · [All sheets](Documentation/Reviews/round-4) · [Panel hosts](Documentation/Reviews/round-4/PanelHost.jpg) · [Fresh process](Documentation/Reviews/round-4/FreshProcess.txt) · [Sample](Documentation/Example)
+
+34/34 tests. Reviewed 88 window states, 23 key samples, 23 drawing samples and four host captures from a separate real Open and Save pass. Its movie reopened in Keysplice and ffprobe identified 87 video frames at 60 fps with no audio. Separately, the app's three-key export and text were used by the independent checker to compare every frame against the source, including the idle background. The largest per-region, per-frame mean error among the samples was 1.372 on the 255 scale.
+
+Preview drew all 168, 109 and 168 frames in the three passes. A late tick on take frame 56 lasted 29.65 ms. The cold source draw gap reached 32.35 ms. CPU in the first 1.65 s after full screen was 1.291% of one core. It was 0.045% and 0.217% in the two idle periods after playback. The first and fifth warmed movie pairs used 475.0 and 472.9 MiB. The stage and tile checks passed. In a fresh process without the window captures those pairs used 309.7 and 316.6 MiB, then 96.5 MiB after unloading. All 446 preview frames drew in that run. Its three idle measurements were 0.053%, 0.072% and 0.112%. The largest draw gap was still 34.15 ms. These are calls to draw, not physical presentation measurements.
+
+No crash. The earlier system messages recurred, including the deliberately unreadable and malformed inputs. FFW_QT/ISO also logged -12780 in the vicinity of the new cancellation test. Isolate it with timestamps before drawing a conclusion.
+
+### Designer review in priority order
+
+1. R4.1. After pressing G, passing over the movie can still draw a tinted rectangle. The user needs an unmarked frame for comparison.
+2. R4.2. Close and Quit can drop a changed area draft. Preserve the draft and explain how to finish or discard it.
+3. R4.3. The bars mark exactly when a cue starts, but the mouse has to land on a tiny interval. Let the keyboard jump between those starts, including repeated taps.
+4. R4.4. The copied sheet counts frames from zero. The playhead's spoken value counts from one. Identify the same frame consistently.
+5. R4.5. No visible indication of the exact frame index for a developer comparing the image to the sheet. Include it with the clock without shifting the ruler.
+6. R4.6. The draft's coordinate line, keyboard hint and take warning compete for space. Inspect all three at the minimum width with an existing take.
+7. R4.7. The ruler tooltip suggests the arrow keys scrub in Areas, where they actually edit the rectangle.
+8. R4.8. Help has room for the clean view and precise navigation. Escape is worth teaching because it lets me try a performance without losing my previous one.
+9. R4.9. The comparison legend changes its line height when it becomes a button. Keep its baseline in place.
+10. R4.10. The timing sheet's long heading spans far past the last field. Make a short, aligned cue table and define its delta separately.
+
+### First use, without the guide
+
+I get the instrument immediately and tried a short chord. The real file copy was more interesting. I wanted to see the original on the exact frame that the bar starts in my take. B did the switch, but even with the clock visible I went back and forth across that frame. After trying a manual boundary I reached for Close to get out and discovered that Cancel and closing the window can mean the same thing. I would expect a choice before losing work.

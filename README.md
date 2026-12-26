@@ -8,13 +8,15 @@ Press **D**. Only the blue plates twist. Tap **A** and **F** together, then **D*
 
 For the more practical trick, press **⌘2**, discard the demo take if asked, and press **D** before **S**. The success check appears before the progress bar moves. All three areas came from the same movie. Keysplice found them from the pixels when it opened.
 
+Compare the [original file copy](Keysplice/Resources/Delivery.mp4) with [a 1.95 second take](Documentation/Example/Delivery-Take.mp4). In this take D starts immediately, S at 500 ms and A at 1,050 ms. The [copied timing sheet](Documentation/Example/Timing.txt) and [independent frame check](Documentation/Example/Check.txt) use that exact movie.
+
 ## Use your own recording
 
 Drop **one local MOV, MP4 or M4V** on the window, choose **Open With → Keysplice** in Finder, or use **⌘O**. Pick a steady view, eight seconds or less. A switch, a spinner and a badge with space between them are a good test. A scrolling page, moving pointer crossing several controls or camera pan can turn into one large area.
 
 | Action | Control |
 | --- | --- |
-| Start any of the four regions | A, S, D, F, or click the picture or key |
+| Start any of the four regions | A, S, D, F, or click a movement, its letter or its key |
 | Restart just one region | Strike that key again |
 | End a performance or play it back | Space |
 | Abandon the current live attempt | Esc |
@@ -33,11 +35,11 @@ Drop **one local MOV, MP4 or M4V** on the window, choose **Open With → Keyspli
 
 **Compare** freezes the current picture and shows the other version at that same time. If it ends earlier, Keysplice shows its last frame. Press B again to return to your exact position. Scrubbing or stepping sets a new position.
 
-The trace on each key measures **visual change**. The number is the first cue in milliseconds. A region you leave out stays on the very first picture. After a move it holds its final pose. Taps land on whole frames. The take ends automatically a second after the final hold, at ten seconds of input, or on the next strike past 128 taps. The last movement can finish beyond the input limit. A later performance replaces the current take and can be undone.
+The trace on each key measures **visual change**. The number is the first cue in milliseconds on the visible timeline. “No cue” means the movement was left out. A region you leave out stays on the very first picture. After a move it holds its final pose. Taps land on whole frames. The take ends automatically a second after the final hold, at ten seconds of input, or on the next strike past 128 taps. The last movement can finish beyond the input limit. A later performance replaces the current take and can be undone.
 
 In **Areas**, drag to draw or move a rectangle. Pull the lower right dot to resize. A, S, D and F select regions. Arrows move them, Option and arrows resize, and Shift changes the step to ten pixels. N adds, Delete removes, Return applies and Esc cancels. The areas cannot overlap. Changing them starts a clean take. Undo restores the earlier layout and timing.
 
-Use **Copy Timing** to give someone the source coordinates, cue order, first and repeated starts, and timing differences. It works well as context for a developer or a coding assistant. Export creates a new silent movie at the displayed working size and rate. Pick a fresh filename. Your source file is never edited.
+Use **Copy Timing** to give someone the source coordinates, cue order, exact frame numbers, repeated starts and timing differences. It works well as context for a developer or a coding assistant. Export creates a new silent movie at the displayed working size and rate. Pick a fresh filename. Your source file is never edited.
 
 ## Build locally
 
@@ -53,6 +55,8 @@ From the project directory you can also run
 
 The scripts use Xcode in Applications unless DEVELOPER_DIR is already set and keep build products in `.work`. The Release product is `.work/Build/Build/Products/Release/Keysplice.app`. Signing is local and ad hoc. There is no notarized installer.
 
+[Local checks](QA/README.md) show how to reproduce the window, animation and performance tests. They run on the Mac. The project has no remote workflows.
+
 XcodeGen is optional for recreating the checked-in project from `project.yml`. FFmpeg was used to make the example movies and test fixtures. Neither tool is needed to build or run the app.
 
 ## What works well and what breaks down
@@ -64,3 +68,13 @@ The hardest constraint is spatial separation. Keysplice detects changes in fixed
 The app accepts up to 800 MB on disk and dimensions from 32 through 5,120 pixels per axis. It decodes one video track, works at up to 60 fps and fits to at most 1,800 pixels on the long side and 1.44 megapixels. Very dense changes can exhaust the 192 MiB compressed tile budget earlier. Audio is ignored. Export uses the working raster, so keep the source for full-resolution finishing. Takes and undo history are in memory only.
 
 [How the idea was chosen](UNIQUENESS.md) · [Design brief](DESIGN.md) · [Decisions](DECISIONS.md) · [Testing and fixes](ISSUES.md) · [Work log](PROGRESS.md)
+
+## Physical checks still open
+
+The app needs no permission dialog, service, login or key. These checks require hardware or session changes I did not make on a shared Mac.
+
+* Only one display was attached. Drag the playing window between a Retina and a non-Retina screen and check the video, click targets and frame pacing there.
+* I posted sleep and wake notifications to this app only. Check a physical sleep and wake with a take in progress.
+* I checked the accessibility tree, actions, keyboard paths and app-local Reduce Motion override. Listen with VoiceOver and repeat with the system Reduce Motion switch enabled. I left the actual accessibility settings unchanged.
+* Drops used another process and a private file pasteboard. Check a physical Finder drag and trackpad scrub. The file-denial test used a new unreadable fixture. A macOS privacy prompt was neither required nor forced.
+* Builds and runs here use Apple silicon, macOS 27.3 and ad hoc signing. The deployment target is macOS 14. An older Mac, a different keyboard layout and Gatekeeper behavior on another machine remain unverified.

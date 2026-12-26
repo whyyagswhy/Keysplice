@@ -26,3 +26,7 @@ To isolate one area, replace `round-local` in the second command with `round-com
 The display probe counts distinct frames reaching the AppKit draw method. It records callback intervals and the intervals between draws. Late means longer than 1.5 times the nominal frame period. This does not measure physical scanout. The idle sample divides the process's CPU seconds by wall time, relative to one core. Memory shows physical footprint and resident size separately. The repeated swap test checks growth after the first pair, then tests for deallocation of the stage and clip data. In-process captures, framework caches and encoders all affect the footprint.
 
 Look for PASS and check the measurements, contact sheets, stderr and the process-specific macOS log. A passing assertion cannot establish that the motion looks good. The reviews, findings and retests are in [ISSUES.md](../ISSUES.md).
+
+## Independent sample check
+
+The optional sample check needs Python 3 with NumPy, FFmpeg and ffprobe. From the repository root, run `timeout 90s python3 -B QA/check_example.py`. It uses the included Delivery movie, exported take and copied cue sheet. It compares sampled RGB data in every output frame with the scheduled source picture in each area and checks that the background stays still. This path uses neither the app's decoder nor its compositor.
