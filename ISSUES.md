@@ -338,3 +338,5 @@ The [measurements](10WH.md) separate time in the controller, drawing and the ent
 * The first draft of the memory check failed to compile with warnings treated as errors. Swift warned about two local weak variables. I moved them onto a small object that observes the view and a tile without holding either one alive.
 
 * The File Copy take went from 523 to 570 ms of process CPU in the window. Timing just the take painter gave 66.9 and 61.2 ms on the calling thread. The pictures matched. I couldn't reproduce the increase in the painter itself, so I left the slower result in the report.
+
+The [longer check](QA/Hunt/lifetime.csv) found a higher median process footprint after closing a clip, 264 MiB against 234 MiB. Live allocations stayed near 23 MiB in both builds. All 32 closes released the stage and last tile within 360 ms. Both builds ended near the same footprint after the eighth close. I haven't traced the rest of that memory to a particular owner.

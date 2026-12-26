@@ -447,3 +447,7 @@ I reran both demos six more times per build. With eight runs on each side the wh
 ## 19:51 UTC · Checking replay separately
 
 The isolated take test didn't reproduce the extra CPU cost for File Copy in the window. All 1,300 complete image buffers matched. I saved the [six timing pairs for each movie](QA/Hunt/take-direct.csv) with the window results. The longer memory check is still running.
+
+## 20:02 UTC · Eight playbacks per process
+
+The longer run finished all 32 cycles and 64 checks of the view and last tile. Both builds ended within 0.5 MiB of their initial live allocations after close. The [report](10WH.md#what-stayed-in-memory-after-closing-a-clip) keeps the higher median process footprint separate. I also checked the proposed GitHub merge of each of the eight PRs against its local tree. All matched. The four published 1.0.0 assets still match their local digests.
