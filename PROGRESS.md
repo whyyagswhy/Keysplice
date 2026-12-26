@@ -226,3 +226,9 @@ Updated the public version to 1.0.0. The standalone Swift 6.4.4 toolchain compil
 
 ## 07:55 · Installer and public documentation
 The compressed image passed read-only mounting, hash verification, signature checks, binary comparison and launch with both examples. Inspected the real Finder window twice and corrected its bottom text. Added 1× and 2× installation art, a link preview, a four-second WebP from the release video, plus gallery links and a field-tested guide. Moved the extended shortcut reference out of the README. Added a disclosure about the signing status, a local source route and a minimal problem report form. No workflow was added. Next render the repository page, validate the links and build from a clean checkout.
+
+## 08:00 · Clean release candidate
+
+Cloned `07be431` with no build products or hard links. Built both architectures with two jobs. The stripped executable contained no home or compiler paths. Verified the signature and launch, switched demos twice, mounted the compressed disk read-only and repeated those checks on an extracted copy. Inspected the final Finder window. Verified all 22 artwork kit entries against their source files and staged the app, disk, checksum, preview and kit under `dist/1.0.0`. Parsed GitHub’s rendered README at widths of 390, 820 and 990 pixels. All images loaded, the page fit each viewport, and both appearances and the still preview were selected as expected.
+
+The unit suite passed all 36 tests. Rechecked all seven remote heads, pull request text, review comments, release notes and the release branch for private data. The scanner matched only system references, guard strings and image size suffixes. Actions remained disabled with zero runs. Next, finish the isolated UI suite, verify standalone and translated launches, then publish and download the exact verified files. Developer ID and physical hardware checks remain open.
