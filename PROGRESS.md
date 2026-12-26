@@ -426,9 +426,19 @@ I added a `score` run to the window tests. It records how often the app rebuilds
 
 The input and comparison runs passed 120 and 133 checks. I compared the visible pixels before and after reloading a movie at the same path, then repeated the check on the old stage. The Take slider moved a frame in each direction. The accessible counter kept the right frame when I switched to Original. These checks read accessibility values inside the app. I haven't listened with VoiceOver.
 
+## 19:15 UTC · Preparing 1.0.1
+
+The candidate uses version 1.0.1 and build 2 in Xcode and the standalone build script. I kept the public 1.0.0 download link in the README. How to Play opens with a short example for the current demo. The new `round-help` test also checks the wording after a take, after reassigning the keys and with the smallest window.
+
 ## 19:23 UTC · Playback, edits and the timeline
 
 All nine sets of window tests finished. The two apps produced the same 15 images in all four launches. Both runs of the combined app drew every expected frame in the source and take checks. A 128-hit replay rebuilt the bars twice instead of 252 times. Total CPU for that replay fell 27%. I saved [all 271 rows](QA/Hunt/integrated.csv), including the higher cost of stepping between File Copy frames. Next I'll check that cost, the memory reading after closing a clip and the candidate build.
+
+## 19:29 UTC · Checking the guide on each clip
+
+The first 1.0.1 run passed 47 tests, 40 guide checks and 535 window checks. The window run saved 103 images, 23 playback samples and 23 views of a key in motion. The three playbacks drew 168, 110 and 168 frames with no late callbacks. The stage let go of the clip's tiles when I closed it.
+
+I spotted a fourth key in How to Play on File Copy, where only three keys work. The guide now lists the keys assigned to the open clip. Without a box, it explains how the keys get assigned. I'll run the guide check again on the smallest window, a custom layout and both demos.
 
 ## 19:34 UTC · Stepping between two different pictures
 
@@ -440,9 +450,19 @@ All 48 tests passed. The [frame test](QA/SourceDeltaProbe.md) compared 5,316 fra
 
 Twelve passes through four movies finished with the stage and the last tile gone within 360 ms. After 2.5 seconds the process still used a median of 153 MiB with the first five changes and 162 MiB with the sixth. The readings varied a lot. I added a longer test that also samples the bytes in use across malloc zones. I'll compare the two readings and run the demos a few more times.
 
+## 19:41 UTC · The guide and the last picture
+
+The candidate includes the partial-frame change. Its release notes now explain how to see the change in File Copy and how to compare a take at the same frame. I checked the local links in the guide and README. I'll repeat the tests, then package a clean build so I can try those instructions again outside the test app.
+
 ## 19:45 UTC · Checking the size of the playback gain
 
 I reran both demos six more times per build. With eight runs on each side the whole-app CPU difference for playing File Copy fell from 42% to 3%. Replaying the take used 9% more. I kept all [210 rows](QA/Hunt/partial-windows.csv) and will check the take compositor separately. I also checked that the ranking rejects missing, repeated, zero, negative and nonnumeric samples as well as a mistyped ratio.
+
+## 19:48 UTC · Playing all six changes together
+
+On 1.0.1, all 48 tests, 48 guide checks and 535 window checks passed. The window drew 168 frames, 109 in the take I recorded during the test and 168 after ten demo changes. No display callback crossed the test's lateness threshold. The [File Copy guide](Documentation/Screenshots/FileCopyGuide.png) comes from that build at the smallest width. I left the original screenshots and 1.0.0 download in place.
+
+The next step is a clean build, followed by a check of the packaged app and the copy built with Command Line Tools.
 
 ## 19:51 UTC · Checking replay separately
 
@@ -452,28 +472,16 @@ The isolated take test didn't reproduce the extra CPU cost for File Copy in the 
 
 The longer run finished all 32 cycles and 64 checks of the view and last tile. Both builds ended within 0.5 MiB of their initial live allocations after close. The [report](10WH.md#what-stayed-in-memory-after-closing-a-clip) keeps the higher median process footprint separate. I also checked the proposed GitHub merge of each of the eight PRs against its local tree. All matched. The four published 1.0.0 assets still match their local digests.
 
-## 19:15 UTC · Preparing 1.0.1
-
-The candidate uses version 1.0.1 and build 2 in Xcode and the standalone build script. I kept the public 1.0.0 download link in the README. How to Play opens with a short example for the current demo. The new `round-help` test also checks the wording after a take, after reassigning the keys and with the smallest window.
-
-## 19:29 UTC · Checking the guide on each clip
-
-The first 1.0.1 run passed 47 tests, 40 guide checks and 535 window checks. The window run saved 103 images, 23 playback samples and 23 views of a key in motion. The three playbacks drew 168, 110 and 168 frames with no late callbacks. The stage let go of the clip's tiles when I closed it.
-
-I spotted a fourth key in How to Play on File Copy, where only three keys work. The guide now lists the keys assigned to the open clip. Without a box, it explains how the keys get assigned. I'll run the guide check again on the smallest window, a custom layout and both demos.
-
-## 19:41 UTC · The guide and the last picture
-
-The candidate includes the partial-frame change. Its release notes now explain how to see the change in File Copy and how to compare a take at the same frame. I checked the local links in the guide and README. I'll repeat the tests, then package a clean build so I can try those instructions again outside the test app.
-
-## 19:48 UTC · Playing all six changes together
-
-On 1.0.1, all 48 tests, 48 guide checks and 535 window checks passed. The window drew 168 frames, 109 in the take I recorded during the test and 168 after ten demo changes. No display callback crossed the test's lateness threshold. The [File Copy guide](Documentation/Screenshots/FileCopyGuide.png) comes from that build at the smallest width. I left the original screenshots and 1.0.0 download in place.
-
-The next step is a clean build, followed by a check of the packaged app and the copy built with Command Line Tools.
-
 ## 20:05 UTC · Opening the candidate from GitHub
 
 I cloned the public 1.0.1 branch without signing in and opened the published guide image separately. It matched the capture from the app. The README, release notes, timings and in-app guide source matched byte for byte. The independent example check passed all 116 frames.
 
 I tested slow reads, truncated input, cancellation and the memory limit with IP traffic blocked. Both Apple silicon and the Intel build under Rosetta passed. Each rejected 66 invalid requests and reopened three completed movies at 116 frames. Cancelling the other six writes left no files. The first export comparison gave mixed times, so I'll repeat the same tests in reverse order.
+
+## 20:13 UTC · From a disk image to a finished movie
+
+I opened the app from the disk image on Apple silicon and under Rosetta. I switched demos and opened both guides. On Apple silicon I recorded a take, jumped to the previous cue and pressed B twice. The checkmark changed to an arrow and back at frame 64. I also verified the version and both slices of the signature.
+
+All 96 writes in the [export comparison](Documentation/Verification/Candidate.md) had the right duration. All 3,900 pictures matched before encoding. The time to write an MP4 varied across runs, even when the time to assemble a take fell sharply. The CSV includes every pair.
+
+I'll check out this revision from GitHub and run the tests and packaging steps again. I'll keep the results beside the local disk image so the commit I tested stays the same.

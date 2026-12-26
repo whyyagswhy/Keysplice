@@ -346,3 +346,5 @@ The [longer check](QA/Hunt/lifetime.csv) found a higher median process footprint
 The File Copy tip described the checkmark correctly, but the row below it still listed F. File Copy uses A, S and D. I made the list follow the active boxes and added a check for the key names at each stop in the guide.
 
 The revised guide passed 48 checks across eight states. I looked at the smallest window with File Copy open, then a clip with a single box. The first showed A, S and D. The second showed only A. Esc closed the guide without changing the take or moving a box.
+
+On the first packaging check, my script passed both architecture names to a form of `lipo` that rejected the arguments. I read the list with `lipo -archs`, checked the signature of each slice and launched both. My first Intel launch check also gave up before it could confirm the app's identity. I replaced the fixed wait with a check for the running bundle and its executable. Both demo switches and both guides then passed on Apple silicon and under Rosetta.

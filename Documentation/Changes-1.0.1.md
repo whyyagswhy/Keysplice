@@ -19,6 +19,6 @@ Open the guide again. The first line now tells you how to compare your take with
 - How to Play shows the assigned keys. In File Copy that's A, S and D. If you redraw the demo's areas, the guide stops suggesting the original key order.
 - Import errors tell you what to try next. The timing sheet and the on-screen counter both count from frame zero.
 
-The biggest gains came from clips with a steady background and long pauses. A clip where every pixel changes can take just as much time or longer. [See the measurements and tradeoffs](../10WH.md).
+The biggest gains came from clips with a steady background and long pauses. A clip where every pixel changes can take just as much time or longer. [See the measurements and tradeoffs](../10WH.md) or [check the candidate and its exports](Verification/Candidate.md).
 
 Keysplice still works offline. It keeps takes in memory, so export a take before you close the clip. [File limits and privacy](Guide.md#limits-and-privacy)
