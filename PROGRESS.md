@@ -217,3 +217,6 @@ Reopened the sample MP4 from macOS in the packaged app. Three fresh regions. Opt
 
 ## 06:07 · 10WH baseline and worktrees
 On 06d0f2a, measured loading, source image assembly, comparisons, memory retention and area queries. Timings and sizes in [the win hunt](10WH.md). Separate survey agents use the unchanged source and serialize timed work. A focused agent owns the motion branch. The next checks use actual Deck commands and a production window offline. The earlier review’s missing physical hardware is still unavailable. Final PRs will target main individually. No changes to the delivered app or remote CI.
+
+## 06:14 · Baseline coverage
+Found independent costs during repeated-frame import, playback and area editing. Separate implementations are underway on 10wh/holds, 10wh/playback and 10wh/motion. The first playback trial compared 480 source frames byte for byte and reused 465 images. Also measured a screen recording of this app, multiple 128-hit performances, three process launches and offline load and export under disruption. [Measurements and limits](10WH.md). No network or account operation warrants a change. The branch for the ruler is reserved for a separate trial. Next check baseline/candidate pairs in the running window and review memory bounds.
