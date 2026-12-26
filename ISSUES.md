@@ -340,3 +340,11 @@ The [measurements](10WH.md) separate time in the controller, drawing and the ent
 * The File Copy take went from 523 to 570 ms of process CPU in the window. Timing just the take painter gave 66.9 and 61.2 ms on the calling thread. The pictures matched. I couldn't reproduce the increase in the painter itself, so I left the slower result in the report.
 
 The [longer check](QA/Hunt/lifetime.csv) found a higher median process footprint after closing a clip, 264 MiB against 234 MiB. Live allocations stayed near 23 MiB in both builds. All 32 closes released the stage and last tile within 360 ms. Both builds ended near the same footprint after the eighth close. I haven't traced the rest of that memory to a particular owner.
+
+## 1.0.1 guide
+
+The File Copy tip described the checkmark correctly, but the row below it still listed F. File Copy uses A, S and D. I made the list follow the active boxes and added a check for the key names at each stop in the guide.
+
+The revised guide passed 48 checks across eight states. I looked at the smallest window with File Copy open, then a clip with a single box. The first showed A, S and D. The second showed only A. Esc closed the guide without changing the take or moving a box.
+
+On the first packaging check, my script passed both architecture names to a form of `lipo` that rejected the arguments. I read the list with `lipo -archs`, checked the signature of each slice and launched both. My first Intel launch check also gave up before it could confirm the app's identity. I replaced the fixed wait with a check for the running bundle and its executable. Both demo switches and both guides then passed on Apple silicon and under Rosetta.

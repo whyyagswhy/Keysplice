@@ -8,6 +8,8 @@ In Kinetic, tap **D**. The plates twist while the other three objects sit still.
 
 While the red light is on, press **Space** to finish. Once it goes out, Space replays your take.
 
+In 1.0.1, press ⌘/ to see which keys play this clip and what to try first. After you record a take, the tip shows how to compare it with the original. Press Esc to close the guide.
+
 ## Make the checkmark arrive early
 
 Export your practice take if you want to keep it. Switch to File Copy in the title bar or press ⌘2. If you're done with the practice take and Keysplice asks, choose Discard Take.

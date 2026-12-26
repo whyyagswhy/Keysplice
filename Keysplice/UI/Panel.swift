@@ -75,14 +75,39 @@ struct Panel: View {
 
 private struct Guide: View {
     let deck: Deck
+
+    private var firstStep: String {
+        guard let clip = deck.clip else { return "Press ⌘1 to try the Kinetic demo or ⌘O to open your own clip." }
+        if deck.hasTake {
+            return "Use the arrows to pick a frame. Press B to compare both versions."
+        }
+        guard !deck.areas.isEmpty else { return "Press ⌘R to draw a box, or ⌘O to open a clip with more motion." }
+        // A custom layout can give the demo keys completely different jobs.
+        if clip.url.deletingLastPathComponent().path == Bundle.main.resourceURL?.path,
+            deck.areas == clip.suggestions {
+            if clip.name == "Kinetic", deck.areas.count == 4 {
+                return "Tap D to twist the plates. Try A and F together for the fan and gear."
+            }
+            if clip.name == "Delivery", deck.areas.count == 3 {
+                return "Tap D. When the checkmark appears, tap S to start the progress bar."
+            }
+        }
+        if deck.areas.count == 1 { return "Tap A to play this area. Press Space to finish your take." }
+        return "Each key plays one part of the clip. Press two together to start both at once."
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 9) {
             Text("How to play").font(.system(size: 22, weight: .semibold))
-            Text("Each key plays one part of the clip. Press two together to start both at once.")
+            Text(firstStep)
                 .foregroundStyle(.white.opacity(0.86))
             Grid(alignment: .leading, horizontalSpacing: 24, verticalSpacing: 5) {
-                row("A  S  D  F", "Tap a key again to restart just that part.")
-                row("Space", "Finish or replay a take. Esc cancels while recording.")
+                if deck.areas.isEmpty {
+                    row(Keys.names.joined(separator: "  "), "Each box gets a key, starting with A.")
+                } else {
+                    row(Keys.names.prefix(deck.areas.count).joined(separator: "  "), "Tap a key again to restart just that part.")
+                }
+                row("Space", "Play, stop or finish a take. Esc cancels a recording.")
                 row("B", "Switch between your take and the original at this frame.")
                 row("O   ←   →", "O plays the original. Arrows step one frame at a time.")
                 row("⌥←   ⌥→", "Jump to the previous or next cue.")

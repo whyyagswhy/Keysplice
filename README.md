@@ -47,6 +47,8 @@ Press <kbd>⌘</kbd><kbd>2</kbd> for File Copy. If you don't need the practice t
 
 The app has an ad hoc signature and Apple hasn't notarized it. macOS may prevent it from opening. You can [build it on your Mac](#build-from-source) without changing any security settings. [How macOS checks downloaded apps](https://support.apple.com/en-us/102445)
 
+The [1.0.1 release candidate](Documentation/Changes-1.0.1.md) is available [from source](#build-from-source). It speeds up area edits and frame stepping. Press ⌘/ for a tip about the clip you're playing. The download above is still 1.0.0.
+
 ## Choosing a clip
 
 Try a MOV, MP4 or M4V up to eight seconds long. A spinner next to a button works well. If the whole page scrolls, Keysplice may see one big movement. Open Areas with <kbd>⌘</kbd><kbd>R</kbd> to draw the boxes yourself.
@@ -66,11 +68,13 @@ app=$(./script/build-local.sh) && open "$app"
 The script builds a locally signed copy in `.work`. The `open` command launches it. If you prefer Xcode, open `Keysplice.xcodeproj`, select the Keysplice scheme and run it on My Mac. The [contributor guide](CONTRIBUTING.md) covers tests and universal builds.
 
 <details>
-<summary>What the 1.0.0 tests covered</summary>
+<summary>What I tested in 1.0.0 and 1.0.1</summary>
 
 Version 1.0.0 passed 36 automated tests and 519 checks in a running window. The [release guide](Documentation/Release.md) explains how to check the disk image.
 
-Keysplice doesn't ask for an account or screen recording permission. I tested version 1.0.0 on an Apple silicon Mac running macOS 27.3. These checks still need a person or different hardware.
+The 1.0.1 candidate passed 48 automated tests, 535 window checks and 48 checks of the guide. I also compared 5,316 frames with full decodes. [See the timing results and slower cases](10WH.md).
+
+Keysplice doesn't ask for an account or screen recording permission. I tried both versions on an Apple silicon Mac running macOS 27.3. These checks still need a person or different hardware.
 
 * Move the window between a Retina display and a non-Retina display during playback. I had one display.
 * Put the Mac to sleep halfway through a take, then wake it up. The tests simulated the notifications.

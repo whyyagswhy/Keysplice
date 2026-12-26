@@ -11,7 +11,7 @@ body:
     attributes:
       label: Which versions of Keysplice and macOS are you using?
       description: Please tell us whether your Mac uses Apple silicon or Intel, too.
-      placeholder: Keysplice 1.0.0, macOS 27.3, Apple silicon
+      placeholder: Keysplice 1.0.1, macOS 27.3, Apple silicon
     validations:
       required: true
   - type: dropdown
