@@ -29,8 +29,10 @@ extension Audit {
         }
         deck.hover = 1
         try await shot("20g-hover")
-        deck.hover = nil
         key("g", 5)
+        try await shot("20h-hidden-hover")
+        deck.hover = nil
+        try await shot("20i-hidden")
         try await pause(130)
         try await mouse(frame.minX + tags[0].x, window.frame.height - frame.maxY + tags[0].y)
         try expect(!deck.hasTake, "hidden guide is inert")

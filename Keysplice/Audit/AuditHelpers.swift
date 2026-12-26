@@ -52,6 +52,21 @@ extension Audit {
         try expect(find(window.contentView!, depth: 0), "accessibility press \(title)")
     }
 
+    func adjustSlider(_ label: String, increment: Bool) throws {
+        func adjust(_ item: Any, depth: Int) -> Bool {
+            guard let o = item as? NSObject, depth < 14 else { return false }
+            let obj: AnyObject = o
+            if (obj.accessibilityTitle?() == label || obj.accessibilityLabel?() == label)
+                && obj.accessibilityRole?() == NSAccessibility.Role.slider
+            {
+                return increment
+                    ? obj.accessibilityPerformIncrement?() == true : obj.accessibilityPerformDecrement?() == true
+            }
+            return (obj.accessibilityChildren?() ?? []).contains { adjust($0, depth: depth + 1) }
+        }
+        try expect(adjust(window.contentView!, depth: 0), increment ? "AX increment" : "AX decrement")
+    }
+
     func target(_ label: String) throws -> Node {
         let list = nodes()
         guard let result = list.first(where: { $0.label == label && !$0.frame.isEmpty }) else {

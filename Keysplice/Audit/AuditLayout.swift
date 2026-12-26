@@ -27,6 +27,13 @@ extension Audit {
         try expect(deck.head.frame == 1, "focused frame step")
         arrow(123)
         try expect(deck.head.frame == 0, "focused frame back")
+        try await pause(100)
+        try adjustSlider("Original playhead", increment: true)
+        try await pause(130)
+        try expect(deck.head.frame == 1, "AX moves one frame")
+        try adjustSlider("Original playhead", increment: false)
+        try await pause(130)
+        try expect(deck.head.frame == 0, "AX returns to zero")
         window.makeFirstResponder(saved ?? window)
         try await pause(100)
 

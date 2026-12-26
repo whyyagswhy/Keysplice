@@ -302,7 +302,7 @@ import Observation
     }
 
     func seek(_ frame: Int) {
-        guard ready || editor != nil else { return }
+        guard activity != .live, ready || editor != nil else { return }
         if activity != .idle { stop() }
         comparison = nil
         head.frame = min(max(0, frame), max(0, total - 1))

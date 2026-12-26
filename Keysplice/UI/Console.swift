@@ -183,7 +183,7 @@ private struct Screen: View {
                 Stage(deck: deck, clip: clip)
                 ForEach(deck.areas.indices, id: \.self) { key in
                     let rect = boxes[key]
-                    let hover = deck.hover == key
+                    let hover = deck.showGuides && deck.hover == key
                     let tint = Finish.accents[key]
                     Button {
                         deck.strike(key)

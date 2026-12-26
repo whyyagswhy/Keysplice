@@ -320,6 +320,19 @@ extension Audit {
             throw CheckFailure("no editor selection")
         }
         try await shot("13-nudge")
+        let draftBoxes = deck.editor?.boxes
+        let priorSize = window.frame.size
+        try await resize(730, 526)
+        try snapshot("13a-narrow-take")
+        try standardShortcut(#selector(NSWindow.performClose(_:)), code: 13)
+        try await shot("13b-close-guard")
+        try expect(
+            deck.editor?.boxes == draftBoxes && deck.editor?.message != nil, "close preserves changed boundaries")
+        try standardShortcut(#selector(NSApplication.terminate(_:)), code: 12, window: false)
+        try await pause(160)
+        try expect(
+            deck.editor?.boxes == draftBoxes && deck.pending == nil, "quit preserves changed boundaries and take")
+        try await resize(priorSize.width, priorSize.height)
         try await click("Cancel")
         try expect(deck.editor == nil && deck.state == old, "cancelling retains take")
         try expect(shortcut("r", 15), "edit shortcut")
@@ -379,6 +392,13 @@ extension Audit {
         escape()
         try expect(deck.editor == nil, "escape cancels editing")
         try await shot("20-redetected")
+        try menuCommand(.edit)
+        arrow(124)
+        try expect(deck.editor?.boxes != deck.areas.map(\.box), "draft without a recorded take")
+        let reply = app.applicationShouldTerminate(NSApp)
+        try expect(reply == .terminateCancel && deck.editor?.message != nil, "quit protects draft without take")
+        escape()
+        try expect(deck.editor == nil, "explicitly discard draft")
     }
 }
 #endif

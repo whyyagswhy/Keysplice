@@ -138,10 +138,13 @@ struct AreaControls: View {
                 Text(draft.message ?? "Drag to draw or move. Pull a corner dot to resize.")
                     .font(.system(size: 16, weight: .semibold)).lineLimit(2)
                 Spacer()
-                Button("Cancel") { deck.endEditing(apply: false) }.buttonStyle(SmallControl())
+                Button("Cancel") { deck.endEditing(apply: false) }
+                    .buttonStyle(SmallControl())
+                    .help("Discard area changes  (Esc)")
                 Button("Done") { deck.endEditing(apply: true) }
                     .buttonStyle(SmallControl(prominent: true))
                     .disabled(draft.boxes.isEmpty)
+                    .help("Apply these areas  (Return)")
             }
             HStack(spacing: 8) {
                 ForEach(draft.boxes.indices, id: \.self) { i in
@@ -190,7 +193,7 @@ struct AreaControls: View {
                     .help("Hold Shift to move or resize by 10 pixels.")
                 if deck.hasTake {
                     Spacer()
-                    Text("Changes clear this take. ⌘Z restores it.")
+                    Text("Changes clear the take. ⌘Z restores it.")
                         .font(.system(size: 12))
                         .lineLimit(1)
                         .minimumScaleFactor(0.88)

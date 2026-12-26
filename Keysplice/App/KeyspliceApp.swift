@@ -116,12 +116,26 @@ final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
         deck.output?.displayFrame()
     }
 
+    /// A click on the red window button or a system quit must never commit or
+    /// discard edited regions implicitly. Only Done, Cancel and Esc resolve them.
+    private func keepChangedDraft() -> Bool {
+        guard let window, let draft = deck.editor, draft.boxes != deck.areas.map(\.box) else { return false }
+        let message =
+            draft.boxes.isEmpty
+            ? "Add an area, or choose Cancel to discard these changes."
+            : "Choose Done to apply your changes or Cancel to discard them."
+        deck.editor?.message = message
+        if window.isMiniaturized { window.deminiaturize(nil) }
+        window.makeKeyAndOrderFront(nil)
+        NSAccessibility.post(
+            element: window, notification: .announcementRequested,
+            userInfo: [.announcement: message, .priority: NSAccessibilityPriorityLevel.high.rawValue])
+        return true
+    }
+
     func windowShouldClose(_ sender: NSWindow) -> Bool {
-        if deck.exporting { return false }
-        if deck.editor != nil {
-            deck.endEditing(apply: false)
-            return false
-        }
+        if deck.exporting || keepChangedDraft() { return false }
+        if deck.editor != nil { deck.endEditing(apply: false) }
         if deck.hasUnsavedTake {
             deck.problem = nil
             deck.request(.quit)
@@ -132,7 +146,7 @@ final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
         if deck.quitting { return .terminateNow }
-        if deck.exporting { return .terminateCancel }
+        if deck.exporting || keepChangedDraft() { return .terminateCancel }
         if deck.hasUnsavedTake {
             if deck.editor != nil { deck.endEditing(apply: false) }
             deck.problem = nil
