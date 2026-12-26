@@ -174,10 +174,15 @@ private struct Bank {
     }
 
     private mutating func store(_ data: UnsafeMutableRawPointer) throws {
-        try field.append(data, rowBytes: size.width * 4)
         let frame = scratch.encoder.store(data, scratch: scratch.compression)
         stored += frame.byteCount
         guard stored <= Decoder.payloadLimit else { throw ClipError.tooLarge }
+        if frame.byteCount == 0 {
+            // Exact repeat at ingest. Retain a time slot and a zero motion sample.
+            field.repeatPrevious()
+        } else {
+            try field.append(data, rowBytes: size.width * 4)
+        }
         frames.append(frame)
     }
 }
