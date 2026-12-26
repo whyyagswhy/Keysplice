@@ -30,7 +30,9 @@ final class Painter {
         let times = state.take.sources(at: frame, in: state.areas)
         if times.allSatisfy({ $0 == 0 }) { return firstImage }
         let boxes = state.areas.map(\.box)
-        if times == previous && lastAreas == boxes { return lastImage }
+        if let lastImage, boxes == lastAreas, times == previous || sameAreaTiles(at: times) {
+            return lastImage
+        }
 
         let size = clip.size
         guard still.count == size.pixels * 4 else { return nil }
@@ -53,6 +55,31 @@ final class Painter {
         lastAreas = boxes
         lastImage = image
         return image
+    }
+
+    /// Times can advance while all the pixels in the played areas hold still.
+    /// Compare immutable tiles with the last rendered sources, even on a backwards seek.
+    private func sameAreaTiles(at times: [Int]) -> Bool {
+        guard times.count == previous.count else { return false }
+        let side = Picture.side
+        let columns = (clip.size.width + side - 1) / side
+        for i in times.indices where times[i] != previous[i] {
+            // Zero skips an overlay entirely. A key starting or stopping needs a fresh composite.
+            let prior = previous[i]
+            let next = times[i]
+            guard prior > 0, next > 0, clip.frames.indices.contains(next) else { return false }
+            // The cached image has already validated its source frame and box.
+            let a = clip.frames[prior].tiles
+            let b = clip.frames[next].tiles
+            let box = lastAreas[i]
+            for row in box.y / side...(box.bottom - 1) / side {
+                let first = row * columns + box.x / side
+                let last = row * columns + (box.right - 1) / side
+                guard last < a.count, last < b.count else { return false }
+                for tile in first...last where a[tile] !== b[tile] { return false }
+            }
+        }
+        return true
     }
 
     private func overlay(_ picture: Picture, box: PixelBox, onto output: UnsafeMutableRawPointer) -> Bool {

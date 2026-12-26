@@ -1,4 +1,5 @@
 import AVFoundation
+import Compression
 import XCTest
 
 extension MediaTests {
@@ -176,5 +177,75 @@ extension MediaTests {
             _ = try await task.value
             XCTFail("An interrupted open cannot become the current clip")
         } catch is CancellationError {}
+    }
+}
+
+extension MediaTests {
+    func testCompositeReusesOnlyMatchingAreaTiles() async throws {
+        let size = PixelSize(width: 137, height: 131)
+        let encoder = TileEncoder(size)
+        let scratch = UnsafeMutableRawPointer.allocate(
+            byteCount: max(1, compression_encode_scratch_buffer_size(COMPRESSION_LZ4)), alignment: 64)
+        defer { scratch.deallocate() }
+        let white = Data(repeating: 255, count: size.pixels * 4)
+        var pixels = white
+        func store() -> Picture {
+            pixels.withUnsafeBytes { encoder.store($0.baseAddress!, scratch: scratch) }
+        }
+        var frames = [store()]
+        pixels[(62 * size.width + 62) * 4] = 0
+        let leftOnly = pixels
+        frames.append(store())
+        pixels[(130 * size.width + 136) * 4] = 0
+        let both = pixels
+        frames.append(store())
+        pixels[(64 * size.width + 64) * 4] = 0
+        frames.append(store())
+        frames.append(store())
+        frames.append(Picture(tiles: [], byteCount: 0))
+        let study = Clip(
+            url: try movie("Steps"), size: size, original: size, rate: 60, frames: frames,
+            field: MotionField(size: size), suggestions: [])
+        let painter = Painter(study)
+        let left = PixelBox(x: 61, y: 62, width: 4, height: 3)
+        let corner = PixelBox(x: 134, y: 128, width: 3, height: 3)
+        func region(_ box: PixelBox, starting first: Int = 1) -> Movement {
+            Movement(box: box, first: first, last: max(first, 4), energy: [])
+        }
+        func solo(_ area: Movement) -> Arrangement {
+            var score = Arrangement(areas: [area])
+            score.take.strike(0, frame: 0, rate: 60)
+            return score
+        }
+        func buffer(_ score: Arrangement, _ frame: Int) throws -> Data {
+            try XCTUnwrap(painter.composite(score, at: frame)?.dataProvider?.data) as Data
+        }
+
+        let one = solo(region(left))
+        let start = try XCTUnwrap(painter.composite(one, at: 0))
+        // A pixel changed elsewhere in the clip. The area spans four tiles.
+        XCTAssertTrue(painter.composite(one, at: 1) === start)
+        XCTAssertEqual(try buffer(one, 1), leftOnly)
+        let changed = try XCTUnwrap(painter.composite(one, at: 2))
+        XCTAssertFalse(changed === start)
+        XCTAssertTrue(painter.composite(one, at: 3) === changed)
+        XCTAssertEqual(try buffer(one, 0), leftOnly)
+        XCTAssertEqual(try buffer(solo(region(corner)), 0), white)
+
+        var two = Arrangement(areas: [region(left), region(corner, starting: 2)])
+        two.take.strike(0, frame: 0, rate: 60)
+        two.take.strike(1, frame: 1, rate: 60)
+        XCTAssertEqual(try buffer(two, 1), both)
+        XCTAssertEqual(try buffer(two, 0), leftOnly)
+        XCTAssertEqual(try buffer(two, 2), pixels)
+        XCTAssertEqual(try buffer(two, -1), white)
+        XCTAssertEqual(try buffer(two, 1), both)
+
+        // A missing tile list or invalid frame index must not serve the prior image.
+        XCTAssertEqual(try buffer(one, 1), leftOnly)
+        for index in [5, 6] {
+            XCTAssertNil(painter.composite(solo(region(left, starting: index)), at: 0))
+        }
+        XCTAssertEqual(try buffer(one, 1), leftOnly)
     }
 }
