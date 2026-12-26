@@ -238,3 +238,9 @@ The unit suite passed all 36 tests. Rechecked all seven remote heads, pull reque
 The clean checkout passed 519 UI checks with IP access blocked. Inspected all eight contact sheets covering 103 window states, 23 movie frames and 23 key samples. The first playback displayed 168/168 frames with one 29.64 ms callback, the recorded take 108/108, and the warmed run 168/168 with no late callbacks. The final idle sample used 0.078% of one core. No compiler warnings appeared. The independent Command Line Tools build launched and switched demos in both directions. So did the Intel slice isolated from the signed release, running under Rosetta. This leaves physical Intel validation open.
 
 Updated the project description and topics. The source for v1.0.0 is the tested commit `07be431`. Only this progress log has moved since. Next, verify the four release downloads in the private repository, change its visibility and test anonymous access. No workflows or license have been added.
+
+## 08:04 · GitHub release prepared
+
+Pushed main and the annotated v1.0.0 tag together. Published the [release](https://github.com/whyyagswhy/Keysplice/releases/tag/v1.0.0) while access was still private. Downloaded all four files both from the draft and from the published release. Sizes, digests and file contents matched the tested copies. The disk image passed the checksum, mounted read-only and contained the expected Finder layout and signed universal app. The extracted app matched the build and switched demos twice. GitHub Actions remained off.
+
+The custom link card is in the [artwork collection](Design/Brand/README.md) and ZIP. The browser had no authenticated GitHub settings session and the connected repository tools have no setting for a custom social image. Keep GitHub’s default preview. Next, change visibility and test the public links and downloads without credentials.
