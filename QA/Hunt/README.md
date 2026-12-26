@@ -21,6 +21,7 @@ The first command renders a sparse 480-frame square clip, a slowly changing 16:9
 | `edit` | Three trials of 150 proposals per area type and process. Each position changes. The actual editor recomputes its movements. The test checks the selected rectangle and samples the result. |
 | `paint` | 96 requests per mode per process, covering repeats while seeking, adjacent-frame steps, jumps and same-position comparisons. Uses the actual stage. |
 | `source` | Entire original playback until idle plus 100 ms, sampled by an 18 ms wait. Reports process CPU, wall time, display callbacks and distinct indices seen in AppKit draws. |
+| `take` | Replay a retimed performance, with keys in reverse order at 26-frame intervals. Times include the same waits as `source`. |
 | `load` | Open until the requested clip is ready with a stage, polling every 2 ms. Choose inputs with different consecutive names. Kinetic already starts loaded. |
 | `idle` | Idle, playback and idle CPU as a fraction of one core. |
 | `swaps` | Five alternating pairs of bundled clips, then close. |
@@ -33,3 +34,22 @@ For `edit` and `paint`, the summary takes the median of per-trial **mean main-th
 ## Input loss and backpressure
 
 `resilience.sh` compiles only Core and Media from a selected revision. Its child checks the IP sandbox with a denied loopback bind before any tests. It rejects remote URLs and missing, truncated, overlong and oversized inputs, then times three exports and their reimports. It cancels three other writes and verifies that no temporary output remains. It cancels active decodes, truncates fresh copies of a generated pattern during reading and checks the decoded data limit. Finally, it delays synchronous callbacks by 15 ms in alternating trials. This injects local backpressure without changing system network or power settings. The test never truncates the supplied source.
+
+## How to read the samples
+
+Each CSV row groups one operation in one process. A denotes the release, B the candidate. Numbered trials on the same row ran within that process. Empty columns mean there were fewer than three trials. Take the median across populated trials for a given experiment, operation, unit and revision. In rows measured in microseconds, a trial is the mean over 150 edits or 96 commands. Milliseconds cover the operation once. `drawn` counts distinct frame indices observed by the stage, while `calls` counts preparations of the timeline bars.
+
+| Experiment | Work | Process order |
+| --- | --- | --- |
+| edit-archive | Move or grow an area, native builds from Git archives | A B B A |
+| edit-intel | Same archives compiled for Intel under Rosetta | A B B A |
+| live-move | Native editor, longer movie list | A B B A |
+| live-play | Original and take commands, one 96-command trial each | A B B A |
+| live-view | Original playback of four clips | A B B A |
+| view-recording | Original playback of the screen recording alone | B A A B B A |
+| live-score | Play Kinetic takes of 4, 32, 128, 128, 32 and 4 hits | A B B A |
+| live-holds | Open seven clips per launch | A B B A B A A B |
+
+In the score run, strikes cycle through the four keys over three seconds. Each playback starts after 160 ms of settling and ends with a 95 ms wait. Both snapshots were instrumented in temporary source copies with a thread clock immediately inside the `Score.segments` getter and a deferred record before returning. The table counts calls and sums these intervals. Process CPU includes the playback, drawing, instrumentation and waits. The probe in the ruler PR measures just one construction of the bars in a separate loop.
+
+The Recording input was a 330-frame, 1152 × 758 excerpt of our own Keysplice window. The test did not use personal recordings. The actual capture is local. To test another clip, pass its path to the driver. For the main sparse and hold comparisons use the generated inputs above.

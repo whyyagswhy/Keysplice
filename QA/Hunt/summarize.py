@@ -39,10 +39,11 @@ def parse(path, include_cpu):
             metrics[sample + ".load-ms"].append(value("wallMS"))
             if include_cpu:
                 metrics[sample + ".load-cpu-ms"].append(value("cpuMS"))
-        elif kind == "PLAY":
+        elif kind in ("PLAY", "REPLAY"):
+            mode = "take" if kind == "REPLAY" else "source"
             if include_cpu:
-                metrics[sample + ".source-cpu-ms"].append(value("cpuMS"))
-            metrics[sample + ".source-ms"].append(value("elapsedMS"))
+                metrics[f"{sample}.{mode}-cpu-ms"].append(value("cpuMS"))
+            metrics[f"{sample}.{mode}-ms"].append(value("elapsedMS"))
             metrics[sample + ".drawn"].append(value("indices"))
             metrics[sample + ".ticks"].append(value("ticks"))
             fingerprints[sample + ".expected"] = value("of")

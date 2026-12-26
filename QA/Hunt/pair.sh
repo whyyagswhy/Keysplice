@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 source script/env.sh
 if (( $# < 3 )); then
-    echo "Usage: $0 base-revision test-revision edit|paint|source|load|idle|swaps|snapshots [local movies...]" >&2
+    echo "Usage: $0 base-revision test-revision edit|paint|source|take|load|idle|swaps|snapshots [local movies...]" >&2
     exit 2
 fi
 base=$(git rev-parse --verify --end-of-options "$1^{commit}")
@@ -12,7 +12,7 @@ test_rev=$(git rev-parse --verify --end-of-options "$2^{commit}")
 task=$3
 shift 3
 case "$task" in
-    edit|paint|source|load|idle|swaps|snapshots) ;;
+    edit|paint|source|take|load|idle|swaps|snapshots) ;;
     *) echo "Unknown operation $task" >&2; exit 2 ;;
 esac
 if (( $# == 0 )); then set -- Keysplice/Resources/{Delivery,Kinetic}.mp4; fi

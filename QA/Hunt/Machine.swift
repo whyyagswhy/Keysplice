@@ -226,22 +226,36 @@ func logSeries(_ key: String, _ v: [Double]) {
             if pick == "all" || pick == "paint" { try await paint(name) }
             if pick == "all" || pick == "edit" { try await edit(name) }
 
-            if pick == "source" || pick == "all" {
+            if pick == "source" || pick == "take" || pick == "all" {
+                let retimed = pick == "take"
+                if retimed {
+                    guard let movie = deck.clip, !deck.areas.isEmpty else { throw CocoaError(.fileReadUnknown) }
+                    let origin = ProcessInfo.processInfo.systemUptime
+                    for (offset, key) in deck.areas.indices.reversed().enumerated() {
+                        deck.strike(key, at: origin + Double(offset * 26) / Double(movie.rate))
+                    }
+                    deck.stop()
+                    precondition(deck.take.hits.count == deck.areas.count)
+                    try await pause(160)
+                }
                 guard let view = deck.output as? StageView else { throw CocoaError(.fileReadUnknown) }
                 let probe = FrameProbe()
                 view.probe = probe
                 let c = cpu()
                 let before = clockNS()
-                deck.play(.source)
+                deck.play(retimed ? .take : .source)
+                precondition(deck.activity != .idle)
                 let expected = deck.total
                 for _ in 0..<750 where deck.activity != .idle { try await pause(18) }
                 guard deck.activity == .idle else { throw CocoaError(.userCancelled) }
                 try await pause(100)
                 print(
-                    "PLAY", name, "indices", probe.seen.count, "of", expected, "elapsedMS", ms(clockNS() - before),
+                    retimed ? "REPLAY" : "PLAY", name, "indices", probe.seen.count, "of", expected,
+                    "elapsedMS", ms(clockNS() - before),
                     "cpuMS", ms(cpu() - c), "ticks", probe.ticks.count)
                 logSeries("DRAWms", zip(probe.times.dropFirst(), probe.times).map { Double($0 - $1) / 1e6 })
                 view.probe = nil
+                if retimed { deck.reset() }
             }
         }
         deck.closeClip()
