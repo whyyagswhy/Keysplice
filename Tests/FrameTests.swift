@@ -2,6 +2,75 @@ import Compression
 import XCTest
 
 final class FrameTests: XCTestCase {
+    private func heldClip(value: UInt8 = 42) -> Clip {
+        // Six tiles, including partial tiles at both edges. Only the last tile changes first.
+        let size = PixelSize(width: 131, height: 69)
+        let encoder = TileEncoder(size)
+        let scratch = UnsafeMutableRawPointer.allocate(
+            byteCount: max(1, compression_encode_scratch_buffer_size(COMPRESSION_LZ4)), alignment: 64)
+        defer { scratch.deallocate() }
+        var bytes = Data(repeating: 255, count: size.pixels * 4)
+        func frame() -> Picture {
+            bytes.withUnsafeBytes { encoder.store($0.baseAddress!, scratch: scratch) }
+        }
+        let first = frame()
+        let initialHold = frame()
+        bytes[bytes.count - 4] = value
+        let changed = frame()
+        let hold = frame()
+        bytes[0] = 0
+        let final = frame()
+        let finalHold = frame()
+        let incomplete = Picture(tiles: Array(final.tiles.dropLast()), byteCount: 0)
+        // Insert another copy of a nonzero-byte picture, as the decoder does for a gap in timestamps.
+        let frames = [first, initialHold, changed, changed, hold, final, finalHold, incomplete]
+        return Clip(
+            url: URL(fileURLWithPath: "/held.mp4"), size: size, original: size, rate: 60,
+            frames: frames, field: MotionField(size: size), suggestions: [])
+    }
+
+    func testSourceCacheHandlesHoldsSkippedChangesAndBackwardSeeks() throws {
+        let clip = heldClip()
+        let painter = Painter(clip)
+        let start = try XCTUnwrap(painter.source(at: 0))
+        XCTAssertTrue(start === painter.source(at: 1))
+        let changed = try XCTUnwrap(painter.source(at: 4))
+        XCTAssertFalse(changed === start)
+        XCTAssertTrue(changed === painter.source(at: 4))
+        XCTAssertTrue(changed === painter.source(at: 3))
+        XCTAssertTrue(changed === painter.source(at: 2))
+        let final = try XCTUnwrap(painter.source(at: 6))
+        XCTAssertFalse(final === changed)
+        XCTAssertNil(painter.source(at: -1))
+        XCTAssertNil(painter.source(at: clip.frames.count))
+        XCTAssertNil(painter.source(at: 7))
+        XCTAssertTrue(final === painter.source(at: 5))
+        XCTAssertTrue(start === painter.source(at: 0))
+        for index in [6, 1, 4, 5, 2, 3, 0, 4, 1, 5, 6] {
+            let expected = try XCTUnwrap(clip.frames[index].makeImage(clip.size)?.dataProvider?.data)
+            let actual = try XCTUnwrap(painter.source(at: index)?.dataProvider?.data)
+            XCTAssertEqual(actual as Data, expected as Data, "frame \(index)")
+        }
+    }
+
+    func testSourceCacheDoesNotCrossComparisonOrClipBoundaries() throws {
+        let clip = heldClip()
+        let painter = Painter(clip)
+        let box = PixelBox(x: 0, y: 0, width: clip.size.width, height: clip.size.height)
+        let area = Movement(box: box, first: 2, last: 4, energy: Array(repeating: 1, count: clip.frames.count))
+        var state = Arrangement(areas: [area])
+        state.take.strike(0, frame: 0, rate: clip.rate)
+        let source = try XCTUnwrap(painter.source(at: 5))
+        let take = try XCTUnwrap(painter.composite(state, at: 5))
+        XCTAssertNotEqual(source.dataProvider?.data as Data?, take.dataProvider?.data as Data?)
+        XCTAssertTrue(source === painter.source(at: 5))
+        XCTAssertTrue(take === painter.composite(state, at: 5))
+
+        let replacement = heldClip(value: 127)
+        let other = try XCTUnwrap(Painter(replacement).source(at: 5))
+        XCTAssertNotEqual(source.dataProvider?.data as Data?, other.dataProvider?.data as Data?)
+    }
+
     func testTilesHandleNoiseCompressionSharingAndFringes() throws {
         let size = PixelSize(width: 139, height: 197)
         let encoder = TileEncoder(size)

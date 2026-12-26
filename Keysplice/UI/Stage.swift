@@ -85,10 +85,14 @@ struct Stage: NSViewRepresentable {
 
     func displayFrame() {
         guard let deck, let current = deck.clip, current.url == clip.url else { return }
-        picture =
+        let next =
             deck.channel == .source
             ? painter.source(at: deck.head.frame)
             : painter.composite(deck.state, at: deck.head.frame)
+        // A held picture during source playback needs no extra invalidation. Keep the
+        // clock running and leave AppKit's own redraws (including resizes) intact.
+        if deck.activity == .original && deck.head.frame > 0 && next === picture { return }
+        picture = next
         needsDisplay = true
     }
 
