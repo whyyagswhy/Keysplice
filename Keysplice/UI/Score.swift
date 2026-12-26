@@ -8,6 +8,11 @@ struct Score: View {
     @FocusState private var focused: Bool
 
     private var segments: [(Int, Int, Int)] {
+        if deck.editor != nil {
+            return deck.draftMovements.enumerated().compactMap { key, region in
+                region.map { (key, $0.first, $0.last + 1) }
+            }
+        }
         if deck.channel == .source {
             return deck.areas.enumerated().map { ($0.offset, $0.element.first, $0.element.last + 1) }
         }
@@ -32,14 +37,15 @@ struct Score: View {
                 let total = max(1, deck.total)
                 let frame = deck.head.frame
                 let bars = segments
+                let rowCount = deck.editor?.boxes.count ?? deck.areas.count
                 GeometryReader { proxy in
                     Canvas { ctx, size in
                         let width = max(1, size.width - 8)
                         let tick = width / CGFloat(total)
                         let guide = palette.ink.opacity(palette.dark ? 0.18 : 0.13)
-                        let lane = max(1, min(6.0, (size.height - 12) / CGFloat(max(1, deck.areas.count))))
-                        let top = (size.height - lane * CGFloat(deck.areas.count)) / 2
-                        for row in deck.areas.indices {
+                        let lane = max(1, min(6.0, (size.height - 12) / CGFloat(max(1, rowCount))))
+                        let top = (size.height - lane * CGFloat(rowCount)) / 2
+                        for row in 0..<rowCount {
                             let y = top + lane * (CGFloat(row) + 0.5)
                             ctx.fill(Path(CGRect(x: 4, y: round(y), width: width, height: 1)), with: .color(guide))
                         }

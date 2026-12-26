@@ -7,6 +7,9 @@ final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
     var window: InstrumentWindow!
 
     static func main() {
+        #if KEYSPLICE_AUDIT
+        if CommandLine.arguments.dropFirst().first == "--provide-drop" { Audit.provideDrop() }
+        #endif
         let app = NSApplication.shared
         app.setActivationPolicy(.regular)
         let delegate = KeyspliceApp()
@@ -15,6 +18,12 @@ final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        // Supply the bundled artwork even when LaunchServices still has a generic icon
+        // cached for a development build at the same path.
+        if let url = Bundle.main.url(forResource: "Keysplice", withExtension: "icns"),
+           let art = NSImage(contentsOf: url) {
+            NSApp.applicationIconImage = art
+        }
         let frame = NSRect(x: 0, y: 0, width: 1080, height: 710)
         window = InstrumentWindow(contentRect: frame, styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
                                   backing: .buffered, defer: false)
@@ -95,6 +104,16 @@ final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
 final class InstrumentWindow: NSWindow {
     weak var deck: Deck?
+
+    override func performKeyEquivalent(with event: NSEvent) -> Bool {
+        if let deck, let next = deck.pending, attachedSheet == nil,
+           event.modifierFlags.intersection([.command, .shift, .option, .control]) == .command,
+           event.charactersIgnoringModifiers?.lowercased() == "d" {
+            if !event.isARepeat { deck.fulfill(next) }
+            return true
+        }
+        return super.performKeyEquivalent(with: event)
+    }
 
     override func sendEvent(_ event: NSEvent) {
         if attachedSheet == nil && deck?.handle(event) == true { return }

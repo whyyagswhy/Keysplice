@@ -9,16 +9,16 @@ final class DropHost: NSHostingView<Console> {
     @MainActor required dynamic init?(coder: NSCoder) { nil }
 
     override func draggingEntered(_ sender: NSDraggingInfo) -> NSDragOperation {
-        accepts(sender)
+        accepts(sender.draggingPasteboard)
     }
 
     override func draggingUpdated(_ sender: NSDraggingInfo) -> NSDragOperation {
-        accepts(sender)
+        accepts(sender.draggingPasteboard)
     }
 
-    private func accepts(_ sender: NSDraggingInfo) -> NSDragOperation {
+    func accepts(_ board: NSPasteboard) -> NSDragOperation {
         let deck = rootView.deck
-        let allowed = deck.available && window?.attachedSheet == nil && sender.draggingPasteboard.types?.contains(.fileURL) == true
+        let allowed = deck.available && window?.attachedSheet == nil && board.types?.contains(.fileURL) == true
         if deck.draggedOver != allowed { deck.draggedOver = allowed }
         return allowed ? .copy : []
     }

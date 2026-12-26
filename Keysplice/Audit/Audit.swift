@@ -19,6 +19,7 @@ import AppKit
             let audit = Audit(app, path: path)
             do {
                 try await audit.scenario()
+                app.deck.targetPasteboard.releaseGlobally()
                 print("PASS")
                 app.deck.quitting = true
                 NSApp.terminate(nil)
@@ -34,7 +35,8 @@ import AppKit
         try await Task.sleep(for: .milliseconds(milliseconds))
     }
 
-    func snapshot(_ name: String) throws {
+    func snapshot(_ name: String, of surface: NSWindow? = nil) throws {
+        let window = surface ?? self.window
         guard let v = window.contentView?.superview, !v.bounds.isEmpty else {
             throw CheckFailure("No frame to capture at \(window.frame), minimum \(window.minSize)")
         }
@@ -63,6 +65,11 @@ import AppKit
     }
 
     func scenario() async throws {
+        if root.lastPathComponent.hasPrefix("round-") {
+            deck.auditDirectory = root
+            try await round()
+            return
+        }
         for _ in 0..<250 where deck.loading { try await pause(70) }
         deck.auditDirectory = root
         if root.lastPathComponent.hasPrefix("bench-") {

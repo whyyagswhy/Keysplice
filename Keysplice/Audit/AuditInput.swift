@@ -32,6 +32,10 @@ extension Audit {
         for submenu in NSApp.mainMenu?.items.compactMap(\.submenu) ?? [] {
             if let item = submenu.items.first(where: { $0.target === app && $0.tag == action.rawValue }) {
                 submenu.update()
+                if !item.isEnabled || !app.validateMenuItem(item) {
+                    print("menu state", item.title, "AppKit",item.isEnabled,"delegate",app.validateMenuItem(item),
+                          "undo",deck.history.canUndo,"redo",deck.history.canRedo,"activity",deck.activity)
+                }
                 try expect(item.isEnabled && app.validateMenuItem(item), "enabled \(item.title)")
                 submenu.performActionForItem(at: submenu.index(of: item))
                 return
@@ -42,17 +46,19 @@ extension Audit {
 
     @discardableResult
     func shortcut(_ letter: String, _ code: UInt16, flags: NSEvent.ModifierFlags = .command) -> Bool {
-        let e = NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: flags,
-                                 timestamp: ProcessInfo.processInfo.systemUptime,
-                                 windowNumber: window.windowNumber, context: nil, characters: letter,
-                                 charactersIgnoringModifiers: letter, isARepeat: false, keyCode: code)!
-        let found = NSApp.mainMenu?.performKeyEquivalent(with: e) ?? false
+        // Core Graphics supplies the current keyboard layout's real shifted character pair.
+        // No global event is posted. Only this application's menu sees the event.
+        let options = flags
+        guard let raw = CGEvent(keyboardEventSource: nil, virtualKey: code, keyDown: true) else { return false }
+        raw.flags = CGEventFlags(rawValue:UInt64(options.rawValue))
+        guard let e = NSEvent(cgEvent:raw) else { return false }
+        let found = NSApp.mainMenu?.performKeyEquivalent(with:e) ?? false
         print("shortcut",letter,found)
         return found
     }
 
     /// Coordinates from the top-left of the app window in points.
-    func mouse(_ x: Double, _ y: Double, to end: CGPoint? = nil) async throws {
+    func mouse(_ x: Double, _ y: Double, to end: CGPoint? = nil, settle: Int = 165) async throws {
         let source = NSPoint(x: x, y: window.frame.height-y)
         let dest = end.map { NSPoint(x: $0.x, y: window.frame.height-$0.y) } ?? source
         let view = window.contentView!.superview!.hitTest(source)
@@ -66,7 +72,7 @@ extension Audit {
             NSApp.postEvent(event,atStart:false)
             if end != nil { try await pause(30) }
         }
-        try await pause(165)
+        try await pause(settle)
     }
 
     func controlStudy() async throws {

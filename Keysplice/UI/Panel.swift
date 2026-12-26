@@ -25,7 +25,9 @@ struct Panel: View {
                     .foregroundStyle(.white.opacity(0.82))
                 HStack(spacing: 15) {
                     Button("Keep Take") { deck.pending = nil }
+                        .help("Keep this take and cancel  (Return or Esc)")
                     Button("Discard Take", role: .destructive) { deck.fulfill(request) }
+                        .help("Discard this take  (⌘D)")
                 }
             } else if deck.showGuide {
                 Guide(deck: deck)

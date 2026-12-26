@@ -44,12 +44,14 @@ struct SmallControl: ButtonStyle {
     var prominent = false
     func makeBody(configuration: Configuration) -> some View {
         let finish = Finish(scheme)
+        let destructive = configuration.role == .destructive
         configuration.label
             .font(.system(size: 14, weight: .semibold))
-            .foregroundStyle(prominent ? finish.shell : finish.ink)
+            .foregroundStyle(destructive ? Color(hex: 0xFFA08B) : (prominent ? finish.shell : finish.ink))
             .padding(.horizontal, prominent ? 15 : 10)
             .frame(minHeight: 33)
-            .background(prominent ? finish.ink : .clear, in: Capsule())
+            .background(destructive ? Color(hex: 0x422F2C) : (prominent ? finish.ink : .clear), in: Capsule())
+            .overlay { if destructive { Capsule().stroke(Color(hex: 0xBB634F), lineWidth: 1) } }
             .background(finish.ink.opacity(configuration.isPressed ? 0.15 : 0), in: Capsule())
             .opacity(!enabled ? 0.43 : configuration.isPressed ? 0.72 : 1)
             .contentShape(Rectangle())

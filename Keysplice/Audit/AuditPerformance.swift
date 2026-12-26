@@ -47,6 +47,11 @@ import Darwin
     }
 }
 
+private final class TileReference {
+    weak var tile: Picture.Tile?
+    init(_ tile: Picture.Tile?) { self.tile = tile }
+}
+
 extension Audit {
     func footprint(_ label: String) -> Double {
         var info = task_vm_info()
@@ -141,9 +146,12 @@ extension Audit {
         }
         try await instrumentedReplay("warmed",channel:.source,stride:0)
         try await idle("final")
+        let firstFrame = TileReference(deck.clip?.frames.first?.tiles.first)
+        let lastFrame = TileReference(deck.clip?.frames.last?.tiles.last)
         deck.closeClip()
-        try await pause(550)
+        try await pause(650)
         _ = footprint("unloaded")
+        try expect(firstFrame.tile == nil && lastFrame.tile == nil && deck.output == nil, "released output and clip tiles")
     }
 }
 #endif

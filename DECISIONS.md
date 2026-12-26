@@ -1,6 +1,6 @@
 # Decisions
 
-* The project directory started empty and inherited a Git root outside the allowed folder. Use a separate local repository and no remote. Restrict writes, fixtures and captures to this root. Build on this Mac, as the task specifically requires macOS and the Hermes contribution instructions govern a different repository.
+* The project directory started empty and inherited a Git root outside the allowed folder. Use an independent Git repository in this folder. Keep work files, fixtures, build products and captures here. Build and test on this Mac.
 * No user input or approval is expected in the design process. Make each phase reviewable in Git and keep going. Never grant permissions, send input to another app or capture the desktop. Use scoped window capture or AppKit rendering. Use a per-process Xcode selection.
 * Drop the motion-to-curve idea after finding two versions. Drop the scrollable video after finding an exact click-to-time canvas. Reject the screenshot proof even though a native implementation could have been faster. An obscure part of SlimSnap already does the central comparison. Explore a different question, the timing relationships among multiple parts of one screen, without generating animation code.
 * Chose Keysplice, the keyboard timing experiment. Keep it silent and local. The source movie is a flattened recording, including the bundled example. Do not smuggle layer information into the example. Get the same result with the same analysis as an import. A take should be something another person can see and implement.

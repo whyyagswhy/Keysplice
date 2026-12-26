@@ -1,5 +1,6 @@
 import AppKit
 import ImageIO
+import CoreText
 
 /// Use ImageIO thumbnails to review the app's own PNGs without loading a whole round into memory.
 @main @MainActor enum Sheet {
@@ -22,6 +23,8 @@ import ImageIO
         NSColor(srgbRed:0.115,green:0.115,blue:0.125,alpha:1).setFill()
         NSRect(x:0,y:0,width:width,height:height).fill()
         c.interpolationQuality = .high
+        let font = CTFontCreateWithName("Menlo" as CFString, 12, nil)
+        let white = CGColor(gray: 1, alpha: 1)
         for (i, url) in inputs.enumerated() {
             try autoreleasepool {
                 let options: [CFString: Any] = [
@@ -40,8 +43,13 @@ import ImageIO
                 let rect = CGRect(x:x+(CGFloat(side)-w)/2,y:y+23+(CGFloat(step-23)-h)/2,width:w,height:h)
                 c.draw(image,in:rect)
                 let text = url.deletingPathExtension().lastPathComponent
-                text.draw(at:.init(x:rect.minX,y:y+4),withAttributes:[
-                    .font:NSFont.monospacedSystemFont(ofSize:12,weight:.medium),.foregroundColor:NSColor.white])
+                let value = NSAttributedString(string: text, attributes: [
+                    NSAttributedString.Key(kCTFontAttributeName as String): font,
+                    NSAttributedString.Key(kCTForegroundColorAttributeName as String): white
+                ])
+                c.textMatrix = .identity
+                c.textPosition = CGPoint(x: rect.minX, y: y+8)
+                CTLineDraw(CTLineCreateWithAttributedString(value),c)
             }
         }
         NSGraphicsContext.current = nil

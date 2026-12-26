@@ -1,7 +1,7 @@
 import AppKit
 
 enum Command: Int, CaseIterable {
-    case open, demo, delivery, export, closeClip, undo, redo, copy, edit, source, play, reset
+    case about, open, demo, delivery, export, closeClip, undo, redo, copy, edit, source, play, reset
     case keyA, keyS, keyD, keyF, guides, help
 
     var key: Int? {
@@ -34,7 +34,7 @@ extension KeyspliceApp: NSMenuItemValidation {
         }
 
         let app = category("Keysplice")
-        app.addItem(withTitle: "About Keysplice", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+        command(app, "About Keysplice", .about, "")
         app.addItem(.separator())
         app.addItem(withTitle: "Hide Keysplice", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
         app.addItem(.separator())
@@ -78,7 +78,7 @@ extension KeyspliceApp: NSMenuItemValidation {
         windows.addItem(withTitle: "Zoom", action: #selector(NSWindow.performZoom(_:)), keyEquivalent: "")
 
         let help = category("Help")
-        command(help, "How to Play", .help, "?")
+        command(help, "How to Play", .help, "/")
         NSApp.mainMenu = menu
     }
 
@@ -106,6 +106,7 @@ extension KeyspliceApp: NSMenuItemValidation {
 extension Deck {
     func permits(_ command: Command) -> Bool {
         switch command {
+        case .about: true
         case .open, .demo, .delivery: available
         case .export, .copy, .reset: ready && hasTake
         case .closeClip, .edit, .source, .play: ready
@@ -120,6 +121,8 @@ extension Deck {
     func perform(_ command: Command) {
         guard permits(command) else { return }
         switch command {
+        case .about:
+            NSApp.orderFrontStandardAboutPanel(options: [.applicationIcon: NSApp.applicationIconImage as Any])
         case .open: chooseClip()
         case .demo: openDemo()
         case .delivery: openDemo("Delivery")

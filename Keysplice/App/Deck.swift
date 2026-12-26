@@ -21,7 +21,17 @@ import Observation
     private(set) var progress = 0.0
     private(set) var liveTake = Take()
     private(set) var pressed: Set<Int> = []
-    var editor: AreaDraft?
+    var editor: AreaDraft? {
+        didSet {
+            guard oldValue?.boxes != editor?.boxes else { return }
+            let old = draftMovements
+            draftMovements = (editor?.boxes ?? []).map { box in
+                if let cached = old.first(where: { $0?.box == box }) { return cached }
+                return clip?.field.movement(in: box)
+            }
+        }
+    }
+    private(set) var draftMovements: [Movement?] = []
     @ObservationIgnored private var priorPosition: (Channel, Int)?
     var problem: String?
     var problemTitle = "Couldn’t open clip"
@@ -38,9 +48,10 @@ import Observation
     @ObservationIgnored var exportTask: Task<Void, Never>?
     @ObservationIgnored var messageTask: Task<Void, Never>?
     #if KEYSPLICE_AUDIT
+    var auditReduceMotion = false
     var auditDirectory: URL?
     @ObservationIgnored weak var auditPanel: NSSavePanel?
-    var targetPasteboard = NSPasteboard.withUniqueName()
+    var targetPasteboard = NSPasteboard(name: .init("studio.keysplice.test-" + UUID().uuidString))
     #else
     var targetPasteboard: NSPasteboard { .general }
     #endif
@@ -55,6 +66,14 @@ import Observation
     @ObservationIgnored private var loadNumber: Int = 0
     @ObservationIgnored private var loadTask: Task<Void, Never>?
     @ObservationIgnored private var deadline: Task<Void, Never>?
+
+    func reduceMotion(_ preference: Bool) -> Bool {
+        #if KEYSPLICE_AUDIT
+        preference || auditReduceMotion
+        #else
+        preference
+        #endif
+    }
 
     var rate: Int { clip?.rate ?? 60 }
     var areas: [Movement] { history.value.areas }
@@ -317,12 +336,12 @@ extension Deck {
     }
 
     func endEditing(apply: Bool) {
-        guard let clip, let draft = editor else { return }
+        guard clip != nil, let draft = editor else { return }
         if apply && draft.boxes != areas.map(\.box) {
             guard !draft.boxes.isEmpty else { return }
             var changes: [Movement] = []
-            for (i, box) in draft.boxes.enumerated() {
-                guard let movement = clip.field.movement(in: box) else {
+            for i in draft.boxes.indices {
+                guard draftMovements.indices.contains(i), let movement = draftMovements[i] else {
                     editor?.selected = i
                     editor?.message = "No motion in \(Keys.names[i]). Expand that area or remove it."
                     return

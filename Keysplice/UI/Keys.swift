@@ -22,7 +22,8 @@ private struct InstrumentKey: View {
     let area: Movement
     let index: Int
     let palette: Finish
-    @Environment(\.accessibilityReduceMotion) private var reduced
+    @Environment(\.accessibilityReduceMotion) private var reducedBySystem
+    private var reduced: Bool { deck.reduceMotion(reducedBySystem) }
 
     private var cue: String {
         let value = deck.channel == .source ? area.first : deck.take.hits.first { $0.area == index }?.frame
