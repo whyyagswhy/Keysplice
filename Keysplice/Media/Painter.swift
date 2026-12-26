@@ -6,6 +6,8 @@ final class Painter {
     private let clip: Clip
     private let still: Data
     private let firstImage: CGImage?
+    private var sourceFrame = 0
+    private var sourceImage: CGImage?
     private let scratch = UnsafeMutableRawPointer.allocate(byteCount: Picture.side * Picture.side * 4, alignment: 64)
     private var previous: [Int] = []
     private var lastAreas: [PixelBox] = []
@@ -15,15 +17,27 @@ final class Painter {
         self.clip = clip
         let image = clip.frames.first?.makeImage(clip.size)
         firstImage = image
+        sourceImage = image
         still = image?.dataProvider?.data as Data? ?? Data()
     }
 
     deinit { scratch.deallocate() }
 
     func source(at frame: Int) -> CGImage? {
-        if frame == 0 { return firstImage }
         guard clip.frames.indices.contains(frame) else { return nil }
-        return clip.frames[frame].makeImage(clip.size)
+        if frame == sourceFrame { return sourceImage }
+
+        // Tile objects are immutable. Compare with the actual cached picture, even when
+        // scrubbing backwards or skipping a change. A zero byte count only describes
+        // the delta from a picture's predecessor in the file.
+        if frame == 0 {
+            sourceImage = firstImage
+        } else if !clip.frames[frame].tiles.elementsEqual(clip.frames[sourceFrame].tiles, by: ===) {
+            guard let image = clip.frames[frame].makeImage(clip.size) else { return nil }
+            sourceImage = image
+        }
+        sourceFrame = frame
+        return sourceImage
     }
 
     func composite(_ state: Arrangement, at frame: Int) -> CGImage? {
