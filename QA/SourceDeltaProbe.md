@@ -20,7 +20,7 @@ QA/measure-source-deltas.sh 64f430c Keysplice/Resources/{Delivery,Kinetic}.mp4 \
 
 Each decoded clip drives both painters, with a fresh painter at the start of every timed pass. Forward and reverse passes visit every frame. Step alternates the two middle frames. Scrub jumps forward 23 frames modulo the clip length. Seek repeats a position ten times before advancing by one. Step, scrub and seek use the same 96 requests and starting positions as the window probe. The last image stays alive until its replacement arrives.
 
-Each figure is the median of four mean times per request, alternating which implementation runs first. CPU time covers the calling thread. Elapsed time uses the uptime clock. Neither includes open, decode of the movie file, input delivery or window drawing. Frame assembly still includes unpacking compressed tiles. Ratios divide the before median by the after median. The machine was shared. Elapsed times include stalls from other jobs.
+Each figure is the median of four mean times per request. I alternated which painter ran first. The [140 pairs](Hunt/deltas.csv) cover four trials of each route on each clip. The CPU clock follows the calling thread. Elapsed time includes stalls from other jobs on the Mac. Both clocks cover unpacking tiles and assembling the frame. They leave out opening the file, decoding the movie, delivering input and drawing the window.
 
 The paired File Copy sweep used 197 µs per frame instead of 2,387 µs (12.10×). On its two alternating frames, just two of 216 tiles usually change. That case showed the largest CPU ratio at 19.76×. Continuous random noise gave no useful savings. Compared with the baseline, its CPU times ranged from 3% slower to 1% faster depending on the sequence.
 

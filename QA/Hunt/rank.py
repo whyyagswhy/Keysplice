@@ -1,4 +1,4 @@
-"""Check the ranking of all five PRs against the local measurements."""
+"""Check the ranking against the original hunt and the partial-frame follow-up."""
 import csv
 import math
 from pathlib import Path
@@ -38,6 +38,25 @@ def read_rows():
     return records
 
 
+def frame_measurement():
+    # The follow-up uses all five earlier changes as its baseline. Keep it out of
+    # the original sample file, which always compares with 06d0f2a.
+    trials = {}
+    with Path(__file__).with_name("deltas.csv").open(newline="", encoding="utf-8") as file:
+        for row in csv.DictReader(file):
+            key = (row["clip"], row["route"])
+            trial = int(row["trial"])
+            group = trials.setdefault(key, {})
+            values = tuple(float(row[side + "-cpu-us"]) for side in ("before", "after"))
+            if trial in group or any(v <= 0 or not math.isfinite(v) for v in values):
+                raise ValueError(f"Check the timings for {key}, trial {trial}.")
+            group[trial] = values
+    if len(trials) != 35 or any(set(group) != {1, 2, 3, 4} for group in trials.values()):
+        raise ValueError("Expected four pairs for each of five routes on seven clips.")
+    a, b = map(median, zip(*trials["Delivery", "step"].values()))
+    return a / b, 7, "Delivery-step", "thread-us", a, b
+
+
 def ranked(records):
     results = []
     for pr, name, case, unit, factor in MEASURES:
@@ -46,6 +65,7 @@ def ranked(records):
                        for value in series) * factor for side in "AB")
         displayed = unit if factor == 1 else "thread-us"
         results.append((a / b, pr, case, displayed, a, b))
+    results.append(frame_measurement())
     return sorted(results, reverse=True)
 
 
@@ -54,13 +74,13 @@ def verify_result_table(results):
     table = report.read_text(encoding="utf-8").split("## Running rank", 1)[1].split("## ", 1)[0]
     entries = [line for line in table.splitlines() if line.startswith("| ") and "](https://" in line]
     if len(entries) != len(results):
-        raise ValueError("The ranking needs one row for each of the five PRs.")
+        raise ValueError("The ranking needs one row for each measured change.")
     ratings = []
     for n, ((ratio, pr, _, clock, before, after), line) in enumerate(zip(results, entries), 1):
         position, link, _, times, gain, size, risk = (s.strip() for s in line.strip("|").split("|"))
-        label = f"[#{pr}](https://github.com/whyyagswhy/Keysplice/pull/{pr})"
+        label = f"[#{pr}](https://github.com/whyyagswhy/keysplice/pull/{pr})"
         expected = "High" if ratio >= 10 else "Medium" if ratio >= 2 else "Low"
-        if position != str(n) or link != label or expected != size or risk not in {"Low", "Medium", "High"}:
+        if position != str(n) or link.lower() != label or expected != size or risk not in {"Low", "Medium", "High"}:
             raise ValueError(f"Check the rank, link, win size and risk for #{pr}.")
         if gain != (f"{ratio:.0f}×" if ratio >= 100 else f"{ratio:.2f}×"):
             raise ValueError(f"The gain for #{pr} doesn't match the measured times.")
@@ -77,9 +97,9 @@ def verify_result_table(results):
 
 if __name__ == "__main__":
     data = read_rows()
-    print(f"{len(data):,} rows with matched A and B measurements")
     results = ranked(data)
     ratings = verify_result_table(results)
+    print(f"{len(data):,} original rows and 140 pairs from the partial-frame test")
     for index, ((ratio, pr, case, unit, before, after), (size, risk)) in enumerate(zip(results, ratings), 1):
         print(f"{index}. #{pr}  {case:20} {unit:12} {before:10.4f} → {after:9.4f}  "
               f"{ratio:7.2f}× {size} win, {risk} risk")

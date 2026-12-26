@@ -331,3 +331,8 @@ The [measurements](10WH.md) separate time in the controller, drawing and the ent
 
 * I opened a landscape movie and replaced the test file with a portrait movie at the same path. My first test required SwiftUI to keep the original view. It rebuilt the view while loading, so that check failed before it looked at the image. The revised test checks the visible pixels and also sends the replacement to the original view. Both showed the first portrait frame. The take, comparison and resize checks passed on the same run.
 * The combined build spent 6% more CPU stepping between two changing frames in File Copy. It also used more memory in one of four measurements shortly after closing a clip. I kept all the [paired results](QA/Hunt/integrated.csv), including the slower cases. Replaying a long pause and editing a large area both cost less.
+
+## When only part of a frame changes
+
+* Stepping forwards and backwards in File Copy kept unpacking unchanged tiles. Copying the last good picture and replacing the changed tiles brought main-thread CPU per step from 1,880 to 97 µs. A clip made of random noise is a poor case for reuse. In that test the painter falls back to unpacking the full image and used up to 3% more CPU.
+* The first draft of the memory check failed to compile with warnings treated as errors. Swift warned about two local weak variables. I moved them onto a small object that observes the view and a tile without holding either one alive.

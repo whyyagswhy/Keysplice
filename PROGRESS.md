@@ -429,3 +429,9 @@ The input and comparison runs passed 120 and 133 checks. I compared the visible 
 ## 19:23 UTC · Playback, edits and the timeline
 
 All nine sets of window tests finished. The two apps produced the same 15 images in all four launches. Both runs of the combined app drew every expected frame in the source and take checks. A 128-hit replay rebuilt the bars twice instead of 252 times. Total CPU for that replay fell 27%. I saved [all 271 rows](QA/Hunt/integrated.csv), including the higher cost of stepping between File Copy frames. Next I'll check that cost, the memory reading after closing a clip and the candidate build.
+
+## 19:34 UTC · Stepping between two different pictures
+
+I measured the changing frames in File Copy before changing the painter. Each step built a new picture, but 99% of the tile positions stayed the same. In a separate worktree I tried copying the picture and unpacking the few changed tiles. The first two passes matched the old output, so I repeated the test with short edges, jumps, a corrupt tile and a movie made of random noise.
+
+All 48 tests passed. The [frame test](QA/SourceDeltaProbe.md) compared 5,316 frames with full decodes. The new painter took 127 µs per step, down from 2,513 µs. In a window the same step went from 1,880 µs to 97 µs. All 15 captures matched in four launches. Next I'll check how the app lets go of the last clip and retest the release candidate.
