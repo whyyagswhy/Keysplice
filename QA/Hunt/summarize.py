@@ -39,6 +39,12 @@ def parse(path, include_cpu):
             metrics[sample + ".load-ms"].append(value("wallMS"))
             if include_cpu:
                 metrics[sample + ".load-cpu-ms"].append(value("cpuMS"))
+        elif kind == "SCORE":
+            metrics[sample + ".bar-builds"].append(value("calls"))
+            fingerprints.setdefault(sample + ".frames", []).append(value("frames"))
+            if include_cpu:
+                metrics[sample + ".bars-thread-us"].append(value("threadUS"))
+                metrics[sample + ".replay-cpu-ms"].append(value("cpuMS"))
         elif kind in ("PLAY", "REPLAY"):
             mode = "take" if kind == "REPLAY" else "source"
             if include_cpu:

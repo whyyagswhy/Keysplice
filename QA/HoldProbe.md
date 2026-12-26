@@ -58,7 +58,7 @@ for exe in stageBefore stageAfter stageAfter stageBefore stageBefore stageAfter 
 done
 ```
 
-In `Bank.store`, `store_ms` adds up elapsed time after decoding and resizing, `storeCPU_ms` counts thread CPU time and `held_ms` counts elapsed time on identical samples. For `p50us` and `p95us`, the probe sorts elapsed times and takes the values at `count / 2` and `count * 95 / 100`. Compare the median for each movie across runs.
+The timer wraps `FrameBank.store` (formerly `Bank.store`). `store_ms` adds up elapsed time after decoding and resizing, `storeCPU_ms` counts thread CPU time and `held_ms` counts elapsed time on identical samples. For `p50us` and `p95us`, the probe sorts elapsed times and takes the values at `count / 2` and `count * 95 / 100`. Compare the median for each movie across runs.
 
 ## Measurements on a shared Apple silicon Mac
 

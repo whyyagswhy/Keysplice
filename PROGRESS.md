@@ -415,3 +415,9 @@ I opened the public README, guide, release notes and performance report signed o
 ## 19:02 UTC · Five changes in the same window
 
 I merged the five performance branches into a checkout of `e630809`. All 46 tests passed together. The original 1,728 rows still give the same [ranking](10WH.md). Both the original and the combined app handled interrupted reads, the memory limit, slow reads and cancelled writes with IP access blocked. All three exports on each side reopened at 116 frames. The next checks cover the individual branches, the window and the packaged app.
+
+## 19:09 UTC · Rechecking the five branches
+
+I built and tested the five individual branches in separate worktrees before pushing them. Playback passed 38 tests, area edits 40, takes 37, the ruler 37 and import 38. Each branch contains the updated wording from main. A new test for small color changes between identical frames brought the combined suite to 47 passing tests. The motion probe returned the same checksums for all 45 comparisons.
+
+I added a `score` run to the window tests. It records how often the app rebuilds the timeline during a real replay and how much CPU time it spends doing so. The instrumentation goes into throwaway copies of both apps.

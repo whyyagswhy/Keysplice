@@ -30,6 +30,8 @@ I ran one warm-up batch on an Apple M4, then timed seven batches of 1,024 calls 
 
 ## What changed during playback
 
+Run `QA/Hunt/pair.sh e630809 HEAD score` to measure a full replay in the app with all five changes. The [window test guide](Hunt/README.md) explains the clocks. The numbers below are from the original test of the ruler change alone.
+
 I also tried each build in a separate offline window test, in A, B, B, A order. The old build called the getter 207 times for 4 hits, 246 times for 32 hits and 252 times for 128 hits. The new one called it twice in each case. Every expected frame appeared.
 
 At 128 hits I measured four playbacks per build. Median thread CPU time for preparing the bars fell from 55.996 ms to 0.009 ms. Across the whole process, CPU time fell from 1,285.38 to 1,128.08 ms. **Short takes were different.** With 4 hits, whole-process CPU time rose from 855.68 to 878.34 ms. The 81.5× in the table is for building the bars once.

@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 source script/env.sh
 if (( $# < 3 )); then
-    echo "Usage: $0 base-revision test-revision edit|paint|source|take|load|idle|swaps|snapshots [local movies...]" >&2
+    echo "Usage: $0 base-revision test-revision edit|paint|source|take|score|load|idle|swaps|snapshots [local movies...]" >&2
     exit 2
 fi
 base=$(git rev-parse --verify --end-of-options "$1^{commit}")
@@ -12,7 +12,7 @@ test_rev=$(git rev-parse --verify --end-of-options "$2^{commit}")
 task=$3
 shift 3
 case "$task" in
-    edit|paint|source|take|load|idle|swaps|snapshots) ;;
+    edit|paint|source|take|score|load|idle|swaps|snapshots) ;;
     *) echo "Unknown test $task. Run the script without arguments to see the test names." >&2; exit 2 ;;
 esac
 if (( $# == 0 )); then set -- Keysplice/Resources/{Delivery,Kinetic}.mp4; fi
@@ -37,6 +37,21 @@ build_snapshot() {
     local app="$dir/Keysplice.app"
     mkdir -p "$app/Contents/MacOS"
     timeout 30s git archive "$2" Keysplice | tar -xf - -C "$dir"
+    if [[ "$task" == score ]]; then
+        python3 -B - "$dir/Keysplice/UI/Score.swift" <<'PY'
+import sys
+from pathlib import Path
+
+file = Path(sys.argv[1])
+source = file.read_text()
+start = "private var segments: [(Int, Int, Int)] {"
+if source.count(start) != 1:
+    raise SystemExit("Can't find a single Score.segments getter to time.")
+file.write_text(source.replace(start, start + """
+        let began = thread()
+        defer { BarCounter.record(since: began) }"""))
+PY
+    fi
     cp -R "$dir/Keysplice/Resources" "$app/Contents/"
     cat > "$app/Contents/Info.plist" <<PLIST
 <?xml version="1.0" encoding="UTF-8"?>

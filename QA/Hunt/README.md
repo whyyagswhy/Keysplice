@@ -2,23 +2,24 @@
 
 These tests answer two questions. How long do you wait for a change in a real window? What happens to the take if a read or write stops halfway through?
 
-Use a logged-in Mac with Xcode, Git, Python 3, GNU `timeout` and macOS `sandbox-exec`. To generate the test movies you'll also need FFmpeg with libx264. Start at the repo root on `10wh/results`. The scripts compile and run Swift from the revisions you choose, so use only commits you trust. They install nothing and keep the inputs and output on your Mac. Each run gets a new folder in `.work`.
+Use a logged-in Mac with Xcode, Git, Python 3, GNU `timeout` and macOS `sandbox-exec`. To generate the test movies you'll also need FFmpeg with libx264. Start at the root of a full clone. The scripts compile and run Swift from the revisions you choose, so use only commits you trust. They install nothing and keep the inputs and output on your Mac. Each run gets a new folder in `.work`.
 
 The window test reads two commits with `git archive`, builds an optimized app from each and runs four new processes in A, B, B, A order. Only those processes have IP access blocked. You'll see the windows briefly as the test drives Keysplice's controller. Each command can keep the main thread busy. Let one run finish before you start the next.
 
 ```sh
 clips=$(QA/Hunt/fixtures.sh)
-QA/Hunt/pair.sh 06d0f2a origin/10wh/motion edit "$clips/sparse-square.mp4" Keysplice/Resources/Delivery.mp4
-QA/Hunt/pair.sh 06d0f2a origin/10wh/playback paint
-QA/Hunt/pair.sh 06d0f2a origin/10wh/playback source "$clips/holds.mp4"
-QA/Hunt/resilience.sh 06d0f2a "$clips"
+QA/Hunt/pair.sh e630809 HEAD edit "$clips/sparse-square.mp4" Keysplice/Resources/Delivery.mp4
+QA/Hunt/pair.sh e630809 HEAD paint
+QA/Hunt/pair.sh e630809 HEAD source "$clips/holds.mp4"
+QA/Hunt/pair.sh e630809 HEAD score
+QA/Hunt/resilience.sh HEAD "$clips"
 ```
 
 The first command makes a sparse 480-frame square movie, a 16:9 movie with long pauses, a 4K version of the demo, a dense pattern and a high-entropy clip. Use that same folder for both revisions so they read identical input. If the new build has the motion index, the second command checks its sums too.
 
-### Check all five together
+### Rebuild the original experiment
 
-In a full clone on `10wh/results` with the five measured PR commits present, use the commands below. `combined.sh` needs Git 2.38 or later. It works from fixed commit IDs without switching or moving branches, fetching or pushing.
+The commands above compare the app with the edited copy on `e630809` against your current commit. To reproduce the earlier run, use the commands below. `combined.sh` needs Git 2.38 or later and all five measured commits. It works from fixed commit IDs without switching or moving branches, fetching or pushing.
 
 The script creates unreferenced local commits. Their IDs vary with time, so it compares the source and test trees with the ones in the combined release build. It prints the final ID only if both match.
 
@@ -37,6 +38,7 @@ QA/Hunt/resilience.sh "$combined" "$clips"
 | `paint` | Send the stage 96 requests per mode per process. Repeat a seek, step a frame, jump or compare at the same time. |
 | `source` | Play the original, check every 18 ms for idle and wait another 100 ms. Record process CPU, elapsed time, display callbacks and distinct frames drawn. |
 | `take` | Play a take with the keys in reverse order, 26 frames apart. Include the same waits as `source`. |
+| `score` | Play Kinetic with 4, 32 and 128 taps, then reverse the order. Count bar rebuilds and time them separately from the whole replay. |
 | `load` | Poll every 2 ms from Open until the clip and stage are ready. Kinetic is already loaded. Avoid two clips with the same name in a row. |
 | `idle` | Measure CPU as a fraction of a core before, during and after playback. |
 | `swaps` | Switch between the demos five times in each direction, then close the clip. |
@@ -86,6 +88,6 @@ During playback `drawn` counts distinct frames that reached AppKit and `ticks` c
 
 For the last six rows a numbered run means one measurement or batch. Only `Amed` and `Bmed` combine runs. The playback test prints medians, so the individual calls that went into them aren't available. Everything else is an original sample. The stage p50 covers one frame. The whole import includes many more steps. Scheduling affects both, and to tell how two changes work together you'll need to time the whole job again.
 
-In the score test I cycled through four keys over three seconds. I waited 160 ms before playback and 95 ms after it. In temporary copies of both builds I put a thread timer at the start of `Score.segments` and recorded it just before returning. The table counts calls and adds up those times. Process CPU covers playback, drawing, instrumentation and waits. The ruler PR times a single construction of the bars in a separate loop.
+In the score test I cycled through four keys over three seconds. I waited 160 ms before playback and 95 ms after it. In temporary copies of both builds, `pair.sh` puts a thread timer at the start of `Score.segments` and records it just before returning. The table counts calls and adds up those times. Process CPU covers playback, drawing, instrumentation and waits. The [ruler test](../Ruler.md) times a single construction of the bars in a separate loop.
 
 For Recording I used 330 frames of Keysplice's own window at 1152 × 758. The capture stayed local. I used no personal recordings. Pass a local path to the driver to try another clip. Use the generated movies above for the main sparse and long-hold comparisons.

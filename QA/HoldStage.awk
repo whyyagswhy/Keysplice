@@ -1,5 +1,5 @@
 # Add clocks in a disposable copy of Decoder.swift. See HoldProbe.md.
-# Measure the time inside Bank.store, after any scaling and timestamp expansion.
+# Measure storage after any scaling and timestamp expansion.
 { print }
 /let suggestions = bank.field.suggestions\(\)/ {
     print "        let times = bank.times.sorted()"

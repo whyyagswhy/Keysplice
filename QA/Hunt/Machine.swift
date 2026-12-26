@@ -13,6 +13,18 @@ import Darwin
 func clockNS() -> UInt64 { clock_gettime_nsec_np(CLOCK_UPTIME_RAW) }
 func cpu() -> UInt64 { clock_gettime_nsec_np(CLOCK_PROCESS_CPUTIME_ID) }
 func thread() -> UInt64 { clock_gettime_nsec_np(CLOCK_THREAD_CPUTIME_ID) }
+
+// pair.sh adds the timer to both temporary copies of Score.segments for the score run only.
+@MainActor enum BarCounter {
+    static var calls = 0
+    static var nanoseconds: UInt64 = 0
+
+    static func record(since start: UInt64) {
+        nanoseconds += thread() - start
+        calls += 1
+    }
+}
+
 func f(_ t: Double) -> String { String(format: "%.3f", t) }
 func ms(_ t: UInt64) -> String { f(Double(t) / 1e6) }
 func logSeries(_ key: String, _ v: [Double]) {
@@ -165,6 +177,35 @@ func logSeries(_ key: String, _ v: [Double]) {
         try await pause(120)
     }
 
+    func score() async throws {
+        guard deck.areas.count == 4 else { throw CocoaError(.fileReadUnknown) }
+        for count in [4, 32, 128, 128, 32, 4] {
+            deck.reset()
+            let start = ProcessInfo.processInfo.systemUptime
+            for index in 0..<count {
+                deck.strike(index % 4, at: start + Double(index) * 3 / Double(count))
+            }
+            deck.stop()
+            guard deck.take.hits.count == count else { throw CocoaError(.fileReadUnknown) }
+            try await pause(160)
+            BarCounter.calls = 0
+            BarCounter.nanoseconds = 0
+            let before = cpu()
+            deck.play(.take)
+            guard deck.activity == .replay else { throw CocoaError(.fileReadUnknown) }
+            for _ in 0..<750 where deck.activity != .idle { try await pause(18) }
+            try await pause(95)
+            let used = cpu() - before
+            guard deck.activity == .idle, deck.head.frame == deck.total - 1, BarCounter.calls > 0 else {
+                print("Incomplete timeline replay", count, deck.head.frame, deck.total, BarCounter.calls)
+                throw CocoaError(.fileReadUnknown)
+            }
+            print(
+                "SCORE", "hits-\(count)", "calls", BarCounter.calls, "frames", deck.total,
+                "threadUS", f(Double(BarCounter.nanoseconds) / 1_000), "cpuMS", ms(used))
+        }
+    }
+
     func go() async throws {
         let pick = env["KS_TASK"] ?? "all"
         let label = env["KS_LABEL"] ?? "base"
@@ -173,6 +214,10 @@ func logSeries(_ key: String, _ v: [Double]) {
         print("READY", label, "processCPUms", ms(cpu()))
         footprint("initial")
         try await pause(260)
+        if pick == "score" {
+            try await score()
+            return
+        }
         if pick == "snapshots" {
             try await checkpoints()
             return
@@ -247,7 +292,10 @@ func logSeries(_ key: String, _ v: [Double]) {
                 precondition(deck.activity != .idle)
                 let expected = deck.total
                 for _ in 0..<750 where deck.activity != .idle { try await pause(18) }
-                guard deck.activity == .idle else { throw CocoaError(.userCancelled) }
+                guard deck.activity == .idle, deck.head.frame == expected - 1, !probe.ticks.isEmpty else {
+                    print("Incomplete playback", name, deck.head.frame, expected, probe.ticks.count)
+                    throw CocoaError(.userCancelled)
+                }
                 try await pause(100)
                 print(
                     retimed ? "REPLAY" : "PLAY", name, "indices", probe.seen.count, "of", expected,
