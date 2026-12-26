@@ -98,8 +98,8 @@ extension Audit {
             .deletingLastPathComponent().appendingPathComponent("Tests/Fixtures/\(name).mp4")
     }
 
-    /// A file drag normally comes from a different process. Making AppKit consume a
-    /// sandbox extension from the originating process instead emits EPERM on this OS.
+    /// Use a second process, as Finder would. On this OS, AppKit reports EPERM
+    /// if a process tries to consume its own sandbox extension.
     static func provideDrop() -> Never {
         DispatchQueue.global().asyncAfter(deadline: .now() + 6) { exit(97) }
         let args = CommandLine.arguments
@@ -113,8 +113,8 @@ extension Audit {
         exit(0)
     }
 
-    /// Keep the provider alive until the consumer has read its drop, just as
-    /// the Finder stays alive during a drag. The provider has its own watchdog.
+    /// Keep the provider alive until the app finishes reading the drop.
+    /// A watchdog stops it if the reader never returns.
     func withBoard(_ urls: [URL], receive: @MainActor (NSPasteboard) async throws -> Void) async throws {
         let board = deck.targetPasteboard
         let writer = Process()
@@ -169,8 +169,8 @@ extension Audit {
         throw CheckFailure("No system menu for \(selector)")
     }
 
-    /// The inactive test app cannot count on a system first responder. Match
-    /// the installed item in an NSMenu with the exact native receiver set.
+    /// An inactive test app may have no first responder. Match the installed
+    /// menu item in an NSMenu and give it an explicit target.
     func standardShortcut(
         _ selector: Selector, code: UInt16,
         flags: NSEvent.ModifierFlags = .command, window isWindow: Bool = true

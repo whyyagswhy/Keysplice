@@ -1,7 +1,7 @@
 import AppKit
 
-/// A deterministic file-copy view, captured as it copies the bundled movie in chunks.
-/// This tool never reads from the desktop. The temporary destination is unique per run.
+/// Record the File Copy demo as the bundled movie copies in fixed chunks.
+/// Each run has its own temporary destination and never reads the desktop.
 @main @MainActor
 enum Delivery {
     static func main() throws {

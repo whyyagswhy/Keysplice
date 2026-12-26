@@ -35,8 +35,8 @@ extension Audit {
         return url.standardizedFileURL.path == folder.standardizedFileURL.path
     }
 
-    /// Launch via the external test controller for the service-owned OK buttons.
-    /// Never synthesize approval or observe an unrelated directory.
+    /// The system service owns OK. Use the external test controller for those buttons.
+    /// Never synthesize approval or inspect a folder outside the test.
     func panels() async throws {
         try await pause(250)
         let sample = try sampleFolder()

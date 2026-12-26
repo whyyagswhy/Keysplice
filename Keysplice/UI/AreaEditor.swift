@@ -9,8 +9,11 @@ struct AreaEditor: View {
         case move(Int)
         case resize(Int)
     }
-    @State private var mode: GestureMode?
-    @State private var candidate: PixelBox?
+    // Use the SwiftUI.State property wrapper explicitly. The standalone Swift 6.4
+    // toolchain ships the wrapper but can lack the newer @State macro plug-in.
+    private typealias EditorState<Value> = SwiftUI.State<Value>
+    @EditorState private var mode: GestureMode?
+    @EditorState private var candidate: PixelBox?
 
     var body: some View {
         GeometryReader { proxy in
@@ -41,7 +44,7 @@ struct AreaEditor: View {
             .accessibilityElement(children: .ignore)
             .accessibilityAddTraits(.isImage)
             .accessibilityLabel("Draw or adjust areas")
-            .accessibilityHint("Use A, S, D or F to select. Arrows move. Option and arrows resize. N adds an area.")
+            .accessibilityHint("Press A, S, D or F to select an area. Use the arrow keys to move it or hold Option to resize it. Press N to add an area.")
             .accessibilityValue(deck.editorDescription)
             .accessibilityAction(named: "Add area") { deck.editor?.add() }
             .accessibilityAction(named: "Remove area") { deck.editor?.removeSelected() }
@@ -135,16 +138,16 @@ struct AreaControls: View {
     var body: some View {
         VStack(spacing: 12) {
             HStack {
-                Text(draft.message ?? "Drag to draw or move. Pull a corner dot to resize.")
+                Text(draft.message ?? "Drag to draw or move a box. Pull the dot to resize it.")
                     .font(.system(size: 16, weight: .semibold)).lineLimit(2)
                 Spacer()
                 Button("Cancel") { deck.endEditing(apply: false) }
                     .buttonStyle(SmallControl())
-                    .help("Discard area changes  (Esc)")
+                    .help("Discard changes to these areas  (Esc)")
                 Button("Done") { deck.endEditing(apply: true) }
                     .buttonStyle(SmallControl(prominent: true))
                     .disabled(draft.boxes.isEmpty)
-                    .help("Apply these areas  (Return)")
+                    .help("Use these areas  (Return)")
             }
             HStack(spacing: 8) {
                 ForEach(draft.boxes.indices, id: \.self) { i in
@@ -169,14 +172,14 @@ struct AreaControls: View {
                     Label("Add", systemImage: "plus")
                 }
                 .disabled(draft.boxes.count == 4)
-                .help("Add area (N)")
+                .help("Add an area  (N)")
                 Button {
                     deck.editor?.removeSelected()
                 } label: {
                     Label("Remove", systemImage: "minus")
                 }
                 .disabled(draft.selected == nil)
-                .help("Remove selected area (Delete)")
+                .help("Remove the selected area  (Delete)")
                 Spacer()
                 Button("Clear All") { deck.clearAreas() }.disabled(draft.boxes.isEmpty)
                 Button("Auto Detect") { deck.autoAreas() }
@@ -189,11 +192,11 @@ struct AreaControls: View {
                 Text("Arrows move  ·  ⌥ + arrows resize")
                     .font(.system(size: 12))
                     .fixedSize()
-                    .accessibilityLabel("Arrow keys move. Option and arrow keys resize. Hold Shift for ten pixels.")
+                    .accessibilityLabel("Use the arrow keys to move the box. Hold Option to resize it or Shift for ten pixels at a time.")
                     .help("Hold Shift to move or resize by 10 pixels.")
                 if deck.hasTake {
                     Spacer()
-                    Text("Changes clear the take. ⌘Z restores it.")
+                    Text("Edits clear your take. ⌘Z brings it back.")
                         .font(.system(size: 12))
                         .lineLimit(1)
                         .minimumScaleFactor(0.88)

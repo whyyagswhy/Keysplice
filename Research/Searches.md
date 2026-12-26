@@ -1,6 +1,8 @@
-# Query register
+# Searches for existing apps and research
 
-Run 26 December 2026 UTC. Each numbered line is one distinct web query. The links are example hits in result order, often irrelevant. A weak result records poor recall, not evidence of absence. Site restrictions target each public index separately. Each shortlisted concept also received a topic query against the Product Hunt connector. This file is an audit trail. See [the decision](../UNIQUENESS.md) for the close readings.
+I ran these searches on December 26, 2026 (UTC). Each numbered line gives the exact query and a few results in the order they appeared. I searched each public index separately and tried Product Hunt's own topic search for all six shortlisted ideas.
+
+Some results have little to do with the query. I've left them in so you can see where the search was weak. For the products that came close and why I kept looking, see [how I chose Keysplice](../UNIQUENESS.md).
 
 ## A · Motion pickup
 
@@ -15,7 +17,7 @@ Run 26 December 2026 UTC. Each numbered line is one distinct web query. The link
 * **A9** `site:setapp.com mac video movement tracker animation easing editor motion analysis`  [1](https://setapp.com/apps/filmage-editor) · [2](https://setapp.com/apps/showrunner) · [3](https://setapp.com/apps/hype)
 * **A10** `video to code reverse engineer UI animation measuring spring motion Mac tool easing sampler`  [1](https://kitesmotion.com/skills/recreate-from-video) · [2](https://github.com/MohamedFuad16/animation-break) · [3](https://github.com/scriptscrypt/animation-reverse-engineering)
 
-Product Hunt topic query `extract animation curves from screen recording`. No products in this result set.
+Product Hunt search `extract animation curves from screen recording` returned no products.
 
 ## B · Material bench
 
@@ -32,7 +34,7 @@ Product Hunt topic query `extract animation curves from screen recording`. No pr
 * **B11** `macOS material tester NSVisualEffectView backdrop comparison sample blur styles Github app vibrancy visual effect tester`  [1](https://developer.apple.com/documentation/AppKit/NSVisualEffectView?language=objc) · [2](https://developer.apple.com/documentation/AppKit/NSVisualEffectView?changes=_3_5%2C_3_5%2C_3_5%2C_3_5) · [3](https://developer.apple.com/documentation/appkit/nsvisualeffectview?changes=latest_ma__3_2__3&language=objc)
 * **B12** `Mac developer tool test contrast through transparent blur materials pixel measurements legibility liquid glass instrument`  [1](https://developer.apple.com/design/human-interface-guidelines/materials) · [2](https://developer.apple.com/design/human-interface-guidelines/materials?changes=l_6) · [3](https://developer.apple.com/design/human-interface-guidelines/materials?changes=l_8_1)
 
-Product Hunt topic query `macOS blur material contrast preview`. Examples returned include [HideTheRest](https://www.producthunt.com/products/hidetherest), [​Monocle for macOS](https://www.producthunt.com/products/monocle-clear-workspace-clear-mind), [All Blur](https://www.producthunt.com/products/all-blur), [Gaze Guard](https://www.producthunt.com/products/gaze-guard).
+Product Hunt search `macOS blur material contrast preview` returned [HideTheRest](https://www.producthunt.com/products/hidetherest), [​Monocle for macOS](https://www.producthunt.com/products/monocle-clear-workspace-clear-mind), [All Blur](https://www.producthunt.com/products/all-blur), [Gaze Guard](https://www.producthunt.com/products/gaze-guard).
 
 ## C · Scroll fossil
 
@@ -47,7 +49,7 @@ Product Hunt topic query `macOS blur material contrast preview`. Examples return
 * **C9** `site:setapp.com Mac scrolling screenshot capture video search text recording`  [1](https://setapp.com/how-to/take-a-scrolling-screenshot) · [2](https://setapp.com/apps/aldoosnap) · [3](https://setapp.com/apps/1capture)
 * **C10** `research video navigation scrollable document scrolling video interactive summary screencast frames seek`  [1](https://josephcc.com/paper/261276997) · [2](https://www.researchgate.net/publication/373487590_Papeos_Augmenting_Research_Papers_with_Talk_Videos) · [3](https://cs.rochester.edu/hci/pubs/pdfs/data-driven-educational-video-navigation_UIST-2014.pdf#page=2)
 
-Product Hunt topic query `scrolling video to searchable long screenshot`. Examples returned include [Snagit by TechSmith](https://www.producthunt.com/products/techsmith), [IdeaCam](https://www.producthunt.com/products/ideacam), [VideoToScreenshots](https://www.producthunt.com/products/videotoscreenshots-com), [SnackVids - Smart In-video Search](https://www.producthunt.com/products/snackvids-smart-in-video-search).
+Product Hunt search `scrolling video to searchable long screenshot` returned [Snagit by TechSmith](https://www.producthunt.com/products/techsmith), [IdeaCam](https://www.producthunt.com/products/ideacam), [VideoToScreenshots](https://www.producthunt.com/products/videotoscreenshots-com), [SnackVids - Smart In-video Search](https://www.producthunt.com/products/snackvids-smart-in-video-search).
 
 ## D · Seam ripper
 
@@ -62,7 +64,7 @@ Product Hunt topic query `scrolling video to searchable long screenshot`. Exampl
 * **D9** `site:setapp.com screenshot app responsive layout measure design window resize Mac`  [1](https://setapp.com/apps/hotshot) · [2](https://setapp.com/apps/pixelsnap) · [3](https://setapp.com/apps/aldoosnap)
 * **D10** `HCI generate constraints UIs multiple layouts by examples resize demonstrated snapshots`  [1](https://vvise.iat.sfu.ca/pubs/jiang2021reverseorc) · [2](https://hci.top/en/papers/chi/3937/2019) · [3](https://www.researchgate.net/publication/227178683_Human-Centered_Engineering_Of_Interactive_Systems_With_The_User_Interface_Markup_Language)
 
-Product Hunt topic query `responsive layouts from multiple screenshots`. Examples returned include [Picsew 3.0](https://www.producthunt.com/products/picsew-3-0), [Figma](https://www.producthunt.com/products/figma), [Am I Responsive](https://www.producthunt.com/products/am-i-responsive), [Screen Size Map](https://www.producthunt.com/products/screen-size-map).
+Product Hunt search `responsive layouts from multiple screenshots` returned [Picsew 3.0](https://www.producthunt.com/products/picsew-3-0), [Figma](https://www.producthunt.com/products/figma), [Am I Responsive](https://www.producthunt.com/products/am-i-responsive), [Screen Size Map](https://www.producthunt.com/products/screen-size-map).
 
 ## E · Vision proof
 
@@ -83,7 +85,7 @@ Product Hunt topic query `responsive layouts from multiple screenshots`. Example
 * **E15** `optimize vision LLM high resolution text image downscale testing OCR coverage crop focus thumbnail app AI screenshot`  [1](https://pypi.org/project/vision-lens/) · [2](https://docs.usepaperpilot.com/reference/tools/img_optimize_for_llm/) · [3](https://providia.app/learn/vision-language-models/resolution-tiling-legibility)
 * **E16** `ScreenShot-to-prompt annotate context zoom rectangles for coding agents tool image compressor loss visual proofing`  [1](https://jompter.com/features/screenshot-to-prompt) · [2](https://chromewebstore.google.com/detail/screentoprompt/jdogppnofaldmekhgiakamefghlnagpg?hl=en) · [3](https://www.screentoprompt.com/)
 
-Product Hunt topic query `screenshot optimizer for vision models`. Examples returned include [GhostSnap](https://www.producthunt.com/products/ghostsnap), [Clop](https://www.producthunt.com/products/clop), [Optimage](https://www.producthunt.com/products/optimage), [TinyPNG](https://www.producthunt.com/products/tinypng).
+Product Hunt search `screenshot optimizer for vision models` returned [GhostSnap](https://www.producthunt.com/products/ghostsnap), [Clop](https://www.producthunt.com/products/clop), [Optimage](https://www.producthunt.com/products/optimage), [TinyPNG](https://www.producthunt.com/products/tinypng).
 
 ## F · Peripheral Dock
 
@@ -100,9 +102,9 @@ Product Hunt topic query `screenshot optimizer for vision models`. Examples retu
 * **F11** `app icons test recognition "icon" five second app UX pick your icon from a grid distractors`  [1](https://www.johnhurley.design/writing/designing-icons-for-user-interfaces) · [2](https://app.uxmagic.ai/blog/best-application-icons-examples) · [3](https://stage.logodesignvalley.com/blog/how-to-design-an-app-icon-that-passes-the-5-second-test/)
 * **F12** `test app icons visibility amongst competitors icon test time click A/B testing user testing icon locator`  [1](https://www.nngroup.com/articles/icon-testing/?lm=icon-usability&pt=article) · [2](https://www.nngroup.com/articles/how-to-test-digital-icons/) · [3](https://measuringu.com/icon-tests/)
 
-Product Hunt topic query `app icon recognition tester Dock`. Examples returned include [IconSim](https://www.producthunt.com/products/iconsim), [Dekho UI Models](https://www.producthunt.com/products/dekho-ui-models), [Icon Baker](https://www.producthunt.com/products/icon-baker).
+Product Hunt search `app icon recognition tester Dock` returned [IconSim](https://www.producthunt.com/products/iconsim), [Dekho UI Models](https://www.producthunt.com/products/dekho-ui-models), [Icon Baker](https://www.producthunt.com/products/icon-baker).
 
-## G · Secondary check, closing gaps
+## G · Closing gaps in a screenshot
 
 * **G1** `screenshot optimizer for AI remove empty space automatically collapse whitespace rows and columns LLM tokens`  [1](https://blog.abwab.ai/p/spatial-text-rendering-pushing-the-limits-of-spatial-understanding-in-llms) · [2](https://recatools.com/prompt-cleaner-normalizer/) · [3](https://keygrow.co/tools/prompt-cleaner)
 * **G2** `fold screenshot remove gaps multiple strips screenshot compression AI screenshot crop whitespace cut automatic tool`  [1](https://www.screensnap.pro/documentation/crop-and-cut) · [2](https://pimg.app/) · [3](https://runlocaltools.online/img-stitch/)
@@ -117,7 +119,7 @@ Product Hunt topic query `app icon recognition tester Dock`. Examples returned i
 * **G11** `mac screenshot AI vision optimize preserve text legibility multi region adaptive rescaling content aware compression before model input`  [1](https://jasonwunix.com/assets/pdf/wucomputational.pdf#page=141) · [2](https://github.com/thinkany-ai/snapok) · [3](https://jasonwunix.com/assets/pdf/wu2022reflow.pdf#page=11)
 * **G12** `"screenshot" "remove whitespace" AI vision redaction image packing readable crops multiple regions token`  [1](https://dogubako.app/tools/) · [2](https://imagecropkit.com/crop-screenshot) · [3](https://www.docbatchtool.com/article/show/pid-182756975/)
 
-## Z · Secondary check, line proofing and detail pullouts
+## Z · Checking text and magnifying details
 
 * **Z1** `"screenshot" "OCR retention" resize image tool proof resize before after text legibility OCR score compare lost text`  [1](https://sapling.ai/pdf-ai-detector) · [2](https://www.schemalaw.com/blog/scanned-image-to-text) · [3](https://ocreditor.com/blog/author/himalayadutta/)
 * **Z2** `screenshot detail crop callout builder export context sheet numbered crop zoom original plus proof AI coding`  [1](https://storescreenshot.app/features/callouts) · [2](https://www.techsmith.com/blog/edit-a-screenshot/) · [3](https://www.screentoprompt.com/)
@@ -130,7 +132,7 @@ Product Hunt topic query `app icon recognition tester Dock`. Examples returned i
 * **Z9** `product tool visual regression OCR detect what text disappears comparing resized screenshot Vision model output resolution proof in app`  [1](https://www.itechguides.com/using-website-screenshots-for-ai-vision-and-webpage-analysis/) · [2](https://www.itechguides.com/how-to-detect-text-and-layout-changes-in-website-screenshots-with-ocr/) · [3](https://snapdiff.co/blog/visual-testing-for-qa)
 * **Z10** `tool LLM vision OCR readable text screenshot degradation benchmark before and after compression heatmap tool readability checker resize`  [1](https://open-ocr.com/what-is-a-page) · [2](https://slimsnap.ai/tools/see-what-ai-sees) · [3](https://github.com/swapnil5053/Prism)
 
-Product Hunt topic query `screenshot text legibility OCR proof zoom details`. Examples returned include [Cheese! OCR](https://www.producthunt.com/products/cheese-ocr), [Klyxshot](https://www.producthunt.com/products/klyxshot), [TextSniper](https://www.producthunt.com/products/textsniper), [Text Capture](https://www.producthunt.com/products/text-capture).
+Product Hunt search `screenshot text legibility OCR proof zoom details` returned [Cheese! OCR](https://www.producthunt.com/products/cheese-ocr), [Klyxshot](https://www.producthunt.com/products/klyxshot), [TextSniper](https://www.producthunt.com/products/textsniper), [Text Capture](https://www.producthunt.com/products/text-capture).
 
 ## H · Input delay and visual probes
 
@@ -147,9 +149,9 @@ Product Hunt topic query `screenshot text legibility OCR proof zoom details`. Ex
 * **H11** `video analyzer plot RGB pixel over time graph multiple coordinates kymograph tool Mac os latency`  [1](https://www.vidsync.org/) · [2](https://imagej.net/plugins/trackmate/extensions/trackmate-kymograph) · [3](https://imagej.net/plugins/live-kymographer)
 * **H12** `DIY input lag software analyze video mouse LED region first change detect pixel frame delay comparison tool macOS`  [1](https://www.tomshardware.com/video-games/pc-gaming/open-source-stuttometer-pinpoints-pc-game-stutter-causes-in-real-time-runs-on-24mb-of-ram-with-no-dll-injection-or-kernel-drivers) · [2](https://inputlag.science/engine/methodology) · [3](https://www.frameprobe.com/)
 
-Product Hunt topic query `video region motion timeline analysis`. Examples returned include [MyLens for Youtube ](https://www.producthunt.com/products/mylens-for-youtube), [TwelveLabs](https://www.producthunt.com/products/twelvelabs), [Choppity](https://www.producthunt.com/products/choppity), [Yogger](https://www.producthunt.com/products/yogger).
+Product Hunt search `video region motion timeline analysis` returned [MyLens for Youtube ](https://www.producthunt.com/products/mylens-for-youtube), [TwelveLabs](https://www.producthunt.com/products/twelvelabs), [Choppity](https://www.producthunt.com/products/choppity), [Yogger](https://www.producthunt.com/products/yogger).
 
-## I · Crops across a stack
+## I · Comparing crops across screenshots
 
 * **I1** `app compare same region across many screenshots contact sheet auto locate control screenshot regression testing aligned crop UI design`  [1](https://snapdiff.co/blog/visual-testing-for-qa) · [2](https://capture.ratdeck.com/before-after-screenshot) · [3](https://www.captur-app.com/)
 * **I2** `macOS app draw rectangle across stack screenshots crop element alignment compare regions tool contact sheet`  [1](https://cleanshot.com/features) · [2](https://apps.apple.com/us/app/vas-visual-annotation-studio/id6761584119?mt=12) · [3](https://shotshot.app/)
@@ -162,9 +164,9 @@ Product Hunt topic query `video region motion timeline analysis`. Examples retur
 * **I9** `UX design tools compare same control across screens detect similar UI elements screenshots comparison component extraction gallery`  [1](https://github.com/jimmyrogue/compare-ui-to-design) · [2](https://www.cs.cmu.edu/~jbigham/pubs/pdfs/2023/screen-correspondence.pdf#page=2) · [3](https://everymcp.ai/servers/com.screenrove/screenrove)
 * **I10** `Mac app localizations screenshots compare locate same image template matching across screen recordings interface visual changes`  [1](https://www.tomsguide.com/computing/macos/macos-tahoe-review) · [2](https://shotbolt.app/guides/compare-two-screenshots) · [3](https://www.tomsguide.com/computing/macos/apple-macos-tahoe-review)
 
-Product Hunt topic query `synchronized crop comparison screenshots`. Examples returned include [DesignSync](https://www.producthunt.com/products/designsync-pixel-perfect-qa-tool), [Argos](https://www.producthunt.com/products/argos), [Percy](https://www.producthunt.com/products/percy), [VizDiff](https://www.producthunt.com/products/vizdiff).
+Product Hunt search `synchronized crop comparison screenshots` returned [DesignSync](https://www.producthunt.com/products/designsync-pixel-perfect-qa-tool), [Argos](https://www.producthunt.com/products/argos), [Percy](https://www.producthunt.com/products/percy), [VizDiff](https://www.producthunt.com/products/vizdiff).
 
-## J · Measuring regional choreography
+## J · Timing changes in separate parts of the picture
 
 * **J1** `"screen recording" "timing diagram" UI animation choreography regions activity motion detection time sequence tool Mac`  [1](https://docwhispr.com/guides/docwhispr-vs-screen-recording) · [2](https://pkg.go.dev/github.com/xingkaixin/mygo-native-ui) · [3](https://eureka.patsnap.com/patent/US12720149B2)
 * **J2** `tool UI choreography timeline multiple animations from video regions analysis timing diagram software visual motion intervals`  [1](https://reytool.com/motion-choreography-timing-calc/) · [2](https://movement.neuroinformatics.dev/latest/user_guide/gui.html) · [3](https://aleksati.net/projects/videoanalysis)
@@ -181,7 +183,7 @@ Product Hunt topic query `synchronized crop comparison screenshots`. Examples re
 * **J13** `convert UI video to motion timeline inspector animation tracks delay duration screen recording design choreography competitors`  [1](https://docs.dika.design/editor/video-timeline) · [2](https://invideo.io/make/timeline-video-editor/) · [3](https://www.skillopedia.ai/skills/reverse-engineer-animation)
 * **J14** `"choreography" "screen recording" timing motion handoff animation inspector macOS app timing spec motion analysis`  [1](https://www.skillopedia.ai/skills/reverse-engineer-animation) · [2](https://mcpfield.com/en/servers/dev-skillme-skillme) · [3](https://mediascaleup.com/post/how-to-get-motion-specs-for-developer-handoff-right-motion)
 
-## K · Retime a fixed part of a movie
+## K · Changing when one part of a movie plays
 
 * **K1** `design tool retime UI animation inside screen recording move part earlier later draw region delay app transitions choreography Mac`  [1](https://www.easekit.app/docs/media/sequences-and-transitions) · [2](https://apps.apple.com/us/app/movematic-flexible-motion/id6771238493?mt=12) · [3](https://screenmotion.app/)
 * **K2** `video editor time offset rectangular region one part of video independent timeline drag shift time delay patches app macOS`  [1](https://showmotionapp.com/manual/index.html) · [2](https://inwista.ai/en/help-center/video-editor/working-with-the-timeline) · [3](https://www.showmotionapp.com/manual/index.html)
@@ -199,9 +201,9 @@ Product Hunt topic query `synchronized crop comparison screenshots`. Examples re
 * **K14** `software "retime" "screen recordings" animations individual elements mask delayed temporal shift draw region Mac timing app`  [1](https://apps.apple.com/ua/app/promoshot-app/id6770157576?platform=mac) · [2](https://apps.apple.com/sg/app/promoshot-app/id6770157576?platform=ipad) · [3](https://easysnaps.org/docs/)
 * **K15** `selective time delay video regions cutouts time offset editor motion UI prototyping timing multiple regions mask delay prototype`  [1](https://helpx.adobe.com/xd/desktop/prototype/create-timed-transitions.html) · [2](https://support.apple.com/guide/motion/edit-a-range-of-frames-in-the-timeline-motn130aaa08/mac) · [3](https://docs.jakeinmotion.com/motion-state/concepts/timing-and-easing/)
 
-Product Hunt topic query `retime individual object in video`. Examples returned include [Kapwing](https://www.producthunt.com/products/kapwing), [VEED](https://www.producthunt.com/products/veed), [RunwayML](https://www.producthunt.com/products/runwayml), [LottieFiles](https://www.producthunt.com/products/lottiefiles).
+Product Hunt search `retime individual object in video` returned [Kapwing](https://www.producthunt.com/products/kapwing), [VEED](https://www.producthunt.com/products/veed), [RunwayML](https://www.producthunt.com/products/runwayml), [LottieFiles](https://www.producthunt.com/products/lottiefiles).
 
-## L · Automatic spatial decomposition
+## L · Finding separate movements automatically
 
 * **L1** `automatically decompose UI screen recording into independently retimable animation tracks adjust stagger choreography design tool`  [1](https://github.com/KumarSashank/motiscope) · [2](https://www.easekit.app/) · [3](https://www.easekit.app/docs/media/sequences-and-transitions)
 * **L2** `Mac app automatically detect animating regions screen recording offset timing in place animation audition delay relative timeline prototype without code`  [1](https://help.apple.com/motion/mac/5.0/help/English/en/motion/usermanual/chapter_9_section_6.html) · [2](https://support.apple.com/ml-in/guide/motion/motn137489c2/6.4/mac/26.6) · [3](https://www.techradar.com/best/adobe-after-effects-alternatives)
@@ -219,9 +221,9 @@ Product Hunt topic query `retime individual object in video`. Examples returned 
 * **L14** `screen recording to editable layers timing UI choreography delay interaction design timing visual extract interface prototype scenes edit timing`  [1](https://github.com/figma/mcp-server-guide/blob/main/workflow-skills/video-interaction-mapper/SKILL.md) · [2](https://blog.geex-arts.com/best-ui-animation-tools/) · [3](https://share.zxn.studio/docs/editing)
 * **L15** `retime motion elements automatically animation extraction screen recordings timings how to change timing of motions UI interactions edit without source code`  [1](https://motion.skydocu.com/en/manage-timing/retime-media/timing-controls/) · [2](https://motion.skydocu.com/en/manage-timing/retime-media/overview/) · [3](https://motion.skydocu.com/en/manage-timing/retime-media/retime-in-the-timeline/)
 
-Product Hunt topic query `screen recording to editable animation layers`. Examples returned include [Camtasia](https://www.producthunt.com/products/camtasia), [Presenting](https://www.producthunt.com/products/presenting), [Mockoops](https://www.producthunt.com/products/mockoops), [FrameSketch](https://www.producthunt.com/products/framesketch).
+Product Hunt search `screen recording to editable animation layers` returned [Camtasia](https://www.producthunt.com/products/camtasia), [Presenting](https://www.producthunt.com/products/presenting), [Mockoops](https://www.producthunt.com/products/mockoops), [FrameSketch](https://www.producthunt.com/products/framesketch).
 
-## M · Reperform the interface with keys
+## M · Playing the movements on a keyboard
 
 * **M1** `Mac app play UI animation screen recording like instrument keyboard keys trigger individual elements timing stagger reperform record animation timing`  [1](https://capturecat.so/docs/recording/keystrokes) · [2](https://screenmotion.app/) · [3](https://gordas.dev/sadrog/en/)
 * **M2** `interactive animation UI timing by tapping keys assign start times separate screen regions keyboard VJ sampling a screencast automatic`  [1](https://docs.synthesia.io/docs/timeline) · [2](https://scenesketch.nemoharu-creative.com/en/guide/) · [3](https://animacious.com/keystroke-overlay)
@@ -237,4 +239,3 @@ Product Hunt topic query `screen recording to editable animation layers`. Exampl
 * **M12** `software retime animations "tapping" stagger keyboard record timing design tool performance animation events After Effects trigger`  [1](https://docs.synthesia.io/docs/timeline) · [2](https://help.tixl.app/getting-started/Introduction/) · [3](https://jvtools.dev/docs/advanced-velocity/timed-events/)
 * **M13** `keyboard software VJ video sampler trigger multiple video regions same frame independent layered time montage keyboard macOS`  [1](https://vdmx.squarespace.com/tutorials/triggering-multiple-clips-at-the-same-time) · [2](https://vj.arkaos.com/node/57) · [3](https://docs.choppl.com/)
 * **M14** `app turns a screen recording into a playable prototype keys retiming parts UI motion trajectories taps keyboard stagger recorded timings `  [1](https://lazyuis.com/docs/video-to-ui) · [2](https://www.easekit.app/docs/media/sequences-and-transitions) · [3](https://wayystartechnologies.online/work/motiondeck)
-

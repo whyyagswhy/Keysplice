@@ -1,7 +1,7 @@
-"""Check the exported example against its text cues, without using the app's decoder or painter.
+"""Compare the File Copy export with its original movie and timing sheet.
 
-Optional. Requires Python 3, NumPy and a local FFmpeg install.
-The only inputs are the two shipped examples and the app's copied text.
+This optional check uses Python 3, NumPy and FFmpeg. It reads just those three
+files and runs independently of Keysplice's decoder and drawing code.
 """
 
 from pathlib import Path

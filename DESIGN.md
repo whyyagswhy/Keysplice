@@ -1,39 +1,59 @@
 # Keysplice design brief
 
-The first impression should be a small, beautifully made instrument that happens to play pictures. Someone should be reaching for the keyboard before they read a paragraph.
+The first thing I want someone to try is D. The blue plates twist. The fan, spring and gear wait. Press A and F together and two more parts of the same movie start at once.
 
-A flat screen recording sits on the stage. A finger presses D and only the third movement happens. The first two are still waiting. Press them together, hear nothing, and see the second version you just made. This is the moment to show a friend. It must also work on a recording the app has never seen.
+That should work the first time you open one of your own recordings, too. Put the picture close enough to the keys that you can see which part you're about to play. Once you like the timing, you should be able to send someone the movie or give a developer the exact frame numbers to implement.
 
-The main loop is to open a short, steady clip, tap the illuminated keys in any order, then play the take against its source. Leave useful evidence of the timing. No account, microphone, camera, screen recording or system-wide keyboard privileges belong here. A developer can use the movie as an interaction spec or pass timing changes to a coding assistant.
+## Three ways to lay out the window
 
-## Visual questions
+I drew all three [studies in AppKit](Design/Studies/Studies.swift) at the same window size. Looking at them at half size made the choice easier.
 
-Does the timing belong on a ruler, on the keys themselves or next to a printed specimen? Try three compositions at the same window size. Read each at half size as well. Prefer the one that makes the relationship between an area, a key and the result unmistakable, and that lets a quiet, ordinary screen recording replace the example.
+[Sequence](Design/Studies/Sequence.png) put every start on the same time axis. Delays were easy to measure, but the tracks ate into the picture. It looked like a video editor.
 
-Use SF Pro for working controls, monospaced numerals for timing and a drawn mark for the product. Color belongs to a movement for its entire life. Duplicate the mapping in letters and position. Use contrast and edge detail to give the keys travel. Support both light and dark surroundings while leaving recorded pixels alone.
+[Folio](Design/Studies/Folio.png) paired a large printed image with a type index. My eye went to the index, and I read the letters as labels for the picture. Nothing suggested I could press them.
 
-Let key travel follow the finger. Start the picture on key down, interrupt a preview on the next strike, keep rests intact, stop clocks when nothing moves. Reduce Motion should remove extra movement of the instrument. Captured motion is the content and only plays on request. Sound is silence. Nothing should compete with the timing of a visible change.
+[Console](Design/Studies/Console.png) gave the four keys some weight. Even at half size I knew which part I could play with my index finger. I kept the keys, borrowed a narrow ruler from Sequence and put the current instruction in the gap between the keys and the clip. Opening a file, fixing boxes and exporting a take all happen in that window.
 
-## Three rendered studies
+## What belongs to a key
 
-[Sequence](Design/Studies/Sequence.png) puts the measurements on a common time axis, ideal for comparing delays. The rails and editing tracks ate the space needed for the actual picture. It read as a conventional editor. [Folio](Design/Studies/Folio.png) treats the motion as a printed specimen with a typographic index. The index looked like metadata and drew my eye away from the work. [Console](Design/Studies/Console.png) gave the keys enough weight to make me want to press them. At half size, I could still tell which piece belonged to my index finger. All three are design studies, rendered by [this code](Design/Studies/Studies.swift).
+A, S, D and F each get a color. The same letter and position connect a part of the picture to its key, so you can follow it without relying on color. Each object in the Kinetic demo also has a different silhouette.
 
-Take Console further. Use a charcoal screen inside a warm bone or graphite chassis, its bevels and tiny seams catching light. Give each recorded movement a matching letter and a spectral trace derived from how much it changes, with no invented sound. Carry Sequence's information into a compact playhead and a precise timing handoff. Keep the transient hint where the user's eye travels between instrument and picture. Areas, playback and export should operate on one window. Hide unneeded controls during import and repair.
+The little bars on a key measure how much the pixels changed in that part of the clip. As it plays, color fills the bars. Tap the key again and the color starts over, even if the key was still on its way back up. The number shows the first time that part moves on the timeline you're viewing.
 
-The demonstration will be an actual silent movie of four original kinetic objects on a stationary background. Each object's silhouette should still be legible with color removed. Push the illustrative study toward physical objects, lighting, bevels, smooth shadows, acceleration and spring recovery. No inherited motion data, specially named layers or pre-cut video channels.
+A key moves down seven points as soon as you press it, and the picture starts that same instant. The next tap can interrupt the 180 ms spring on release. Cue numbers change in one step so you never have to read through two numbers at once. The red light comes on only while Keysplice records your taps. A dashed border shows where to drop a file.
 
-## Dock
+The keys are silent. An extra click could change how early a movement feels. Reduce Motion removes the extra key travel. The movie still plays when you ask it to. Once playback stops, the display clock stops with it.
 
-[First set](Design/Icon/Studies.png) · [Refinements](Design/Icon/Refinements.png) · [Final master](Design/Icon/Keysplice.png)
+## Type and color
 
-I tried a printed mark, a set of decreasing bars, raised keys on ivory and keys in a recessed dark well. At 64 pixels the last was the clearest. Move the outside keys away from the rim. Keep the colored caps, a black interior, a light-catching front edge and a cream shell that separates the shape from a dark Dock. The same diagonal four-key mark appears beside the app name. [The vector source](Design/Icon/Draw.swift) draws at double resolution before building ten representations. Keysplice uses a normal ICNS file.
+The controls use SF Pro. Timing uses fixed-width numerals so the clock stays put. The title has a small drawn mark beside it.
 
-## Reading the performance
+A charcoal surface frames the clip in both appearances. The case changes from warm ivory to graphite. Highlights along the front edge of a key and the seam below it show how far the key has moved. The gold and green bars use darker colors against ivory, and the small cue letters get extra contrast. The recorded pixels stay the same.
 
-A trace is motion energy from the clip. Its color advances with the local age of the last strike and starts over instantly on a second strike. The number on each key is the time of its first cue on the current timeline. Source and take use separate actual timings. In light mode the score and played trace use deeper inks so the gold and green remain distinct. Narrow widths remove secondary hints before compressing the instrument. The two examples share a small switch beside the title. It gives the file copy a place on the first screen and disappears in favor of the filename on a user recording. The second example copies the generated clip in an AppKit view during production. Only the picture of that interaction is in the app.
+Narrow the window and the secondary hints disappear first. The keys keep their space. On a demo, the title bar lets you switch between Kinetic and File Copy. Open your own movie and its filename takes that spot.
 
-## Remember the same instant
+## Two demos
 
-Watching the original after a take required remembering a pose and starting another playback. The ruler now states what it is showing. When an original and take are both available, click that name or press B to switch at the same elapsed time. If you reach beyond the shorter version, the player holds its final picture. Flipping back returns to your exact instant. The clock names the same frame as the exported timing sheet. When the picture stops on a cue, the letters beside the frame number identify all movements starting there. During playback that space stays quiet. Option and the horizontal arrows jump directly between starts. This matters for judging whether a button acknowledges a touch before a sheet moves.
+The fan, spring, plates and gear make it easy to see what each finger does. Their bevels catch the light as they turn. The spring overshoots a little as it recovers. They're all in one silent movie on a fixed background.
 
-The keys follow the physical strike immediately. The release spring can be interrupted. The cue numbers change in a single step so that two timings never occupy the same place. Keep the red light for live recording only. Use a keyboard, play or completion symbol in the other states, and a clear dashed stage for file drops.
+In File Copy you can try a tiny change, like shortening the pause between the bar filling up and the checkmark appearing. A separate AppKit tool copied the generated Kinetic movie and recorded the interface as the copy progressed. Playing the demo only plays the resulting video. Neither demo carries hidden layers or preset boxes.
+
+## Compare at the same instant
+
+In the first version I had to remember where a button was in one playback while I watched the next. That's a poor way to judge whether the button responds before a sheet starts moving.
+
+Now I can stop on the frame I care about and press B, or click the timeline name. The ruler says Original or Take. If the other version has already ended, Keysplice holds its last picture and remembers where I came from. Pressing B again takes me back.
+
+The clock counts from frame 0, just like the timing sheet. Option and the arrow keys jump between cues. Stop on a cue and the letters beside the clock tell you which parts start there. During playback I leave that space empty because a letter that flashes for one frame is hard to read.
+
+## Dock icon
+
+[First sketches](Design/Icon/Studies.png) · [Refinements](Design/Icon/Refinements.png) · [Final icon](Design/Icon/Keysplice.png)
+
+I tried a printed mark, bars of decreasing height and raised keys on ivory. At 64 pixels, the clearest version had four colored keys set into a dark recess. I moved the outer keys away from the rim and kept a cream shell so the edge would show up in a dark Dock.
+
+The [drawing code](Design/Icon/Draw.swift) renders at double resolution. The [icon script](Design/Icon/render.sh) makes ten versions at five sizes for standard and Retina displays. The four keys lean at the same angle as the mark beside the app name.
+
+## What the app needs
+
+Keysplice only needs the movie you choose and the keys you press while the app has focus. It works locally without an account or access to your screen, microphone, camera or typing in other apps. Copy Timing gives a developer or a coding assistant enough detail to reproduce your take.

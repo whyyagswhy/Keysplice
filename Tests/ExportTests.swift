@@ -150,8 +150,9 @@ extension MediaTests {
         let text = TimingSheet.text(for: state, clip: study)
         XCTAssertTrue(text.contains("640 × 360 px at 30 fps"))
         XCTAssertTrue(text.contains("Start at 0 ms, 300 ms"))
-        XCTAssertTrue(text.contains("Unplayed, hold first frame"))
-        XCTAssertTrue(text.contains("Change is measured from that area’s first source cue"))
+        XCTAssertTrue(text.contains("Unplayed. Stays on the first frame."))
+        XCTAssertTrue(text.contains("Change compares each tap with that key's first cue in the original."))
+        XCTAssertTrue(text.contains("Earlier taps show a minus sign, later ones a plus."))
         XCTAssertTrue(text.contains("(\(state.take.end(state.areas,rate:study.rate)) frames)"))
         let rows = text.components(separatedBy: "\n").filter { $0.hasPrefix(" ") && !$0.contains("Source") }
         XCTAssertEqual(rows.count, 5)

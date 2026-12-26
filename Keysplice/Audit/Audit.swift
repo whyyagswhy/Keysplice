@@ -1,7 +1,7 @@
 #if KEYSPLICE_AUDIT
 import AppKit
 
-/// Only present in local instrumented builds. Send inputs to this window, never to the frontmost app.
+/// Local test builds only. Send events straight to the test window, even if another app has focus.
 @MainActor final class Audit {
     let app: KeyspliceApp
     var window: InstrumentWindow { app.window }
@@ -24,7 +24,7 @@ import AppKit
                 if app.deck.available && !app.deck.hasUnsavedTake {
                     try audit.standard(#selector(NSApplication.terminate(_:)), window: false)
                 } else {
-                    // Only diagnostic subroutines can finish with a throwaway take.
+                    // Only a focused test may finish with an unsaved test take.
                     app.deck.quitting = true
                     NSApp.terminate(nil)
                 }

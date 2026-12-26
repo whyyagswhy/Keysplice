@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The lanes are a time ruler, with one row per area. The trackpad can scrub
-/// across all movements without hitting any of the performance keys.
+/// Give each area one row on the ruler. Scrubbing here moves the whole
+/// picture without firing any keys.
 struct Score: View {
     let deck: Deck
     let palette: Finish
@@ -105,14 +105,14 @@ struct Score: View {
 
 extension Score {
     fileprivate var scrubHelp: String {
-        if deck.editor != nil { return "Drag to review the original. Arrow keys move the selected area." }
-        if deck.activity == .live { return "Finish this take to scrub it." }
-        return "Drag to scrub. Use ← or → to step one frame. Hold Option to jump between cues."
+        if deck.editor != nil { return "Drag to see the original. Use the arrow keys to move the selected box." }
+        if deck.activity == .live { return "Finish recording before you drag the playhead." }
+        return "Drag to scrub. Use ← or → for one frame, or ⌥← and ⌥→ to jump between cues."
     }
 }
 
 /// Keep the readout still when the number of digits or simultaneous cues changes.
-/// Only name a cue when the user stops on it. A one-frame flash is hard to read.
+/// Show the letter when playback stops. A single frame is too short to read it.
 private struct Readout: View {
     let deck: Deck
     let palette: Finish
@@ -147,7 +147,7 @@ private struct Readout: View {
             .font(.system(size: 12, weight: .medium, design: .monospaced))
         }
         .fixedSize()
-        .help("Frames start at zero, as in Copy Timing.")
+        .help("The first frame is 0, just like on the timing sheet.")
         .accessibilityElement(children: .combine)
         .accessibilityAddTraits(.isStaticText)
         .accessibilityLabel("Elapsed and total time")
@@ -185,7 +185,7 @@ private struct ScoreLegend: View {
                 .buttonStyle(.plain)
                 .accessibilityLabel("Compare at current time")
                 .accessibilityValue(deck.channelLabel)
-                .help("Switch between the original and take at this time  (B)")
+                .help("See the other version at this point in the clip  (B)")
             } else {
                 Text(name).tracking(0.8)
                     .frame(minHeight: 18, alignment: .leading)
@@ -193,7 +193,7 @@ private struct ScoreLegend: View {
             Text((scaled ? "Scaled  " : "") + clip.size.label + "  /  \(clip.rate) FPS")
                 .font(.system(size: 12, weight: .medium, design: .monospaced))
                 .foregroundStyle(palette.muted)
-                .help("Original \(clip.original.label) pixels. Preview and export \(clip.size.label) pixels.")
+                .help("The original is \(clip.original.label) pixels. Preview and export use \(clip.size.label) pixels.")
         }
         .font(.system(size: 12, weight: .bold))
         .lineLimit(1)

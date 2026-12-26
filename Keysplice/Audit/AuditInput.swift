@@ -31,8 +31,8 @@ extension Audit {
 
     @discardableResult
     func shortcut(_ letter: String, _ code: UInt16, flags: NSEvent.ModifierFlags = .command) -> Bool {
-        // Core Graphics supplies the current keyboard layout's real shifted character pair.
-        // No global event is posted. Only this application's menu sees the event.
+        // Ask Core Graphics for the shifted characters on this keyboard layout.
+        // Send the event only to this app's menu.
         let options = flags
         guard let raw = CGEvent(keyboardEventSource: nil, virtualKey: code, keyDown: true) else { return false }
         raw.flags = CGEventFlags(rawValue: UInt64(options.rawValue))
@@ -42,7 +42,7 @@ extension Audit {
         return found
     }
 
-    /// Coordinates from the top-left of the app window in points.
+    /// Measure points from the top left of the window.
     func mouse(_ x: Double, _ y: Double, to end: CGPoint? = nil, settle: Int = 165) async throws {
         let source = NSPoint(x: x, y: window.frame.height - y)
         let dest = end.map { NSPoint(x: $0.x, y: window.frame.height - $0.y) } ?? source
