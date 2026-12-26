@@ -1,0 +1,19 @@
+Keysplice · Delivery.mp4
+Source 1536 × 576 px · Study 1536 × 576 px at 60 fps · Take 1950 ms (117 frames)
+Areas in source pixels (x, y, width, height from top left). Frame numbers start at zero.
+
+A  (91, 91, 351, 327)
+  Source 150 ms to 633 ms · Start at 1033 ms
+S  (481, 314, 664, 65)
+  Source 483 ms to 1733 ms · Start at 500 ms
+D  (1197, 157, 234, 222)
+  Source 1733 ms to 2100 ms · Start at 0 ms
+
+Cue order
+Change is measured from that area’s first source cue.
+    Time   Key      Change   Frame
+    0 ms    D     -1733 ms       0
+  500 ms    S       +17 ms      30
+ 1033 ms    A      +883 ms      62
+
+Repeat hits restart that area. Hold the last frame after each move. Unplayed areas stay still.

@@ -190,3 +190,15 @@ Round-compare8, round-editor8, round-screen4 and round-writer10 passed. Checked 
 
 ## 05:32 · Active-window discard verified
 The app and target window reported active and key. A pointer click on Discard Take worked and switched examples. All nine widths passed and the light cue went to frame 36. The test avoids changing macOS first-mouse behavior. Next, run the complete test bundle and sixth acceptance walkthrough from this build.
+
+## 05:32 · Acceptance 6
+36/36 tests passed in 11.43 s. The server's Git ref matches 556bcde, the repository is private, Actions are off, run count zero. The commits API initially returned the previous ref right after pushing. Confirmed with ls-remote. Started the sixth offline walkthrough, sheet collection and independent movie check.
+
+## 05:33 · Clean build preparation
+The sixth instrumented run has passed the basic, comparison, editor and file stages. Its independent movie check will use the actual three starts from the run. A clean local clone at 556bcde is queued after the display measurement so the compiler does not affect frame pacing. It will build the uninstrumented application for the production gallery.
+
+## 05:35 · Sixth walkthrough
+519 checks passed. Compared 103 windows, 23 actual key poses and 23 movie samples. 445/445 frame indices reached AppKit draw with no late display callbacks. The largest draw gap measured 25.50 ms. Measured 0.047% and 0.062% of one CPU in the last two idle samples. The warmed pair footprint changed by 2.4 MiB. Both release checks passed. The independent reader checked 117 frames of the latest export. The clean clone at 556bcde built Release without warnings and passed local code signature and movie comparisons. Completing the sixth separate file-service run and release gallery.
+
+## 05:36 · Native service and critique complete
+The sixth service run saved a silent 87-frame H.264 movie and reopened it. Confirmed the project folder, filename and stream with a separate reader. Completed the ten-part design review and first-use walkthrough. The sixth pass found no new functional or visual blocker. Next, launch the normal app from the clean checkout to verify the production window and gather the final screenshots.

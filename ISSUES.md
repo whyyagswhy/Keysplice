@@ -268,3 +268,32 @@ I tried D, then all four keys, then paused on the frame that starts two of them.
 * R5.4–5, 7–9. The full-screen title moved into the traffic-light margin and returned to its normal position after exit. Looked at both the full-screen and new export cancellation renders. AX reported the Stop action on Original and Take. F at x 1322, the arrow hint and undo warning all fit at the constrained size. Actual clicks on that width kept the selected areas. Added visual-change help to the large keys.
 
 * H06 and R5.2 retest. [Active choice at 730 pt](Documentation/Reviews/round-5/ActiveChoice.png). Confirmed both NSApp.isActive and window.isKeyWindow before posting a mouse down and up to the destructive button. This cleared the generated take and loaded Kinetic. Kept the system protection in inactive windows. Nine widths all showed non-overlapping demo choices and toolbar buttons, including each side of the width thresholds. The stop-on-cue capture in light appearance had a legible D at frame 36.
+
+## Round 6 · Final instrument review
+
+[519 checks](Documentation/Reviews/round-6/Checks.txt) · [All sheets](Documentation/Reviews/round-6) · [Copied cues](Documentation/Reviews/round-6/Timing.txt) · [Independent readback](Documentation/Reviews/round-6/ExportCheck.txt)
+
+36/36 tests. Reviewed 103 captured window states and both 23-image sequences. The three playbacks drew 168/168, 109/109 and 168/168 frames. No late callbacks. The longest interval between draws was 25.50 ms. Median display intervals were 16.67 ms. This counts frames at the view boundary. No claim about scanout. No display link remained running while idle. The three idle observations measured 0.317%, 0.047% and 0.062% of one core. The warmed footprint changed from 399.2 to 401.6 MiB across five pairs, with a 330.9 MiB unloaded footprint. Verified deallocation of both the view and a weakly tracked tile.
+
+No crash or unexpected application stderr. The system log still had the framework diagnostics identified earlier, including cancellation -12780, the intentionally malformed media -12848, one private CoreMedia record and the failed pasteboard extension pair for an unreadable URL. The latest three-key movie was 117 silent frames. A second decoder verified the sampled pixels at every frame against the exported cue sheet. The sample linked in the main guide remains the 116-frame performance from round 5.
+
+### Designer review of the ten remaining pressure points
+
+1. The new demo switch is smaller than the performance controls. Both choices still read as a single control. At 730 pt the active example and Open remain separated. Keep it.
+2. The opened movie's long Unicode title still needs middle truncation in a narrow header. Its suffix and full tooltip remain available and the actions stay in bounds. Keep the buttons stable.
+3. The key-to-letter relationship is easiest to lose on the portrait clip. The tag sits in the right margin beside the changing quadrant. Check passed.
+4. Small red letters on graphite and yellow on ivory were the weakest new ink combinations. The new contrast test and cue captures pass. The design still carries a letter in addition to color.
+5. The time label can look as if it has moved when flipping versions of different lengths. The actual seconds and zero-based frame stay aligned with the same leading edge. The short-side hint gives a return time even at minimum width.
+6. The editing strip has the least spare space. The corner handle, selection ring, nudge hint, explanation of cleared takes and four-digit x coordinate all remain distinct.
+7. The clean view suppresses the letter and highlight over the picture. The physical key still highlights. Keep that confirmation below the image.
+8. Fast retriggers are the hardest transition to read. D depressed immediately at each sampled strike, started the trace over on the second press and returned to its original height. This capture also shows hover, which outlasts a press.
+9. The file copy appears much brighter than the dark shell. Its untouched white backing belongs to the input. In both appearances the labels stay outside the bar and away from the check mark.
+10. The regular title bar leaves room for the traffic lights. The mark moved to the edge in full screen and came back without crowding a button.
+
+### First use, without the guide
+
+I saw four objects above the same four letters. D moved the plates alone. File Copy was visible before opening a menu. That example made the inversion legible in a single action. The check could appear before anything had progressed. Finishing and comparing both taught their own next keys. Dragging and the arrow keys covered precise timing. An area correction made me watch for a lost take. The warning and one undo step handled it. This is a walkthrough from a first-use perspective, not a separate participant study.
+
+A [separate panel run](Documentation/Reviews/round-6/PanelHost.jpg) opened the generated Transfer.mp4 and confirmed both the save folder and filename before export. It reopened the silent, 87-frame result. FFprobe reported H.264 at 1536 × 576 and 60 fps.
+
+No new functional failure or visual defect warranting a change in this pass. The physical checks in [NEEDS_HUMAN.md](NEEDS_HUMAN.md) remain outside this shared session.
