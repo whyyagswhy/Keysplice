@@ -19,9 +19,10 @@ import Foundation
         let wall = clock_gettime_nsec_np(CLOCK_MONOTONIC_RAW) - start
 
         // All pictures stay alive until the check ends. Count separate tile-list buffers.
-        let lists = Set(clip.frames.map { frame in
-            frame.tiles.withUnsafeBufferPointer { UInt(bitPattern: $0.baseAddress) }
-        })
+        let lists = Set(
+            clip.frames.map { frame in
+                frame.tiles.withUnsafeBufferPointer { UInt(bitPattern: $0.baseAddress) }
+            })
         let payload = clip.frames.reduce(0) { $0 + $1.byteCount }
         let cues = clip.suggestions.map { "\($0.first)-\($0.last)" }.joined(separator: ",")
         let signature = ProcessInfo.processInfo.environment["VERIFY"] == "1" ? digest(clip) : "-"
