@@ -86,6 +86,21 @@ struct Take: Equatable, Sendable {
         hits.last { $0.frame <= frame && $0.area == index }?.frame
     }
 
+    /// Bars follow strike order. Each new hit trims only the previous bar on its lane.
+    func segments(in areas: [Movement]) -> [(Int, Int, Int)] {
+        var previous = [Int?](repeating: nil, count: areas.count)
+        var bars = [(area: Int, start: Int, end: Int)]()
+        bars.reserveCapacity(hits.count)
+        for hit in hits {
+            if let index = previous[hit.area] {
+                bars[index].end = min(bars[index].end, hit.frame)
+            }
+            previous[hit.area] = bars.count
+            bars.append((hit.area, hit.frame, hit.frame + areas[hit.area].length))
+        }
+        return bars
+    }
+
     func end(_ areas: [Movement], rate: Int) -> Int {
         var last = 0
         for (key, region) in areas.enumerated() {
