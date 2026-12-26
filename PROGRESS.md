@@ -444,6 +444,14 @@ Twelve passes through four movies finished with the stage and the last tile gone
 
 I reran both demos six more times per build. With eight runs on each side the whole-app CPU difference for playing File Copy fell from 42% to 3%. Replaying the take used 9% more. I kept all [210 rows](QA/Hunt/partial-windows.csv) and will check the take compositor separately. I also checked that the ranking rejects missing, repeated, zero, negative and nonnumeric samples as well as a mistyped ratio.
 
+## 19:51 UTC · Checking replay separately
+
+The isolated take test didn't reproduce the extra CPU cost for File Copy in the window. All 1,300 complete image buffers matched. I saved the [six timing pairs for each movie](QA/Hunt/take-direct.csv) with the window results. The longer memory check is still running.
+
+## 20:02 UTC · Eight playbacks per process
+
+The longer run finished all 32 cycles and 64 checks of the view and last tile. Both builds ended within 0.5 MiB of their initial live allocations after close. The [report](10WH.md#what-stayed-in-memory-after-closing-a-clip) keeps the higher median process footprint separate. I also checked the proposed GitHub merge of each of the eight PRs against its local tree. All matched. The four published 1.0.0 assets still match their local digests.
+
 ## 19:15 UTC · Preparing 1.0.1
 
 The candidate uses version 1.0.1 and build 2 in Xcode and the standalone build script. I kept the public 1.0.0 download link in the README. How to Play opens with a short example for the current demo. The new `round-help` test also checks the wording after a take, after reassigning the keys and with the smallest window.
