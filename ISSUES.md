@@ -304,3 +304,17 @@ No new functional failure or visual defect warranting a change in this pass. The
 * The external driver's sequential keys arrived too slowly to form a chord. A small local helper first checked existing event and screen access and restricted itself to the exact app path, identifier, PID and window ID. No global events. The production app showed A and F on frame 8 and both sides of the comparison on frame 21. Replayed the File Copy cues on frames 0, 29 and 61 of a 116-frame take, then checked B on frames 29 and 71.
 * The first attempt to record just the production window for a short local preview failed in CGS_REQUIRE_INIT inside the separate recorder. The target remained open. Initialized AppKit in the helper before constructing the ScreenCaptureKit stream. This recording code is outside the app.
 * The initialized helper recorded the selected window. The first remux preserved 874 variable-rate frames with distinct presentation times, but decoding to a fixed-time-base null sink warned of coincident timestamps. Made a constant 60 fps walkthrough using the source timestamps. Full decode completed without warnings. Inspected 24 evenly spaced frames. The file is 16 seconds, 1,728 × 1,136 pixels, one H.264 stream, no audio. This is a demonstration of the app and is separate from its own export.
+
+## 10WH follow-up on 06d0f2a
+
+The [measurement log](10WH.md) distinguishes controller time, drawing and whole-operation time. The performance fixes live on separate branches for review. The installed release and main remain unchanged.
+
+| Observed problem | Action and check |
+| --- | --- |
+| The original was repeatedly unpacked during holds and comparisons. | Keep one additional image per painter. Verify full buffers, forward playback, backward seeks and skipped changes. Retained memory and continuously moving footage remain tradeoffs. |
+| Large area edits rescanned every covered cell on every frame. | Use exact cropped sums. Rejected the initial 32-bit index after it added about 15 MiB to a dense case. The 16-bit version matched direct arithmetic for 153,600 rectangles. |
+| The first import prototype scanned a whole image twice when only its bottom edge changed. | Compare contiguous tile rows and skip unchanged bands. The bottom-only microbenchmark had regressed from 75.1 to 88.3 ms for 64 samples with the whole-image comparison. In a second series the original took 58.4 ms and the selected band variant took 41.0 ms. |
+| Even a stationary set of timeline bars was rebuilt on each tick. | Separate moving views and trim a retrigger's previous bar directly. All 15 fixed-state window images matched across four launches, including a 128-hit take. |
+| Retimed playback copied unchanged areas even when every covered pixel came from the same immutable tiles. | Check only tiles touched by those boxes. Checked complete image bytes and output durations. Compression can dominate the full write. |
+| The first background runner used an empty Bash array under nounset. | Use an explicit command in both paths. Re-ran the comparisons and checked process completion and checksums. |
+| Under Rosetta the thread CPU clock disagreed with elapsed time by about 42×. | Excluded those counters, replayed the same archived binaries' logs through the corrected summary and checked the native results separately. |
