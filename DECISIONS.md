@@ -81,3 +81,9 @@ When the project went public, I reviewed the history for private information and
 I borrowed the order of the [T3 Code README](https://github.com/pingdotgg/t3code#readme) so visitors could find the download and see the app before reading build instructions. The artwork is Keysplice's own. I left the choice of license to the owner.
 
 This Mac had no Developer ID Application identity. The download has an ad hoc signature and Apple hasn't notarized it. I tested the [local build](README.md#build-from-source) so people can run it without changing security settings.
+
+## What changed after 1.0.0
+
+I revised the instructions, the words in the app and the timing sheet on main. The example still uses the original File Copy export. I replayed the same taps at frames 0, 29 and 61 to get its new sheet and checked every number against the old one.
+
+The 1.0.0 download and tag stay as tested. Some labels in that build and in the screenshots use the earlier wording. I kept the original test output, research queries, artwork prompts and measurements so readers can check what actually ran.

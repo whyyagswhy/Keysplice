@@ -23,15 +23,15 @@
   </a>
 </p>
 
-In the File Copy demo, you can make the green checkmark appear before the progress bar even starts. All three movements come from [one MP4](Keysplice/Resources/Delivery.mp4).
+In File Copy, tap **D** and wait a beat before you press **S**. The green checkmark appears before the progress bar moves. The folder, bar and checkmark are all part of [one MP4](Keysplice/Resources/Delivery.mp4).
 
-Drop in a short screen recording. Keysplice maps up to four moving parts to A, S, D and F. Play them in any order. If two things should happen together, hit both keys at once. Export a silent MP4 or paste the frame numbers into a bug report.
+Drop in your own screen recording and Keysplice maps up to four moving parts to A, S, D and F. Tap the keys in any order, or press two together to make both parts move at once. Save a silent MP4 or copy the frame numbers into a bug report.
 
 ## Try it in ten seconds
 
 Keysplice opens on Kinetic. Tap <kbd>D</kbd> to twist the blue plates. While they're still turning, hit <kbd>A</kbd> and <kbd>F</kbd> together. <kbd>Space</kbd> finishes the take. Press it again to watch.
 
-Switch to File Copy with <kbd>⌘</kbd><kbd>2</kbd>. If you don't need the practice take, choose Discard Take. Tap <kbd>D</kbd>, wait half a second, then press <kbd>S</kbd>. Once recording stops, press <kbd>B</kbd> to see what the original looked like at that instant.
+Press <kbd>⌘</kbd><kbd>2</kbd> for File Copy. If you don't need the practice take, choose Discard Take. Tap <kbd>D</kbd>, wait half a second, then tap <kbd>S</kbd>. When recording stops, press <kbd>⌥</kbd><kbd>←</kbd> to jump back to the start of the bar. Press <kbd>B</kbd> to see that frame in the original.
 
 | Original at 483 ms | Take at 483 ms |
 | --- | --- |
@@ -45,7 +45,7 @@ Switch to File Copy with <kbd>⌘</kbd><kbd>2</kbd>. If you don't need the pract
 
 [Download Keysplice 1.0.0 for Mac](https://github.com/whyyagswhy/Keysplice/releases/download/v1.0.0/Keysplice-1.0.0-universal.dmg), open the disk image and drag Keysplice into Applications. The [release page](https://github.com/whyyagswhy/Keysplice/releases/tag/v1.0.0) has the checksum.
 
-The app has an ad hoc signature. Apple hasn't notarized it, so macOS may block the download. You can [build it on your Mac](#build-from-source) without changing any security settings. [How macOS checks downloaded apps](https://support.apple.com/en-us/102445)
+The app has an ad hoc signature and Apple hasn't notarized it. macOS may prevent it from opening. You can [build it on your Mac](#build-from-source) without changing any security settings. [How macOS checks downloaded apps](https://support.apple.com/en-us/102445)
 
 ## Choosing a clip
 
@@ -63,7 +63,7 @@ You'll need Swift 6 and either Xcode or Apple's Command Line Tools. There are no
 app=$(./script/build-local.sh) && open "$app"
 ```
 
-The script builds and opens a locally signed copy in `.work`. If you prefer Xcode, open `Keysplice.xcodeproj`, select the Keysplice scheme and run it on My Mac. The [contributor guide](CONTRIBUTING.md) covers tests and universal builds.
+The script builds a locally signed copy in `.work`. The `open` command launches it. If you prefer Xcode, open `Keysplice.xcodeproj`, select the Keysplice scheme and run it on My Mac. The [contributor guide](CONTRIBUTING.md) covers tests and universal builds.
 
 <details>
 <summary>What the 1.0.0 tests covered</summary>
@@ -87,6 +87,6 @@ Keysplice doesn't ask for an account or screen recording permission. I tested ve
   <img src="./Design/Brand/Four-Keys-Light.webp" width="100%" alt="A fan, a spring, a stack of plates and a gear hover over four keycaps.">
 </picture>
 
-The demos go through the same steps as your clips. AVFoundation reads the frames. Keysplice looks for pixels that change together and draws a box around each movement. When you tap a key, AppKit plays just that part of the picture in time with your display.
+Keysplice reads the two demos just as it reads your clips. AVFoundation reads the frames. Keysplice looks for pixels that change together and draws a box around each movement. When you tap a key, AppKit plays just that part of the picture in time with your display.
 
 [Design](DESIGN.md) · [Screenshots](Documentation/Screenshots/README.md) · [Logos and artwork](Design/Brand/README.md) · [Report a problem](https://github.com/whyyagswhy/Keysplice/issues/new/choose)

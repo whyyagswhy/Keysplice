@@ -136,7 +136,7 @@ The rehearsal finished with 363 checks and 67 window images. I counted all 168 s
 
 A separate AppKit and AVFoundation program reproduced the automatic connection, power statistics and libxpc messages on this Mac. The second pasteboard process cleared the stderr error, though file URL messages remained in the system log. Before the first full run I wanted to test without networking, capture key travel and repeat the handoff to the file service.
 
-## 04:18 · Offline with a key halfway up
+## 04:18 · Network access and key travel
 
 I verified Actions was still off in the private repo and pushed `c9b81f7`. A profile limited to the test process denied a local socket bind with EPERM. The Mac's network and system settings stayed as they were. The import tests passed, including the bad files.
 
@@ -158,7 +158,7 @@ The ruler now tells you whose timing you're looking at. You can flip between the
 
 The timing comparison passed at the boundary and during replay. The next crop of the key showed the immediate press. The menu checks passed for Command-W, Command-Q with an unsaved take, Command-M and Command-H. AppKit had changed a full-screen item, so I needed to try the installed menu with the test window as its target. I also changed the key capture schedule under load and wrote the first README and hands-on checklist.
 
-## 04:31 · Two ways out of the window
+## 04:31 · Entering and leaving full screen
 
 On the actual View menu, Globe-F entered full screen and Control-Command-F left it. The title and window size matched each state. I added the comparison and key release checks to the next walkthrough.
 
@@ -395,3 +395,7 @@ I rewrote the six walkthroughs and the build log, keeping the timestamps, eviden
 ## 08:37 · Messages for people building Keysplice
 
 The command-line errors now name the missing setting, expected file or allowed test name. I exercised invalid test names, an unknown build option, a file containing a local build path and a folder that wasn't a mounted installer. The published app passed the path check. I also rewrote the source comments where they could explain a design choice. The scripts parsed and local trial merges found no conflicts with the five performance branches. I still need to check the benchmark notes, public descriptions and a clean build.
+
+## 08:38 · Following the README at the keyboard
+
+The first File Copy exercise now tells you how to jump straight to the start of the bar with Option-Left and compare that frame with B. I checked the cue lookup, recording limit and undo behavior in the code. All 18 Markdown files passed the relative link check and the hands-on list matches the README. I'm testing this revision from a clean clone while reviewing the performance branch notes.

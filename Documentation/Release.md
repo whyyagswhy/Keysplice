@@ -2,9 +2,9 @@
 
 [Download for macOS](https://github.com/whyyagswhy/Keysplice/releases/tag/v1.0.0) · [Play your first clip](Guide.md) · [Build locally](../README.md#build-from-source)
 
-The same download works on Apple silicon and Intel Macs running macOS 14 or later.
+The download includes Apple silicon and Intel builds for macOS 14 or later.
 
-Keysplice has an ad hoc signature. It doesn't have a Developer ID signature or Apple notarization, so macOS may block the download. You can [build it on your Mac](../README.md#build-from-source) with Swift 6. You can leave your security settings alone. [How Apple checks downloaded apps](https://support.apple.com/en-us/102445)
+Keysplice has an ad hoc signature. Without a Developer ID signature and Apple notarization, macOS may prevent it from opening. You can [build it on your Mac](../README.md#build-from-source) with Swift 6 without changing your security settings. [How Apple checks downloaded apps](https://support.apple.com/en-us/102445)
 
 ## Install the disk image
 
@@ -32,7 +32,7 @@ The [16-second walkthrough](https://github.com/whyyagswhy/Keysplice/releases/dow
 
 ## What I tested
 
-Both demos ran on an M4 Mac with macOS 27.3 in both the Xcode and Command Line Tools builds. The Intel version also ran under Rosetta. [Checks that still need another Mac or a person](../NEEDS_HUMAN.md)
+I played both demos on an M4 Mac running macOS 27.3. I tried the Xcode build, the standalone Command Line Tools build and the Intel version under Rosetta. [Checks that still need another Mac or a person](../NEEDS_HUMAN.md)
 
 All 36 tests passed. With network access blocked, a separate test build passed 519 checks in the app window. Those included opening a movie, moving a box, replaying a take, undoing edits and checking an exported movie.
 

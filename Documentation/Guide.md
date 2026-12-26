@@ -10,9 +10,9 @@ While the red light is on, press **Space** to finish. Once it goes out, Space re
 
 ## Make the checkmark arrive early
 
-If you want to keep your practice take, export it first. Choose File Copy in the title bar or press ⌘2. Choose Discard Take if you're ready to move on.
+Export your practice take if you want to keep it. Switch to File Copy in the title bar or press ⌘2. If you're done with the practice take and Keysplice asks, choose Discard Take.
 
-The file, the progress bar and the arrow are all in [one movie](../Keysplice/Resources/Delivery.mp4). Normally the arrow turns into a checkmark when the copy finishes. Try pressing D first. The checkmark appears before you've even started the copy.
+The folder, progress bar and arrow are all in [one movie](../Keysplice/Resources/Delivery.mp4). Normally the arrow turns into a checkmark when the copy finishes. Press D first and you'll see the checkmark beside an empty bar.
 
 To play [this 116-frame take](Example/Delivery-Take.mp4), tap D for the checkmark, S half a second later for the bar, then A for the file. The [timing sheet](Example/Timing.txt) gives the exact starts at 0, 483 and 1,017 ms. You can [check those frames in the export](Example/Check.txt).
 
@@ -59,11 +59,13 @@ Two keys played on the same frame count as one stop. Play the same key on a late
 
 ## Read the keys
 
-The little graph on each key shows how much of the picture changed. Taller lines mean more change. The number tells you when that movement first starts on the timeline you're looking at, in milliseconds.
+The little graph on each key shows how much its part of the picture changed. Taller lines mean more change. The number tells you when that movement first starts on the timeline you're looking at, in milliseconds.
 
-"No cue" means you didn't play that part. It stays on its first frame. A part you've played holds its last frame until you start it again.
+“No cue” means you didn't play that part. It stays on its first frame. A part you've played holds its last frame until you start it again.
 
-Keysplice rounds each tap to the nearest frame. It stops recording a second after the last hold or after ten seconds of input, whichever comes first. The last movement can still finish. A take holds up to 128 taps. The next tap starts a new take. If you liked the previous one better, press ⌘Z.
+Keysplice rounds each tap to the nearest frame and holds the final picture briefly. It waits another second for a tap before it stops recording. You can also finish with Space.
+
+You have up to ten seconds to play and 128 taps per take. The last movement can play out past ten seconds. Your next tap after either limit starts a new take. Press ⌘Z to get the previous one back.
 
 ## Adjust the areas
 
