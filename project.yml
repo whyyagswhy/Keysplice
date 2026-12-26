@@ -36,6 +36,20 @@ targets:
         INFOPLIST_KEY_NSHumanReadableCopyright: "Keysplice • 2026"
         ENABLE_HARDENED_RUNTIME: YES
         LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks"
+  KeyspliceTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - path: Tests
+      - path: Keysplice/Core
+      - path: Keysplice/Media
+      - path: Keysplice/Resources/Kinetic.mp4
+      - path: Keysplice/Resources/Delivery.mp4
+    dependencies:
+      - sdk: AppIntents.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: studio.keysplice.tests
 schemes:
   Keysplice:
     build:
@@ -43,5 +57,9 @@ schemes:
         Keysplice: all
     run:
       config: Debug
+    test:
+      config: Debug
+      targets:
+        - KeyspliceTests
     archive:
       config: Release

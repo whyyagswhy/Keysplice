@@ -42,3 +42,10 @@
 * C11. Minimum width wrapped the product name. Use a one-line title, shorter Open label and omit the redundant mark in narrow windows. The Delivery bar's key guide was higher than its neighbors. Align the guides for vertically intersecting areas. Rechecked both at 730, 1080 and 1498 points in the running app.
 
 * C12. A successful build copied the ICNS but the generated Info.plist omitted CFBundleIconFile. NSWorkspace returned the macOS generic icon. An explicit input plist fixed metadata. The previous location still returned its cached generic grid. Verified the standard icon lookup at a fresh project-local path and opened the resulting 256 pixel image. The four keys are visible. Did not disturb the system icon cache.
+
+## Core tests
+
+* U01. The sparse- and portrait-clip probes identified a rotated motion in the top left. Reference decode of the display matrix places it bottom right. The first XCTest run confirmed all four color samples and both coordinate assertions failed. AVFoundation's track and Core Image's image use opposite Y directions. Conjugate the transform, normalize the origin, preserve the already-decoded BGRA values and verify again.
+* U02. The IDE-launched runner stalled opening the test bundle in Documents. A one-second stack sample showed the wait inside opendir while loading NSBundle. Interrupted only this xcodebuild test, checked the runner exited and used xcrun xctest directly against the same bundle. That completed in 5.4 s. The project test command now uses build-for-testing plus xctest, avoiding the launch wait and an internal IDE diagnostics warning.
+
+* U01 retest. All six portrait assertions passed in the 19-test run. The four quadrants and the location of the motion now agree with the independent reference frame.

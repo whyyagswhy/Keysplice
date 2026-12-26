@@ -61,3 +61,6 @@ Replayed the interface in order D S A and watched the green check before any pro
 
 ## 03:29 · Icon and build
 Drew four Dock concepts and four refinements. Compared at 340 and 64 px. Chose a dark recess in an ivory key. Generated the 1024 master and ten ICNS representations. Fixed missing icon metadata found by a real NSWorkspace probe. The clean path draws the correct icon. Ad hoc signature checked. Release build succeeded, no warnings. Next, automate the geometry, signal, decode, timing, media and export invariants. CPU usage and all user-facing interactions still need full-round checks.
+
+## 03:34 · Automated correctness
+Generated tiny, local fixtures with known geometry, motion and duration. The first 16 tests failed six assertions in the portrait case only. Compared the four colored corners independently. After converting the display transform and adding tile and signal coverage, 19 tests pass in 5.35 s, including the original failed assertions. Xcode's IDE test runner could not read the project bundle here. The same bundle runs directly with xcrun xctest. Next, verify compositing against pixel truth, export safety and round trips.

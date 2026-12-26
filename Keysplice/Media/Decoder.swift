@@ -72,7 +72,7 @@ private final class Scratch {
                                                         alignment: 64)
     let image: UnsafeMutableRawPointer
     let encoder: TileEncoder
-    lazy var context = CIContext(options: [.cacheIntermediates: false])
+    lazy var context = CIContext(options: [.cacheIntermediates: false, .workingColorSpace: NSNull()])
 
     init(_ size: PixelSize) {
         encoder = TileEncoder(size)
@@ -135,13 +135,20 @@ private struct Bank {
             guard vImageScale_ARGB8888(&input, &output, nil, vImage_Flags(kvImageDoNotTile)) == kvImageNoError
                 else { throw ClipError.unreadable }
         } else {
-            let image = CIImage(cvPixelBuffer: pixel).transformed(by: transform)
+            // Track coordinates count rows from the top. Core Image counts from the bottom.
+            // Conjugate the linear part by a vertical reflection. Origin normalization below
+            // absorbs the translation, including the track's quarter-turn offset.
+            let adjusted = CGAffineTransform(a: transform.a, b: -transform.b, c: -transform.c,
+                                             d: transform.d, tx: 0, ty: 0)
+            let image = CIImage(cvPixelBuffer: pixel, options: [.colorSpace: NSNull()]).transformed(by: adjusted)
+            guard image.extent.width.isFinite, image.extent.height.isFinite,
+                  image.extent.width > 0, image.extent.height > 0 else { throw ClipError.unusableSize }
             let origin = image.extent.origin
             let normalized = image.transformed(by: .init(translationX: -origin.x, y: -origin.y))
                 .transformed(by: .init(scaleX: CGFloat(size.width) / image.extent.width,
                                        y: CGFloat(size.height) / image.extent.height))
             scratch.context.render(normalized, toBitmap: scratch.image, rowBytes: size.width * 4,
-                                   bounds: size.rect, format: .BGRA8, colorSpace: FrameFormat.colorSpace)
+                                   bounds: size.rect, format: .BGRA8, colorSpace: nil)
         }
         try store(scratch.image)
     }
