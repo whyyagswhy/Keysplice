@@ -15,14 +15,20 @@ private enum RulerProbe {
         let deck = Deck()
         deck.open(URL(fileURLWithPath: "Keysplice/Resources/Kinetic.mp4"))
         while deck.loading { try await Task.sleep(for: .milliseconds(10)) }
-        precondition(deck.ready && deck.areas.count == 4)
+        guard deck.ready, deck.areas.count == 4 else {
+            print("Kinetic setup failed", deck.problem ?? "Found \(deck.areas.count) areas")
+            exit(1)
+        }
         let score = Score(deck: deck, palette: Finish(.light))
         for count in [4, 32, Take.maxCount] {
             deck.reset()
             let start = ProcessInfo.processInfo.systemUptime
             for i in 0..<count { deck.strike(i % 4, at: start + Double(i) * 3 / Double(count)) }
             deck.stop()
-            precondition(deck.take.hits.count == count)
+            guard deck.take.hits.count == count else {
+                print("Expected", count, "hits, recorded", deck.take.hits.count)
+                exit(1)
+            }
             var checksum = 0
             var timings = [Double]()
             let calls = 1_024
