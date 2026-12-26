@@ -86,7 +86,7 @@ private struct InstrumentKey: View {
         .buttonStyle(.plain)
         .triggerOnPress(deck: deck, key: index)
         .onHover { over in
-            if over { deck.hover = index } else if deck.hover == index { deck.hover = nil }
+            if over && deck.window?.isKeyWindow == true { deck.hover = index } else if deck.hover == index { deck.hover = nil }
         }
         .accessibilityLabel("Play movement \(name)")
         .accessibilityValue(String(format: "%.2f seconds. ", Double(area.length) / Double(deck.rate)) +

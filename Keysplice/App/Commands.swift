@@ -1,7 +1,7 @@
 import AppKit
 
 enum Command: Int, CaseIterable {
-    case open, demo, export, closeClip, undo, redo, copy, edit, source, play, reset
+    case open, demo, delivery, export, closeClip, undo, redo, copy, edit, source, play, reset
     case keyA, keyS, keyD, keyF, guides, help
 
     var key: Int? {
@@ -43,6 +43,7 @@ extension KeyspliceApp: NSMenuItemValidation {
         let file = category("File")
         command(file, "Open Clip…", .open, "o")
         command(file, "Open Kinetic Demo", .demo, "1")
+        command(file, "Open Delivery Demo", .delivery, "2")
         file.addItem(.separator())
         command(file, "Export Take…", .export, "e")
         file.addItem(.separator())
@@ -105,7 +106,7 @@ extension KeyspliceApp: NSMenuItemValidation {
 extension Deck {
     func permits(_ command: Command) -> Bool {
         switch command {
-        case .open, .demo: available
+        case .open, .demo, .delivery: available
         case .export, .copy, .reset: ready && hasTake
         case .closeClip, .edit, .source, .play: ready
         case .keyA, .keyS, .keyD, .keyF: ready && areas.indices.contains(command.key ?? -1)
@@ -121,6 +122,7 @@ extension Deck {
         switch command {
         case .open: chooseClip()
         case .demo: openDemo()
+        case .delivery: openDemo("Delivery")
         case .export: exportPanel()
         case .copy: copyTiming()
         case .closeClip: request(.close)

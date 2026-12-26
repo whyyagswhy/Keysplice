@@ -52,3 +52,9 @@ Two passes with actual AppKit events moved an area and scrubbed the original. Ad
 
 ## 03:19 · Traces and readouts
 Inspected the new playing traces, matched guide lighting, real millisecond cues and the smaller drop and replay hints. The live chord showed separate blue, orange and green progress with S held. The score uses darker inks in the light appearance. Next, add the independent interface clip, check window extremes and retest the transport fixes with assertions.
+
+## 03:24 · Second movie and window sizing
+The copy study generated and verified a real local file copy from the project's own fixture. Its recorded UI occupies 109 KiB. Viewed four frames and measured three automatic areas in 0.242 s. The small-window study found an audit crash, then a real issue. NSHostingView set the minimum to (0,0) after installing the content despite the window's requested minimum. The harness now diagnoses that instead of trapping. Next, test a view-declared minimum, the alternate demo and switching directly from the original to a take.
+
+## 03:26 · Layout study complete
+Replayed the interface in order D S A and watched the green check before any progress. Switched from original to replay with two clicks. Opened all ten captures including light, dark, minimum, large, help and editing. Fixed a wrapping name and guide alignment and verified the retest. Next, draw and package the Dock icon, then build the automated correctness suite and scripted acceptance passes.

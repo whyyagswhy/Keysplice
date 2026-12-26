@@ -3,12 +3,13 @@ import SwiftUI
 struct Header: View {
     let deck: Deck
     let palette: Finish
+    let compact: Bool
 
     var body: some View {
         HStack(spacing: 10) {
-            Mark()
+            if !compact { Mark() }
             Text("Keysplice")
-                .font(.system(size: 21, weight: .bold)).tracking(-0.6)
+                .font(.system(size: 21, weight: .bold)).tracking(-0.6).fixedSize()
             if let clip = deck.clip {
                 Divider().frame(height: 19).padding(.horizontal, 5)
                 Text(clip.name).lineLimit(1).truncationMode(.middle)
@@ -24,7 +25,8 @@ struct Header: View {
             }
             Spacer(minLength: 0)
             HStack(spacing: 3) {
-                Button { deck.chooseClip() } label: { Label("Open Clip", systemImage: "folder") }
+                Button { deck.chooseClip() } label: { Label(compact ? "Open" : "Open Clip", systemImage: "folder") }
+                    .accessibilityLabel("Open Clip")
                     .help("Open a screen recording  (⌘O)")
                 Button { deck.beginEditing() } label: { Label("Areas", systemImage: "viewfinder") }
                     .help("Adjust playable areas  (⌘R)")

@@ -31,11 +31,11 @@ final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
         window.isReleasedWhenClosed = false
         window.isMovableByWindowBackground = false
         window.collectionBehavior = [.fullScreenPrimary]
-        window.minSize = NSSize(width: 730, height: 526)
         window.isRestorable = false
         let host = DropHost(rootView: Console(deck: deck))
-        host.sizingOptions = []
+        host.sizingOptions = [.minSize]
         window.contentView = host
+        window.minSize = NSSize(width: 730, height: 526)
         window.delegate = self
         window.center()
         installCommands()
@@ -84,7 +84,10 @@ final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     func applicationWillResignActive(_ notification: Notification) { deck.releaseAll() }
     func applicationDidHide(_ notification: Notification) { deck.stop() }
-    func windowDidResignKey(_ notification: Notification) { deck.releaseAll() }
+    func windowDidResignKey(_ notification: Notification) {
+        deck.hover = nil
+        deck.releaseAll()
+    }
     func windowWillMiniaturize(_ notification: Notification) { deck.stop() }
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
     func applicationWillTerminate(_ notification: Notification) { deck.cancelOpen(); deck.cancelExport(); deck.stop() }

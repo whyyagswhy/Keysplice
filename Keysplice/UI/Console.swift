@@ -11,7 +11,7 @@ struct Console: View {
             let edge = min(32, max(18, proxy.size.width * 0.024))
             let keys = min(164, max(107, proxy.size.height * 0.194))
             VStack(spacing: 0) {
-                Header(deck: deck, palette: palette)
+                Header(deck: deck, palette: palette, compact: proxy.size.width < 815)
                 ZStack {
                     if let clip = deck.clip, deck.editor != nil {
                         AreaEditor(deck: deck, clip: clip)
@@ -85,6 +85,7 @@ struct Console: View {
             .foregroundStyle(palette.ink)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
+        .frame(minWidth: 730, minHeight: 526)
         .background(palette.shell)
         .overlay {
             if deck.draggedOver {
@@ -119,7 +120,9 @@ private struct Screen: View {
 
     private func guideBase(_ key: Int, canvas: CGRect) -> CGFloat {
         let target = deck.areas[key].box
-        let row = deck.areas.filter { abs($0.box.midY - target.midY) < max(1, clip.size.height / 10) }
+        let row = deck.areas.filter {
+            max($0.box.y, target.y) < min($0.box.bottom, target.bottom)
+        }
         return row.map { $0.box.displayed(in: canvas, canvas: clip.size).maxY }.max() ?? canvas.maxY
     }
 
@@ -142,7 +145,7 @@ private struct Screen: View {
                     .positioned(in: rect)
                     .accessibilityHidden(true)
                     .onHover { over in
-                        if over { deck.hover = key } else if deck.hover == key { deck.hover = nil }
+                        if over && deck.window?.isKeyWindow == true { deck.hover = key } else if deck.hover == key { deck.hover = nil }
                     }
                     if deck.showGuides {
                         GuideTag(deck: deck, key: key, area: deck.areas[key])

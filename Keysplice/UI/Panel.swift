@@ -71,6 +71,7 @@ private struct Guide: View {
                 row("A  S  D  F", "Tap in any order. Repeating a key restarts it.")
                 row("Space", "Finish a take or play it back.")
                 row("O   ←   →", "Play the source or step through frames.")
+                row("⌘1  ⌘2", "Try the kinetic objects or the file copy demo.")
                 row("⌘R", "Draw up to four separate areas.")
                 row("⌘Z", "Get your previous take back.")
                 row("⌘C   ⌘E", "Copy timing details or export a silent MP4.")

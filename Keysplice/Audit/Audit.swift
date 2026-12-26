@@ -14,7 +14,7 @@ import AppKit
     }
 
     static func run(_ app: KeyspliceApp, path: String) {
-        DispatchQueue.global().asyncAfter(deadline: .now() + 60) { exit(97) }
+        DispatchQueue.global().asyncAfter(deadline: .now() + 150) { exit(97) }
         Task { @MainActor in
             let audit = Audit(app, path: path)
             do {
@@ -34,13 +34,20 @@ import AppKit
     }
 
     func snapshot(_ name: String) throws {
-        let v = window.contentView!.superview!
+        guard let v = window.contentView?.superview, !v.bounds.isEmpty else {
+            throw CheckFailure("No frame to capture at \(window.frame), minimum \(window.minSize)")
+        }
         v.layoutSubtreeIfNeeded()
         v.displayIfNeeded()
-        let rep = v.bitmapImageRepForCachingDisplay(in: v.bounds)!
+        guard let rep = v.bitmapImageRepForCachingDisplay(in: v.bounds) else {
+            throw CheckFailure("No backing store at \(v.bounds), minimum \(window.minSize)")
+        }
         v.cacheDisplay(in: v.bounds, to: rep)
         let url = root.appendingPathComponent(name+".png")
-        try rep.representation(using: .png, properties: [:])!.write(to: url)
+        guard let data = rep.representation(using: .png, properties: [:]) else {
+            throw CheckFailure("Failed to encode \(name)")
+        }
+        try data.write(to: url)
         print(name, window.frame.size, deck.activity, deck.head.frame, deck.areas.count, deck.take.hits)
     }
 
@@ -57,6 +64,10 @@ import AppKit
     func scenario() async throws {
         for _ in 0..<250 where deck.loading { try await pause(70) }
         deck.auditDirectory = root
+        if root.lastPathComponent.hasPrefix("layout-") {
+            try await layoutStudy()
+            return
+        }
         if root.lastPathComponent.hasPrefix("controls-") {
             try await controlStudy()
             return

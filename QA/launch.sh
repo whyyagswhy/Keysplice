@@ -8,7 +8,7 @@ if test -d "$out"; then
   mv "$out" "$PWD/.work/prior/$pass-$(date +%s)-$$"
 fi
 mkdir -p "$out"
-timeout 75s /usr/bin/open -g -n -W "$app" --stdout "$out/stdout.log" --stderr "$out/stderr.log" --args --audit "$out"
+timeout 175s /usr/bin/open -g -n -W "$app" --stdout "$out/stdout.log" --stderr "$out/stderr.log" --args -ApplePersistenceIgnoreState YES --audit "$out"
 cat "$out/stdout.log"
 cat "$out/stderr.log"
 grep -q "^PASS" "$out/stdout.log"
