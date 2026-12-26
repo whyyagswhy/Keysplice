@@ -141,7 +141,12 @@ extension Audit {
             !app.windowShouldClose(window) && app.applicationShouldTerminate(NSApp) == .terminateCancel,
             "protect unfinished export")
         escape()
-        try await pause(300)
+        try expect(
+            deck.exporting && deck.exportTask?.isCancelled == true
+                && app.applicationShouldTerminate(NSApp) == .terminateCancel,
+            "keep quit guard until cancelled writer has released the file")
+        escape()
+        for _ in 0..<60 where deck.exporting { try await pause(30) }
         try expect(
             !FileManager.default.fileExists(atPath: cancel.path) && deck.state == state && !deck.exporting,
             "cancel leaves no partial output")
@@ -153,9 +158,12 @@ extension Audit {
         try expect(deck.take.hits.count == 9, "long render setup")
         let longFile = root.appendingPathComponent("cancel-button.mp4")
         deck.writeTake(to: longFile)
-        try await pause(80)
+        try await pause(root.lastPathComponent.hasSuffix("-slow") ? 380 : 80)
         try expect(deck.exporting, "long export in progress")
-        try await click("Cancel", settle: 350)
+        try await click("Cancel", settle: 180)
+        for _ in 0..<60 where deck.exporting { try await pause(30) }
+        try expect(deck.banner == "Export cancelled", "cancellation acknowledged")
+        try await shot("27a-cancelled")
         try expect(
             !deck.exporting && !FileManager.default.fileExists(atPath: longFile.path),
             "cancel button leaves no partial movie")

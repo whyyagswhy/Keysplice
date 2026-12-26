@@ -20,6 +20,7 @@ enum MovieExport {
         _ state: Arrangement, clip: Clip, to destination: URL,
         progress: @Sendable (Double) -> Void = { _ in }
     ) async throws {
+        try Task.checkCancellation()
         let count = state.take.end(state.areas, rate: clip.rate)
         guard count > 0 else { throw Failure.empty }
         guard destination.isFileURL, destination.pathExtension.lowercased() == "mp4" else { throw Failure.invalid }
@@ -61,6 +62,7 @@ enum MovieExport {
             ])
         guard writer.canAdd(input) else { throw ClipError.writing }
         writer.add(input)
+        try Task.checkCancellation()
         guard writer.startWriting() else { throw ClipError.writing }
         writer.startSession(atSourceTime: .zero)
         guard let pool = adaptor.pixelBufferPool else { throw ClipError.writing }
@@ -73,6 +75,7 @@ enum MovieExport {
                 if ProcessInfo.processInfo.systemUptime > until { throw Failure.timeout }
                 try await Task.sleep(for: .milliseconds(3))
             }
+            try Task.checkCancellation()
             try autoreleasepool {
                 var buffer: CVPixelBuffer?
                 guard CVPixelBufferPoolCreatePixelBuffer(nil, pool, &buffer) == kCVReturnSuccess, let buffer,

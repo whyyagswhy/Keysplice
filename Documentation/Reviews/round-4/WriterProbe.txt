@@ -1,0 +1,27 @@
+00:18:39.133  studio.keysplice.probe:writer  Cancelling 0
+00:18:39.133  studio.keysplice.probe:writer  Cancelled 0
+00:18:39.261  studio.keysplice.probe:writer  Cancelling 1
+00:18:39.261  studio.keysplice.probe:writer  Cancelled 1
+00:18:39.400  studio.keysplice.probe:writer  Cancelling 3
+00:18:39.531  studio.keysplice.probe:writer  Cancelled 3
+00:18:39.759  studio.keysplice.probe:writer  Cancelling 12
+00:18:39.773  studio.keysplice.probe:writer  Cancelled 12
+00:18:39.951  studio.keysplice.probe:writer  Cancelling 30
+00:18:39.952  com.apple.coremedia:  <<< FFW_QT/ISO >>> signalled err=-12780 at <>:5296
+00:18:39.976  studio.keysplice.probe:writer  Cancelled 30
+00:18:40.242  studio.keysplice.probe:writer  Cancelling 75
+00:18:40.244  com.apple.coremedia:  <<< FFW_QT/ISO >>> signalled err=-12780 at <>:5296
+00:18:40.268  studio.keysplice.probe:writer  Cancelled 75
+00:18:40.587  studio.keysplice.probe:writer  Cancelling 100
+00:18:40.588  com.apple.coremedia:  <<< FFW_QT/ISO >>> signalled err=-12780 at <>:5296
+00:18:40.612  studio.keysplice.probe:writer  Cancelled 100
+00:18:40.780  studio.keysplice.probe:writer  Cancelling 24
+00:18:40.781  com.apple.coremedia:  <<< FFW_QT/ISO >>> signalled err=-12780 at <>:5296
+00:18:40.806  studio.keysplice.probe:writer  Cancelled 24
+00:18:41.078  studio.keysplice.probe:writer  Cancelling 80
+00:18:41.102  studio.keysplice.probe:writer  Cancelled 80
+00:18:41.451  studio.keysplice.probe:writer  Cancelling 120
+00:18:41.452  com.apple.coremedia:  <<< FFW_QT/ISO >>> signalled err=-12780 at <>:5296
+00:18:41.476  studio.keysplice.probe:writer  Cancelled 120
+00:18:43.293  studio.keysplice.probe:writer  Finishing control 600
+00:18:43.332  studio.keysplice.probe:writer  Finished control 600

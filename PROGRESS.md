@@ -163,3 +163,6 @@ In round-tags3 the S rectangle remained visible with G off. In round-editor5 Clo
 
 ## 05:19 · Draft guard and hidden guides
 Both original failures passed after fixes. Checked the new dismissal message with a take at 730 pt, unchanged key feedback over a clean movie, cancellation of changed boxes, Done and Quit without a take. A standalone writer experiment reproduced -12780 between cancelWriting entry and return using only an empty buffer. The normal 600-frame control had no such diagnostic. The export guard is being tested through temporary file removal.
+
+## 05:20 · Export guard retest
+Round-writer9 passed with the new interruption guard. Verified the cancellation acknowledgement by eye, the absence of a partial file, the retry's decoded duration and collision protection. Added the independent AVAssetWriter experiment and a filtered log. Next, connect exact cue navigation to the visible and copied frame number.

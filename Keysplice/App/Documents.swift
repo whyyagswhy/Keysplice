@@ -113,7 +113,7 @@ extension Deck {
                 }
                 await self?.wrote(number: number, state: snapshot, error: nil)
             } catch is CancellationError {
-                return
+                await self?.wrote(number: number, state: nil, error: nil)
             } catch {
                 let text =
                     (error as? MovieExport.Failure)?.localizedDescription ?? ClipError.writing.localizedDescription
@@ -122,24 +122,26 @@ extension Deck {
         }
     }
 
-    private func wrote(number: Int, state: Arrangement, error: String?) {
+    private func wrote(number: Int, state: Arrangement?, error: String?) {
         guard number == exportNumber else { return }
+        exportNumber += 1
         exporting = false
         exportTask = nil
         if let error {
             problemTitle = "Couldn’t export take"
             problem = error
-        } else {
+        } else if let state {
             exported = state
             announce("Movie exported")
+        } else {
+            announce("Export cancelled")
         }
     }
 
     func cancelExport() {
-        exportNumber += 1
+        // Leave the document locked until the writer has removed its partial
+        // file. If the atomic move already succeeded, report the real outcome.
         exportTask?.cancel()
-        exportTask = nil
-        exporting = false
     }
 
     func copyTiming() {

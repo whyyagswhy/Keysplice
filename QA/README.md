@@ -27,6 +27,16 @@ The display probe counts distinct frames reaching the AppKit draw method. It rec
 
 Look for PASS and check the measurements, contact sheets, stderr and the process-specific macOS log. A passing assertion cannot establish that the motion looks good. The reviews, findings and retests are in [ISSUES.md](../ISSUES.md).
 
+## Isolating a system diagnostic
+
+[WriterProbe.swift](WriterProbe.swift) encodes a cleared pixel buffer, cancels ten different partial writes and finishes one 600-frame control. It does not link any app code. Run the following from the project root to compare CoreMedia messages during cancellation with a successful write. Use Console with the printed process ID. The [sample log](../Documentation/Reviews/round-4/WriterProbe.txt) shows the intermittent cancellation messages on this Mac.
+
+```sh
+source script/env.sh
+timeout 60s xcrun swiftc -swift-version 6 -parse-as-library QA/WriterProbe.swift -o .work/writerProbe
+timeout 60s .work/writerProbe
+```
+
 ## Independent sample check
 
 The optional sample check needs Python 3 with NumPy, FFmpeg and ffprobe. From the repository root, run `timeout 90s python3 -B QA/check_example.py`. It uses the included Delivery movie, exported take and copied cue sheet. It compares sampled RGB data in every output frame with the scheduled source picture in each area and checks that the background stays still. This path uses neither the app's decoder nor its compositor.
