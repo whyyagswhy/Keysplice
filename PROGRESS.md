@@ -445,3 +445,7 @@ The candidate uses version 1.0.1 and build 2 in Xcode and the standalone build s
 The first 1.0.1 run passed 47 tests, 40 guide checks and 535 window checks. The window run saved 103 images, 23 playback samples and 23 views of a key in motion. The three playbacks drew 168, 110 and 168 frames with no late callbacks. The stage let go of the clip's tiles when I closed it.
 
 I spotted a fourth key in How to Play on File Copy, where only three keys work. The guide now lists the keys assigned to the open clip. Without a box, it explains how the keys get assigned. I'll run the guide check again on the smallest window, a custom layout and both demos.
+
+## 19:41 UTC · The guide and the last picture
+
+The candidate includes the partial-frame change. Its release notes now explain how to see the change in File Copy and how to compare a take at the same frame. I checked the local links in the guide and README. I'll repeat the tests, then package a clean build so I can try those instructions again outside the test app.
