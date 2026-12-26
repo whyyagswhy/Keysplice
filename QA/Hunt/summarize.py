@@ -1,17 +1,19 @@
 """Check the ABBA window runs before reporting the median of each timed series."""
 import re
+import subprocess
 import sys
 from collections import defaultdict
 from pathlib import Path
 from statistics import median
 
 
-def parse(path):
+def parse(path, include_cpu):
     lines = path.read_text().splitlines()
     if "PASS" not in lines:
         raise ValueError(f"{path.name} did not complete")
     metrics = defaultdict(list)
     fingerprints = {}
+    pending = None
     for line in lines:
         fields = line.split()
         if len(fields) < 2:
@@ -24,18 +26,27 @@ def parse(path):
         if kind == "HANDLER":
             # A trial of 150 edits or 96 playback commands. Keep checksums per trial.
             case = re.sub(r"[0-2]$", "", sample)
-            metrics[case + ".thread-us"].append(value("avgCPU"))
+            if include_cpu:
+                metrics[case + ".thread-us"].append(value("avgCPU"))
+            pending = case
             fingerprints[sample] = fields[-1]
+        elif kind == "p" and pending:
+            metrics[pending + ".elapsed-us"].append(value("mean"))
+            pending = None
+        elif kind == "IMAGE":
+            fingerprints[sample] = tuple(fields[2:])
         elif kind == "LOADED":
             metrics[sample + ".load-ms"].append(value("wallMS"))
-            metrics[sample + ".load-cpu-ms"].append(value("cpuMS"))
+            if include_cpu:
+                metrics[sample + ".load-cpu-ms"].append(value("cpuMS"))
         elif kind == "PLAY":
-            metrics[sample + ".source-cpu-ms"].append(value("cpuMS"))
+            if include_cpu:
+                metrics[sample + ".source-cpu-ms"].append(value("cpuMS"))
             metrics[sample + ".source-ms"].append(value("elapsedMS"))
             metrics[sample + ".drawn"].append(value("indices"))
             metrics[sample + ".ticks"].append(value("ticks"))
             fingerprints[sample + ".expected"] = value("of")
-        elif kind == "UTIL":
+        elif kind == "UTIL" and include_cpu:
             metrics[sample + ".one-core-%"].append(value("core%"))
         elif kind == "MEMORY":
             metrics[sample + ".footprint-MiB"].append(value("MiB"))
@@ -44,11 +55,11 @@ def parse(path):
     return metrics, fingerprints
 
 
-def compare(paths):
+def compare(paths, include_cpu):
     groups = [defaultdict(list), defaultdict(list)]
     reference = None
     for group, path in paths:
-        values, fingerprints = parse(path)
+        values, fingerprints = parse(path, include_cpu)
         signature = ({k: len(v) for k, v in values.items()}, fingerprints)
         if reference is None:
             reference = signature
@@ -66,4 +77,25 @@ def compare(paths):
 
 if __name__ == "__main__":
     directory = Path(sys.argv[1])
-    compare((ord(tag[0]) - ord("A"), directory / (tag + ".log")) for tag in ["A1", "B1", "B2", "A2"])
+    labels = ["A1", "B1", "B2", "A2"]
+    binary = directory / "A/Keysplice.app/Contents/MacOS/Keysplice"
+    architecture = subprocess.check_output(["/usr/bin/file", "-b", str(binary)], text=True, timeout=10)
+    # The measured Intel runs under translation reported inconsistent thread clocks.
+    # Use elapsed timings only for that build, even when revisiting an old result.
+    include_cpu = "arm64" in architecture
+    if not include_cpu:
+        print("Omitting CPU counters for this architecture")
+    paths = [(ord(tag[0]) - ord("A"), directory / (tag + ".log")) for tag in labels]
+    compare(paths, include_cpu)
+    images = sorted((directory / "A1").glob("*.png"))
+    if images:
+        different = []
+        for image in images:
+            original = image.read_bytes()
+            for label in labels[1:]:
+                if (directory / label / image.name).read_bytes() != original:
+                    different.append((label, image.name))
+        if different:
+            print("Review PNG differences", different)
+            sys.exit(1)
+        print("Identical PNGs at", len(images), "checkpoints in all four runs")

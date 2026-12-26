@@ -173,6 +173,10 @@ func logSeries(_ key: String, _ v: [Double]) {
         print("READY", label, "processCPUms", ms(cpu()))
         footprint("initial")
         try await pause(260)
+        if pick == "snapshots" {
+            try await checkpoints()
+            return
+        }
         if pick == "idle" {
             for phase in ["idle", "source", "after"] {
                 let start = clockNS()

@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 source script/env.sh
 if (( $# < 3 )); then
-    echo "Usage: $0 base-revision test-revision edit|paint|source|load|idle|swaps [local movies...]" >&2
+    echo "Usage: $0 base-revision test-revision edit|paint|source|load|idle|swaps|snapshots [local movies...]" >&2
     exit 2
 fi
 base=$(git rev-parse --verify --end-of-options "$1^{commit}")
@@ -12,7 +12,7 @@ test_rev=$(git rev-parse --verify --end-of-options "$2^{commit}")
 task=$3
 shift 3
 case "$task" in
-    edit|paint|source|load|idle|swaps) ;;
+    edit|paint|source|load|idle|swaps|snapshots) ;;
     *) echo "Unknown operation $task" >&2; exit 2 ;;
 esac
 if (( $# == 0 )); then set -- Keysplice/Resources/{Delivery,Kinetic}.mp4; fi
@@ -52,7 +52,7 @@ build_snapshot() {
 </plist>
 PLIST
     timeout -k 5s 150s xcrun swiftc "${flags[@]}" -D KEYSPLICE_AUDIT \
-        "$dir"/Keysplice/{Core,App,Media,UI}/*.swift QA/Hunt/Machine.swift -o "$app/Contents/MacOS/Keysplice"
+        "$dir"/Keysplice/{Core,App,Media,UI}/*.swift QA/Hunt/{Machine,Checkpoints}.swift -o "$app/Contents/MacOS/Keysplice"
     timeout 20s codesign -fs - "$app"
     timeout 20s codesign --verify --deep --strict "$app"
 }

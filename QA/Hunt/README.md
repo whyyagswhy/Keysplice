@@ -24,10 +24,11 @@ The first command renders a sparse 480-frame square clip, a slowly changing 16:9
 | `load` | Open until the requested clip is ready with a stage, polling every 2 ms. Choose inputs with different consecutive names. Kinetic already starts loaded. |
 | `idle` | Idle, playback and idle CPU as a fraction of one core. |
 | `swaps` | Five alternating pairs of bundled clips, then close. |
+| `snapshots` | Save the window's own content in dark and light modes at fixed checkpoints. Fails on any PNG byte difference, including metadata. Inspect nonidentical files separately. |
 
 For `edit` and `paint`, the summary takes the median of per-trial **mean main-thread CPU per call**, in microseconds. Each run also records the median and p95 elapsed time. These loops exclude event delivery and subsequent redraws. The checksum compares controller state. Use the individual branch probes for full pixel or energy trace comparisons. SwiftUI rendering costs can show up outside the calling thread. For whole-playback comparisons use `source`, including its playback interval. AppKit may coalesce draws.
 
-`BACKGROUND=1` launches only the measured programs at background priority with niceness 12. It is a scheduling test. `HUNT_ARCH=x86_64` selects a translated Intel build on an Apple silicon machine that already has Rosetta. Both differ from using an older physical Mac.
+`BACKGROUND=1` launches only the measured programs at background priority with niceness 12. It is a scheduling test. `HUNT_ARCH=x86_64` selects a translated Intel build on an Apple silicon machine that already has Rosetta. Both differ from using an older physical Mac. Compare the Intel build with elapsed time. The summary suppresses CPU counters for that architecture because the measured thread clock disagreed with elapsed time under translation.
 
 ## Input loss and backpressure
 
