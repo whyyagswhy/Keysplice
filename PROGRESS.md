@@ -202,3 +202,9 @@ The sixth instrumented run has passed the basic, comparison, editor and file sta
 
 ## 05:36 · Native service and critique complete
 The sixth service run saved a silent 87-frame H.264 movie and reopened it. Confirmed the project folder, filename and stream with a separate reader. Completed the ten-part design review and first-use walkthrough. The sixth pass found no new functional or visual blocker. Next, launch the normal app from the clean checkout to verify the production window and gather the final screenshots.
+
+## 05:43 · Production captures
+Launched the actual arm64 Release at its exact path in the clean checkout. Captured its active window in graphite, then relaunched with a process-local light appearance. Both quits succeeded. Verified an A and F chord on frame 8, both versions on frame 21, and File Copy with the same timing as the 116-frame sample. Captured the held F key and keyboard edits to S. The screenshot and key-post preflights on the local helper returned true without a settings change. First attempt at an optional movie of that one window failed in graphics initialization in the separate helper. Initializing AppKit there and checking the second attempt.
+
+## 05:46 · Production gallery
+Reviewed all 14 window screenshots and the 24-frame contact sheet for the silent demonstration. Both the before and after pairs have matching frame clocks. Verified the 960-frame constant-rate local preview by full decode. Quit the production process with Command-Q. Linked the gallery, export and test results from the README. Next, verify the tracked documents and build, test, package and launch again from a clean checkout.

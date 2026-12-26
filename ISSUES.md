@@ -297,3 +297,11 @@ I saw four objects above the same four letters. D moved the plates alone. File C
 A [separate panel run](Documentation/Reviews/round-6/PanelHost.jpg) opened the generated Transfer.mp4 and confirmed both the save folder and filename before export. It reopened the silent, 87-frame result. FFprobe reported H.264 at 1536 × 576 and 60 fps.
 
 No new functional failure or visual defect warranting a change in this pass. The physical checks in [NEEDS_HUMAN.md](NEEDS_HUMAN.md) remain outside this shared session.
+
+## Release verification
+
+* A normal clean Release launch at 556bcde logged a failed system SQLite open of /private/var/db/DetachedSignatures on this host. The project does not use SQLite. Kept the system unchanged. Checked the signature with codesign and tested launches separately. The earlier AppIntents and power-service messages were present as well. After about five minutes an idle ps reading was 0.0% CPU, 124720 KiB resident. This single reading complements the interval measurements above.
+* The external driver's sequential keys arrived too slowly to form a chord. A small local helper first checked existing event and screen access and restricted itself to the exact app path, identifier, PID and window ID. No global events. The production app showed A and F on frame 8 and both sides of the comparison on frame 21. Replayed the File Copy cues on frames 0, 29 and 61 of a 116-frame take, then checked B on frames 29 and 71.
+* The first attempt to record just the production window for a short local preview failed in CGS_REQUIRE_INIT inside the separate recorder. The target remained open. Initialized AppKit in the helper before constructing the ScreenCaptureKit stream. This recording code is outside the app.
+
+* The initialized helper recorded the selected window. The first remux preserved 874 variable-rate frames with distinct presentation times, but decoding to a fixed-time-base null sink warned of coincident timestamps. Made a constant 60 fps walkthrough using the source timestamps. Full decode completed without warnings. Inspected 24 evenly spaced frames. The file is 16 seconds, 1,728 × 1,136 pixels, one H.264 stream, no audio. This is a demonstration of the app and is separate from its own export.

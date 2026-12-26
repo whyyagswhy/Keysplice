@@ -1,6 +1,10 @@
 # Keysplice
 
-Turn the separate movements in a flat screen recording into keys you can play to try out new timing.
+Keysplice turns separate movements in a screen recording into keys you can play to change their timing.
+
+![The green F key is down while all four parts of a single movie play on new cues](Documentation/Screenshots/Play.png)
+
+[See the screenshots](Documentation/Screenshots/README.md) · [App icon](Design/Icon/Keysplice.png) · [Latest local checks](Documentation/Reviews/round-6/Checks.txt)
 
 ## Try it in ten seconds
 
@@ -9,6 +13,12 @@ Press **D**. Only the blue plates twist. Tap **A** and **F** together, then **D*
 Choose **File Copy** in the title bar or press **⌘2**. Discard the demo take if asked, then press **D** before **S**. The success check appears before the progress bar moves. All three areas came from the same movie. Keysplice found them from the pixels when it opened.
 
 Compare the [original file copy](Keysplice/Resources/Delivery.mp4) with [a 116-frame take](Documentation/Example/Delivery-Take.mp4). In this take D starts immediately, S at 483 ms and A at 1,017 ms. The [copied timing sheet](Documentation/Example/Timing.txt) and [independent frame check](Documentation/Example/Check.txt) use that exact movie.
+
+| Original at 483 ms | Your take at 483 ms |
+| --- | --- |
+| ![An arrow and an empty progress bar](Documentation/Screenshots/BeforeCheck.png) | ![The arrow has already become a check while the bar is still empty](Documentation/Screenshots/EarlyCheck.png) |
+
+The progress bar starts on the same frame in both versions. Only the two other starts moved. Try a less surprising change next, like making the check land just as the bar fills.
 
 ## Use your own recording
 
@@ -44,6 +54,10 @@ In **Areas**, drag to draw or move a rectangle. Pull the lower right dot to resi
 
 Use **Copy Timing** to give someone the source coordinates, cue order, exact frame numbers, repeated starts and timing differences. It works well as context for a developer or a coding assistant. Export creates a new silent movie at the displayed working size and rate. Pick a fresh filename. Your source file is never edited.
 
+## How the Mac plays a recording
+
+AVFoundation decodes the movie. Keysplice compares the pixels over time to find up to four separate areas of motion. AppKit delivers key presses and keeps the picture in step with the window's display. Each strike restarts one area inside the original frame. The SwiftUI controls show which movements are playing and when each one started. A clip dropped from Finder goes through the same analysis as the two demos.
+
 ## Build locally
 
 Use Xcode with Swift 6, the macOS SDK and macOS 14 or later. This checkout includes the Xcode project, shared Keysplice scheme, example movies and icon. Open `Keysplice.xcodeproj` and run the Keysplice scheme on My Mac. No Swift packages or signing account are required.
@@ -58,7 +72,9 @@ From the project directory you can also run
 
 The scripts use Xcode in Applications unless DEVELOPER_DIR is already set and keep build products in `.work`. The Release product is `.work/Build/Build/Products/Release/Keysplice.app`. Signing is local and ad hoc. There is no notarized installer.
 
-[Local checks](QA/README.md) show how to reproduce the window, animation and performance tests. They run on the Mac. The project has no remote workflows.
+On the build Mac, `dist/` contains `Keysplice.app`, `Keysplice.zip` and a 16-second silent walkthrough called `Keysplice-Preview.mp4`. These stay local.
+
+The release review covered 36 automated tests and six walkthroughs. The [last walkthrough](Documentation/Reviews/round-6/Checks.txt) passed 519 checks. [Local checks](QA/README.md) explains how to repeat the window, motion and performance tests. The project has no remote workflows.
 
 XcodeGen is optional for recreating the checked-in project from `project.yml`. FFmpeg was used to make the example movies and test fixtures. Neither tool is needed to build or run the app.
 
