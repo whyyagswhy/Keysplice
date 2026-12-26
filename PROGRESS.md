@@ -244,3 +244,11 @@ Updated the project description and topics. The source for v1.0.0 is the tested 
 Pushed main and the annotated v1.0.0 tag together. Published the [release](https://github.com/whyyagswhy/Keysplice/releases/tag/v1.0.0) while access was still private. Downloaded all four files both from the draft and from the published release. Sizes, digests and file contents matched the tested copies. The disk image passed the checksum, mounted read-only and contained the expected Finder layout and signed universal app. The extracted app matched the build and switched demos twice. GitHub Actions remained off.
 
 The custom link card is in the [artwork collection](Design/Brand/README.md) and ZIP. The browser had no authenticated GitHub settings session and the connected repository tools have no setting for a custom social image. Keep GitHub’s default preview. Next, change visibility and test the public links and downloads without credentials.
+
+## 08:07 · Public release verified
+
+[Keysplice](https://github.com/whyyagswhy/Keysplice) is public. A signed-out visit showed the custom wordmark, preview and comparison images. Followed the download link to [1.0.0](https://github.com/whyyagswhy/Keysplice/releases/tag/v1.0.0) and checked the tagged build instructions. Downloaded all eight README image sources and confirmed their types and contents. The gallery, guide, artwork, prompts and performance study loaded publicly.
+
+A fresh anonymous clone built with the standalone Apple Command Line Tools, launched and played both examples. All 233 entries from the tagged GitHub source ZIP matched the tested checkout and the scripts retained executable permissions. The four public release downloads matched byte for byte. The downloaded image verified, mounted read-only and produced the same app. The extracted copy opened Kinetic, switched to File Copy and returned to Kinetic. This command-line download and local launch did not test Gatekeeper on another Mac.
+
+GitHub Actions remained disabled with zero runs. The five performance proposals are still separate, open and mergeable. The distribution and hardware limits are in the [release guide](Documentation/Release.md) and [README](README.md).
