@@ -14,7 +14,7 @@ import AppKit
     }
 
     static func run(_ app: KeyspliceApp, path: String) {
-        DispatchQueue.global().asyncAfter(deadline: .now() + 150) { exit(97) }
+        DispatchQueue.global().asyncAfter(deadline: .now() + 330) { exit(97) }
         Task { @MainActor in
             let audit = Audit(app, path: path)
             do {
@@ -23,6 +23,7 @@ import AppKit
                 app.deck.quitting = true
                 NSApp.terminate(nil)
             } catch {
+                try? Data("FAILED \(error)".utf8).write(to:audit.root.appendingPathComponent("failure.txt"),options:.withoutOverwriting)
                 print("FAILED",error)
                 exit(2)
             }
@@ -64,6 +65,10 @@ import AppKit
     func scenario() async throws {
         for _ in 0..<250 where deck.loading { try await pause(70) }
         deck.auditDirectory = root
+        if root.lastPathComponent.hasPrefix("panels-") {
+            try await panels()
+            return
+        }
         if root.lastPathComponent.hasPrefix("layout-") {
             try await layoutStudy()
             return

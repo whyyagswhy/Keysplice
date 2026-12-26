@@ -39,6 +39,7 @@ import Observation
     @ObservationIgnored var messageTask: Task<Void, Never>?
     #if KEYSPLICE_AUDIT
     var auditDirectory: URL?
+    @ObservationIgnored weak var auditPanel: NSSavePanel?
     var targetPasteboard = NSPasteboard.withUniqueName()
     #else
     var targetPasteboard: NSPasteboard { .general }

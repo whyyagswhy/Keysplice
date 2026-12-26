@@ -15,6 +15,7 @@
 		1D4C1A889A3B789A48BFE217 /* Wide.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 53BD563114E7048458A6C4C1 /* Wide.mp4 */; };
 		268890CCF8926C818462094D /* AreaDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEF20EA9F2D6C977B553960C /* AreaDraft.swift */; };
 		2D28264C3121B5F6735C791E /* Take.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B277A97D2D6EAC79CF3CD9E /* Take.swift */; };
+		36EBF5FC9B9FC0948CB079FA /* AuditPanels.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7B28C3514060E358CADE431 /* AuditPanels.swift */; };
 		377160DED129D325827E9484 /* Frames.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F8C9F354F22003A84EB2398 /* Frames.swift */; };
 		38B6D7BC303BC7DF2DBB4763 /* Still.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 7C5F98B2D827E1F68871C953 /* Still.mp4 */; };
 		394270171C48ADA41DBC33DD /* Cinema.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 0079BB5F43B7A22BE920A511 /* Cinema.mp4 */; };
@@ -101,6 +102,7 @@
 		BEF20EA9F2D6C977B553960C /* AreaDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AreaDraft.swift; sourceTree = "<group>"; };
 		BF0E028A1C1D46004DC2F476 /* Header.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Header.swift; sourceTree = "<group>"; };
 		C750E07C1B7C4C7032215685 /* AreaEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AreaEditor.swift; sourceTree = "<group>"; };
+		C7B28C3514060E358CADE431 /* AuditPanels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuditPanels.swift; sourceTree = "<group>"; };
 		D6706BC70FAB293CC38FA67A /* AuditLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuditLayout.swift; sourceTree = "<group>"; };
 		D87BF9B9BB9D08C634D791C9 /* KeyspliceApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyspliceApp.swift; sourceTree = "<group>"; };
 		E310AA49096C170D686851FF /* MediaTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaTests.swift; sourceTree = "<group>"; };
@@ -187,6 +189,7 @@
 				FDE3CA449D558941922E28A6 /* Audit.swift */,
 				1880D45C3EA02C33D3518720 /* AuditInput.swift */,
 				D6706BC70FAB293CC38FA67A /* AuditLayout.swift */,
+				C7B28C3514060E358CADE431 /* AuditPanels.swift */,
 			);
 			path = Audit;
 			sourceTree = "<group>";
@@ -397,6 +400,7 @@
 				4C4B59701DC7D87B22E09EF5 /* Audit.swift in Sources */,
 				DA511F52A9369628755C4512 /* AuditInput.swift in Sources */,
 				7764F01E12DF56A581789B1F /* AuditLayout.swift in Sources */,
+				36EBF5FC9B9FC0948CB079FA /* AuditPanels.swift in Sources */,
 				D73BF0908C0AF7B450AC7CC2 /* Commands.swift in Sources */,
 				7F4B9DEB2A46A69A5BB23BDA /* Console.swift in Sources */,
 				04EEBF696CA9ADEEDB0682A6 /* Deck.swift in Sources */,

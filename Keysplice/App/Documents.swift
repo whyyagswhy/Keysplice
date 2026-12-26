@@ -20,10 +20,16 @@ extension Deck {
         panel.prompt = "Open"
         panel.message = "Choose up to 8 seconds of movement against a steady background."
         #if KEYSPLICE_AUDIT
+        auditPanel = panel
         panel.directoryURL = auditDirectory
         #endif
         panel.beginSheetModal(for: window) { [weak self] result in
-            if result == .OK, let url = panel.url { self?.request(.load(url)) }
+            if result == .OK, let url = panel.url {
+                #if KEYSPLICE_AUDIT
+                guard url.deletingLastPathComponent().standardizedFileURL.path == self?.auditDirectory?.standardizedFileURL.path else { return }
+                #endif
+                self?.request(.load(url))
+            }
         }
     }
 
@@ -53,16 +59,32 @@ extension Deck {
         guard let window, window.attachedSheet == nil, let clip, ready, hasTake else { return }
         stop()
         let panel = NSSavePanel()
+        if clip.url.deletingLastPathComponent().path != Bundle.main.resourceURL?.path {
+            panel.directoryURL = clip.url.deletingLastPathComponent()
+        }
+        #if KEYSPLICE_AUDIT
+        auditPanel = panel
+        if clip.url.deletingLastPathComponent().path != auditDirectory?.path {
+            panel.directoryURL = auditDirectory
+        }
+        #endif
         panel.allowedContentTypes = [.mpeg4Movie]
         panel.nameFieldStringValue = String(clip.name.prefix(80)) + " Take.mp4"
         panel.prompt = "Export"
         panel.message = "Silent MP4  ·  \(clip.size.label)  ·  \(clip.rate) fps. Choose a new name."
         panel.canCreateDirectories = true
-        #if KEYSPLICE_AUDIT
-        panel.directoryURL = auditDirectory
-        #endif
         panel.beginSheetModal(for: window) { [weak self] response in
-            if response == .OK, let url = panel.url { self?.writeTake(to: url) }
+            if response == .OK, let url = panel.url {
+                #if KEYSPLICE_AUDIT
+                let inside = url.deletingLastPathComponent().standardizedFileURL.path == self?.auditDirectory?.standardizedFileURL.path
+                if let dir = self?.auditDirectory {
+                    let message = "service confirmed. Inside expected folder \(inside), filename as expected \(url.lastPathComponent == "Transfer Take.mp4")"
+                    try? Data(message.utf8).write(to: dir.deletingLastPathComponent().appendingPathComponent("save.txt"),options:.withoutOverwriting)
+                }
+                guard inside else { return }
+                #endif
+                self?.writeTake(to: url)
+            }
         }
     }
 

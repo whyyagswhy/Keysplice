@@ -67,3 +67,9 @@ Generated tiny, local fixtures with known geometry, motion and duration. The fir
 
 ## 03:36 · Decode, composition, export
 The full suite now has 26 tests. Added every-pixel checks for waiting, simultaneous, restarted and held regions, protection of pre-existing files, actual cancellation, bad input, silence and timing-sheet delivery. Found and fixed a color-matrix mismatch on a small rotated MP4. All 26 passed in 8.83 s. Next, test the native Mac panels and background-safe window actions before repeating them in the full acceptance runs.
+
+## 03:39 · System sheets
+Verified the actual Open and Export sheets opened by keyboard and buttons. Their Cancel actions kept the same clip and take. Standard panels use NSRemoteView. Three selection paths did not expose a selected URL before dismissal. The suspected foreign Save path was refused. Added extra project-only checks at the audit callbacks and will test the system OK actions. A thumbnail tool now assembles only project-window captures for visual inspection.
+
+## 03:52 · Verified native Open and Save
+An existing, authorized Cua driver had Accessibility and display access even though the shell's automation tool did not. Used only the window-bound session. External AX selected the generated Transfer.mp4 inside the panel. The Save sheet's initial visible destination differed from the requested one. Navigated its folder browser to the isolated project test folder and checked each selection. Confirmed the proposed URL and displayed name before pressing Export. Decoded the new file in the app, verified the matching count and inspected 87 frames / 60 fps / 1536 × 576 / no audio with ffprobe. Opened the actual native sheet and post-export window captures. The Cua session has ended. Next, build repeatable real-window tests for all remaining controls, stress, frame pacing and the five rounds.

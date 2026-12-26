@@ -8,7 +8,9 @@ if test -d "$out"; then
   mv "$out" "$PWD/.work/prior/$pass-$(date +%s)-$$"
 fi
 mkdir -p "$out"
-timeout 175s /usr/bin/open -g -n -W "$app" --stdout "$out/stdout.log" --stderr "$out/stderr.log" --args -ApplePersistenceIgnoreState YES --audit "$out"
+result=0
+NSUnbufferedIO=YES timeout -k 5s 175s "$app/Contents/MacOS/Keysplice" -ApplePersistenceIgnoreState YES \
+  --audit "$out" > "$out/stdout.log" 2> "$out/stderr.log" || result=$?
 cat "$out/stdout.log"
 cat "$out/stderr.log"
-grep -q "^PASS" "$out/stdout.log"
+test "$result" = 0 && grep -q "^PASS" "$out/stdout.log"

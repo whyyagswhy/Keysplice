@@ -6,10 +6,10 @@ mode="${1:-run}"
 config=Release
 options=()
 case "$mode" in
-  --test-ui) options+=("SWIFT_ACTIVE_COMPILATION_CONDITIONS=KEYSPLICE_AUDIT"); output=Audit ;;
+  --test-ui|--build-audit) options+=("SWIFT_ACTIVE_COMPILATION_CONDITIONS=KEYSPLICE_AUDIT" "PRODUCT_BUNDLE_IDENTIFIER=studio.keysplice.audit"); output=Audit ;;
   --build|--verify|run) output=Build ;;
   --debug) output=Debug;config=Debug ;;
-  *) echo "Usage: $0 [--build|--verify|--test-ui|--debug]" >&2; exit 2 ;;
+  *) echo "Usage: $0 [--build|--verify|--test-ui|--build-audit|--debug]" >&2; exit 2 ;;
 esac
 derived="$PWD/.work/$output"
 app="$derived/Build/Products/$config/Keysplice.app"
@@ -21,7 +21,7 @@ limit xcodebuild -project Keysplice.xcodeproj -scheme Keysplice -configuration "
   -destination "platform=macOS,arch=$(uname -m)" -derivedDataPath "$derived" -jobs 2 \
   -disableAutomaticPackageResolution -skipPackageUpdates \
   COMPILER_INDEX_STORE_ENABLE=NO ${options[@]+"${options[@]}"} build
-if [[ "$mode" == --build ]]; then
+if [[ "$mode" == --build || "$mode" == --build-audit ]]; then
   echo "$app"
 elif [[ "$mode" == --debug ]]; then
   exec xcrun lldb -- "$app/Contents/MacOS/Keysplice"
