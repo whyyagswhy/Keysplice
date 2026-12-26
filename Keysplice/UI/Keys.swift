@@ -24,6 +24,13 @@ private struct InstrumentKey: View {
     let palette: Finish
     @Environment(\.accessibilityReduceMotion) private var reduced
 
+    private var cue: String {
+        let value = deck.channel == .source ? area.first : deck.take.hits.first { $0.area == index }?.frame
+        guard let value else { return "Held" }
+        let ms = Int((1_000 * Double(value) / Double(deck.rate)).rounded())
+        return "\(ms) ms"
+    }
+
     var body: some View {
         let down = deck.pressed.contains(index)
         let hover = deck.hover == index
@@ -31,38 +38,47 @@ private struct InstrumentKey: View {
         let accent = Finish.accents[index]
         Button(action: { deck.strike(index) }) {
             GeometryReader { proxy in
-                let capHeight = proxy.size.height - 10
-                let shoulder = RoundedRectangle(cornerRadius: 10, style: .continuous)
+                let capHeight = max(30, proxy.size.height - 10)
+                let shoulder = RoundedRectangle(cornerRadius: 11, style: .continuous)
+                let narrow = proxy.size.width < 202
                 ZStack(alignment: .top) {
                     shoulder.fill(palette.side.gradient)
                     shoulder.strokeBorder(Color.black.opacity(0.25), lineWidth: 1)
                     VStack(spacing: 5) {
-                        HStack(alignment: .center) {
-                            Text(name).font(.system(size: min(39, capHeight * 0.39), weight: .semibold))
-                            Spacer()
+                        HStack(alignment: .center, spacing: 10) {
+                            Text(name)
+                                .font(.system(size: min(39, capHeight * 0.39), weight: .semibold))
+                            Spacer(minLength: 0)
+                            Text(cue)
+                                .font(.system(size: narrow ? 11 : 12, weight: .medium, design: .monospaced))
+                                .foregroundStyle(palette.muted)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.85)
                             Capsule()
                                 .fill(accent)
-                                .overlay(Capsule().strokeBorder(.black.opacity(0.12), lineWidth: 0.8))
-                                .frame(width: 40, height: 8)
+                                .overlay(Capsule().strokeBorder(.black.opacity(0.18), lineWidth: 0.8))
+                                .frame(width: narrow ? 19 : 30, height: 8)
                         }
                         Spacer(minLength: 0)
-                        Trace(data: area.trace(columns: max(16, min(104, Int(proxy.size.width / 4.6)))),
-                              tint: palette.ink)
+                        Trace(deck: deck, area: area, index: index,
+                              data: area.trace(columns: max(16, min(120, Int(proxy.size.width / 4.6)))),
+                              palette: palette, reduced: reduced)
                             .frame(height: min(30, capHeight * 0.32))
                     }
                     .foregroundStyle(palette.ink)
-                    .padding(.horizontal, 19)
+                    .padding(.horizontal, narrow ? 14 : 19)
                     .padding(.vertical, min(15, capHeight * 0.12))
                     .frame(height: capHeight)
                     .background(shoulder.fill(LinearGradient(
-                        colors: [palette.key, palette.key.opacity(0.91)],
+                        colors: [palette.key, palette.key.opacity(0.9)],
                         startPoint: .top, endPoint: .bottom)))
-                    .overlay(shoulder.fill(accent.opacity(down ? 0.26 : hover ? 0.105 : 0)))
-                    .overlay(shoulder.strokeBorder(hover ? accent : palette.edge, lineWidth: hover ? 2 : 1))
+                    .background(shoulder.fill(accent.opacity(down ? 0.55 : 0)))
+                    .overlay(shoulder.fill(accent.opacity(down ? 0.15 : hover ? 0.085 : 0)))
+                    .overlay(shoulder.strokeBorder(down || hover ? accent : palette.edge, lineWidth: down || hover ? 2 : 1))
                     .padding(.horizontal, 3)
                     .padding(.top, 1)
                     .offset(y: down && !reduced ? 7 : 0)
-                    .animation(reduced ? nil : .spring(duration: down ? 0.085 : 0.17, bounce: down ? 0 : 0.25), value: down)
+                    .animation(reduced ? nil : .spring(duration: down ? 0.08 : 0.19, bounce: down ? 0 : 0.28), value: down)
                 }
                 .contentShape(Rectangle())
             }
@@ -73,27 +89,68 @@ private struct InstrumentKey: View {
             if over { deck.hover = index } else if deck.hover == index { deck.hover = nil }
         }
         .accessibilityLabel("Play movement \(name)")
-        .accessibilityValue(String(format: "%.2f seconds", Double(area.length) / Double(deck.rate)))
-        .help("Play movement \(name)  (\(name))")
+        .accessibilityValue(String(format: "%.2f seconds. ", Double(area.length) / Double(deck.rate)) +
+            (cue == "Held" ? "Held still" : "First cue at \(cue)"))
+        .help("Play movement \(name)  (\(name))\n\(cue == "Held" ? "Held still in this take" : "First cue at " + cue)")
     }
 }
 
-struct Trace: View {
+/// The ink follows the actual local time of each movement. The trace is the measured
+/// change in the region, never an audio track. It rewinds immediately on a retrigger.
+private struct Trace: View {
+    let deck: Deck
+    let area: Movement
+    let index: Int
     let data: [Float]
-    let tint: Color
+    let palette: Finish
+    let reduced: Bool
+
     var body: some View {
+        let age = deck.age(of: index, movement: area)
+        let active = (0..<area.length).contains(age)
+        let amount = min(1, max(0, Double(age + 1) / Double(area.length)))
+        let ink = palette.transient(index)
         Canvas { context, size in
             let pitch = size.width / CGFloat(max(data.count, 1))
             let width = max(1, pitch * 0.52)
-            var path = Path()
+            let until = reduced ? (active ? 1.0 : 0.0) : amount
+            var plain = Path()
+            var struck = Path()
             for (i, value) in data.enumerated() {
                 let height = max(width, size.height * CGFloat(value))
                 let x = (CGFloat(i) + 0.5) * pitch
-                path.addRoundedRect(in: CGRect(x: x - width/2, y: (size.height-height)/2, width: width, height: height),
-                                    cornerSize: CGSize(width: width/2, height: width/2))
+                let stick = CGRect(x: x - width/2, y: (size.height-height)/2, width: width, height: height)
+                let corners = CGSize(width: width/2, height: width/2)
+                if x < size.width * until { struck.addRoundedRect(in: stick, cornerSize: corners) }
+                else { plain.addRoundedRect(in: stick, cornerSize: corners) }
             }
-            context.fill(path, with: .color(tint))
+            context.fill(plain, with: .color(palette.ink))
+            context.fill(struck, with: .color(ink))
+            if active && !reduced {
+                let x = min(size.width - 1, size.width * amount)
+                let tick = CGRect(x: x - 1.6, y: -2, width: 3.2, height: size.height + 4)
+                context.fill(Path(roundedRect: tick, cornerRadius: 1.6), with: .color(ink))
+            }
         }
         .accessibilityHidden(true)
+    }
+}
+
+struct GuideTag: View {
+    let deck: Deck
+    let key: Int
+    let area: Movement
+
+    var body: some View {
+        let active = deck.pressed.contains(key) || (0..<area.length).contains(deck.age(of: key, movement: area))
+        let tint = Finish.accents[key]
+        Text(Keys.names[key])
+            .font(.system(size: 14, weight: .semibold, design: .monospaced))
+            .foregroundStyle(active ? Color.black : tint)
+            .frame(width: 28, height: 23)
+            .background(active ? tint : Color(hex: 0x181A1C), in: RoundedRectangle(cornerRadius: 6))
+            .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(tint.opacity(0.5)))
+            .allowsHitTesting(false)
+            .accessibilityHidden(true)
     }
 }

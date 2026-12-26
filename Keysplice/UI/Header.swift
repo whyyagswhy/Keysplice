@@ -24,7 +24,7 @@ struct Header: View {
             }
             Spacer(minLength: 0)
             HStack(spacing: 3) {
-                Button { deck.chooseClip() } label: { Label("Open", systemImage: "folder") }
+                Button { deck.chooseClip() } label: { Label("Open Clip", systemImage: "folder") }
                     .help("Open a screen recording  (⌘O)")
                 Button { deck.beginEditing() } label: { Label("Areas", systemImage: "viewfinder") }
                     .help("Adjust playable areas  (⌘R)")

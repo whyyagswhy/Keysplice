@@ -52,7 +52,7 @@ struct Score: View {
                             let x = 4 + tick * CGFloat(start)
                             let y = top + lane * CGFloat(k) + 1
                             let rect = CGRect(x: x, y: y, width: max(2, tick * CGFloat(end-start)), height: lane-1.5)
-                            ctx.fill(Path(roundedRect: rect, cornerRadius: 1.5), with: .color(Finish.accents[k]))
+                            ctx.fill(Path(roundedRect: rect, cornerRadius: 1.5), with: .color(palette.transient(k)))
                             ctx.stroke(Path(roundedRect: rect, cornerRadius: 1.5), with: .color(.black.opacity(0.15)), lineWidth: 0.5)
                             ctx.fill(Path(CGRect(x: x, y: y, width: 1, height: rect.height)), with: .color(palette.ink))
                         }

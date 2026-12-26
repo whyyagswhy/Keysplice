@@ -37,14 +37,23 @@ struct Console: View {
                     Text(status)
                         .font(.system(size: proxy.size.width < 900 ? 17 : 20, weight: .semibold)).tracking(-0.35)
                         .lineLimit(1).minimumScaleFactor(0.8)
+                    if proxy.size.width >= 940, deck.activity == .idle && deck.banner == nil {
+                        Text(deck.hasTake ? "Tap a key for a new take" : "Or drop a screen recording")
+                            .font(.system(size: 14))
+                            .foregroundStyle(palette.muted)
+                            .padding(.leading, 8)
+                            .lineLimit(1)
+                    }
                     Spacer(minLength: 2)
                     Button { deck.play(.source) } label: {
                         Label("Original", systemImage: deck.activity == .original ? "stop.fill" : "play.fill")
                     }.help("Play original  (O)")
-                    Button { deck.space() } label: {
+                    Button {
+                        if deck.activity == .live { deck.stop() } else { deck.play(.take) }
+                    } label: {
                         Label(deck.activity == .live ? "Finish" : "Take",
                               systemImage: [.live, .replay].contains(deck.activity) ? "stop.fill" : "play.fill")
-                    }.disabled(!deck.hasTake).help("Play or stop take  (Space)")
+                    }.disabled(!deck.hasTake).help(deck.activity == .live ? "Finish take  (Space)" : "Play or stop take  (Space)")
                     Button { deck.reset() } label: {
                         Label("Reset", systemImage: "arrow.counterclockwise")
                     }.disabled(!deck.hasTake).help("Clear take  (R)")
@@ -99,7 +108,7 @@ struct Console: View {
         case .live: return "Recording your taps"
         case .original: return "Playing the original"
         case .replay: return "Playing your take"
-        case .idle: return deck.hasTake ? "Tap to start a new take" : "Tap the keys in any order"
+        case .idle: return deck.hasTake ? "Space to replay your take" : "Tap the keys in any order"
         }
     }
 }
@@ -121,7 +130,6 @@ private struct Screen: View {
                 Stage(deck: deck, clip: clip)
                 ForEach(deck.areas.indices, id: \.self) { key in
                     let rect = deck.areas[key].box.displayed(in: canvas, canvas: clip.size)
-                    let active = deck.pressed.contains(key)
                     let hover = deck.hover == key
                     let tint = Finish.accents[key]
                     Button { deck.strike(key) } label: {
@@ -137,12 +145,7 @@ private struct Screen: View {
                         if over { deck.hover = key } else if deck.hover == key { deck.hover = nil }
                     }
                     if deck.showGuides {
-                        Text(Keys.names[key])
-                            .font(.system(size: 14, weight: .semibold, design: .monospaced))
-                            .foregroundStyle(active ? Color.black : tint)
-                            .frame(width: 28, height: 23)
-                            .background(active ? tint : Color(hex: 0x181A1C), in: RoundedRectangle(cornerRadius: 6))
-                            .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(tint.opacity(0.38)))
+                        GuideTag(deck: deck, key: key, area: deck.areas[key])
                             .position(x: min(max(16, rect.midX), proxy.size.width-16),
                                       y: min(guideBase(key, canvas: canvas) + 19, proxy.size.height-16))
                             .allowsHitTesting(false)

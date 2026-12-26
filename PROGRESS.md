@@ -49,3 +49,6 @@ Captured the actual menu list and accessibility tree, timing sheet on an isolate
 
 ## 03:17 · Pointer interactions verified
 Two passes with actual AppKit events moved an area and scrubbed the original. Added explicit checks for down, copy, editor, movement and playhead events. Confirmed only one of the system's two Full Screen entries was visible. No warnings or stderr output in the retest. Next, strengthen the playing feedback, then build a second test from a realistic interface motion.
+
+## 03:19 · Traces and readouts
+Inspected the new playing traces, matched guide lighting, real millisecond cues and the smaller drop and replay hints. The live chord showed separate blue, orange and green progress with S held. The score uses darker inks in the light appearance. Next, add the independent interface clip, check window extremes and retest the transport fixes with assertions.

@@ -19,6 +19,8 @@ struct Finish {
     var screen: Color { Color(hex: 0x181A1C) }
     var edge: Color { Color.white.opacity(dark ? 0.14 : 0.86) }
     var shadow: Color { Color.black.opacity(dark ? 0.58 : 0.2) }
+    private static let printInks = [0xB9330F, 0x946000, 0x1163A7, 0x487407].map { Color(hex: $0) }
+    func transient(_ index: Int) -> Color { dark ? Self.accents[index] : Self.printInks[index] }
     static let accents = [0xFF603A, 0xFFBF37, 0x6AB7FF, 0xB2DD5D].map { Color(hex: $0) }
 }
 

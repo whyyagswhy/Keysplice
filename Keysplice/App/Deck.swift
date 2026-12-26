@@ -66,6 +66,14 @@ import Observation
         channel == .source ? clip?.frames.count ?? 0 : take.end(areas, rate: rate)
     }
 
+    /// A negative age denotes a region still waiting for its first cue.
+    func age(of key: Int, movement: Movement) -> Int {
+        let position = head.frame
+        if channel == .source { return position - movement.first }
+        guard let strike = take.lastEvent(for: key, at: position) else { return -1 }
+        return position - strike
+    }
+
     func openDemo(_ name: String = "Kinetic") {
         guard let url = Bundle.main.url(forResource: name, withExtension: "mp4") else {
             problem = ClipError.missingExample.localizedDescription
@@ -136,6 +144,8 @@ import Observation
     func closeClip() {
         cancelOpen()
         stop()
+        hover = nil
+        banner = nil
         clip = nil
         exported = nil
         history = History(areas: [])
@@ -149,6 +159,9 @@ import Observation
         guard ready, areas.indices.contains(key) else { return }
         banner = nil
         if activity == .live { advance(time) }
+        if activity == .live, ((time - started) * Double(rate)).rounded() >= Double(Take.timeLimit * rate) {
+            stop()
+        }
         if activity != .live || liveTake.hits.count == Take.maxCount {
             stop()
             activity = .live
@@ -191,6 +204,7 @@ import Observation
 
     func play(_ requested: Channel) {
         guard ready else { return }
+        banner = nil
         let toggling = activity == .original && requested == .source || activity == .replay && requested == .take
         stop()
         if toggling || (requested == .take && !hasTake) { return }
@@ -250,6 +264,7 @@ import Observation
     }
 
     func reset() {
+        banner = nil
         stop()
         history.replace(Arrangement(areas: areas))
         channel = .source
