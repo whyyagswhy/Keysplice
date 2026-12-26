@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 source script/env.sh
 if (( $# < 3 )); then
-    echo "Usage: $0 base-revision test-revision edit|paint|source|take|score|load|idle|swaps|snapshots [local movies...]" >&2
+    echo "Usage: $0 base-revision test-revision edit|paint|source|take|score|load|idle|swaps|lifetime|snapshots [local movies...]" >&2
     exit 2
 fi
 base=$(git rev-parse --verify --end-of-options "$1^{commit}")
@@ -12,7 +12,7 @@ test_rev=$(git rev-parse --verify --end-of-options "$2^{commit}")
 task=$3
 shift 3
 case "$task" in
-    edit|paint|source|take|score|load|idle|swaps|snapshots) ;;
+    edit|paint|source|take|score|load|idle|swaps|lifetime|snapshots) ;;
     *) echo "Unknown test $task. Run the script without arguments to see the test names." >&2; exit 2 ;;
 esac
 if (( $# == 0 )); then set -- Keysplice/Resources/{Delivery,Kinetic}.mp4; fi
@@ -80,12 +80,14 @@ if [[ "$task" == edit ]] && grep -q 'struct MotionGrid:' "$here/B/Keysplice/Core
 fi
 runner=(/usr/bin/env)
 if [[ "${BACKGROUND:-0}" == 1 ]]; then runner=(/usr/sbin/taskpolicy -b /usr/bin/nice -n 12); fi
+limit=180s
+if [[ "$task" == lifetime && "${KS_LONG_LIFETIME:-0}" == 1 ]]; then limit=480s; fi
 for item in A1 B1 B2 A2; do
     program="$here/${item:0:1}/Keysplice.app/Contents/MacOS/Keysplice"
     mkdir "$here/$item"
     echo "Running $item"
     KS_LABEL="$item" KS_TASK="$task" KS_PATHS="$movies" NSUnbufferedIO=YES \
-        timeout -k 5s 180s "${runner[@]}" /usr/bin/sandbox-exec -f QA/no-internet.sb "$program" \
+        timeout -k 5s "$limit" "${runner[@]}" /usr/bin/sandbox-exec -f QA/no-internet.sb "$program" \
         -ApplePersistenceIgnoreState YES --audit "$here/$item" > "$here/$item.log" 2> "$here/$item.err"
     grep -qx PASS "$here/$item.log"
 done

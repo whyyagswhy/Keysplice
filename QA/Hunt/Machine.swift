@@ -206,6 +206,56 @@ func logSeries(_ key: String, _ v: [Double]) {
         }
     }
 
+    // Memory can stay with the allocator after a movie closes. Check the actual view
+    // and a tile from the last movie independently of the process footprint.
+    private func closeAndCheck(_ cycle: Int) async throws {
+        final class Watch {
+            weak var view: StageView?
+            weak var tile: Picture.Tile?
+        }
+        let watch = Watch()
+        watch.view = deck.output as? StageView
+        watch.tile = deck.clip?.frames.last?.tiles.last
+        guard watch.view != nil, watch.tile != nil else { throw CocoaError(.fileReadUnknown) }
+        footprint("opened")
+        deck.closeClip()
+        for (delay, label) in [(360, "360ms"), (2140, "2500ms")] {
+            try await pause(delay)
+            footprint("closed-" + label)
+            var stats = malloc_statistics_t()
+            malloc_zone_statistics(nil, &stats)
+            print("HEAP", "closed-" + label, "MiB", f(Double(stats.size_in_use) / 1_048_576))
+            print("RELEASE", cycle, label, "view", watch.view == nil, "tile", watch.tile == nil)
+        }
+        guard watch.view == nil, watch.tile == nil, deck.output == nil, deck.clip == nil else {
+            throw CocoaError(.fileReadUnknown)
+        }
+    }
+
+    private func lifetime(_ paths: [String]) async throws {
+        let cycles = env["KS_LONG_LIFETIME"] == "1" ? 8 : 3
+        for cycle in 1...cycles {
+            for path in paths {
+                let url = URL(fileURLWithPath: path)
+                let name = url.deletingPathExtension().lastPathComponent
+                if deck.clip?.name != name {
+                    deck.open(url)
+                    try await ready(name)
+                    try await pause(90)
+                }
+                deck.play(.source)
+                guard deck.activity != .idle else { throw CocoaError(.fileReadUnknown) }
+                let expected = deck.total
+                for _ in 0..<750 where deck.activity != .idle { try await pause(18) }
+                guard deck.activity == .idle, deck.head.frame == expected - 1 else {
+                    throw CocoaError(.fileReadUnknown)
+                }
+                try await pause(100)
+            }
+            try await closeAndCheck(cycle)
+        }
+    }
+
     func go() async throws {
         let pick = env["KS_TASK"] ?? "all"
         let label = env["KS_LABEL"] ?? "base"
@@ -256,6 +306,10 @@ func logSeries(_ key: String, _ v: [Double]) {
         }
 
         let paths = (env["KS_PATHS"] ?? "Keysplice/Resources/Kinetic.mp4").split(separator: "|").map(String.init)
+        if pick == "lifetime" {
+            try await lifetime(paths)
+            return
+        }
         for path in paths {
             let url = URL(fileURLWithPath: path)
             let name = url.deletingPathExtension().lastPathComponent

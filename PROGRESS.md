@@ -429,3 +429,25 @@ The input and comparison runs passed 120 and 133 checks. I compared the visible 
 ## 19:23 UTC · Playback, edits and the timeline
 
 All nine sets of window tests finished. The two apps produced the same 15 images in all four launches. Both runs of the combined app drew every expected frame in the source and take checks. A 128-hit replay rebuilt the bars twice instead of 252 times. Total CPU for that replay fell 27%. I saved [all 271 rows](QA/Hunt/integrated.csv), including the higher cost of stepping between File Copy frames. Next I'll check that cost, the memory reading after closing a clip and the candidate build.
+
+## 19:34 UTC · Stepping between two different pictures
+
+I measured the changing frames in File Copy before changing the painter. Each step built a new picture, but 99% of the tile positions stayed the same. In a separate worktree I tried copying the picture and unpacking the few changed tiles. The first two passes matched the old output, so I repeated the test with short edges, jumps, a corrupt tile and a movie made of random noise.
+
+All 48 tests passed. The [frame test](QA/SourceDeltaProbe.md) compared 5,316 frames with full decodes. The new painter took 127 µs per step, down from 2,513 µs. In a window the same step went from 1,880 µs to 97 µs. All 15 captures matched in four launches. Next I'll check how the app lets go of the last clip and retest the release candidate.
+
+## 19:41 UTC · Closing the clip
+
+Twelve passes through four movies finished with the stage and the last tile gone within 360 ms. After 2.5 seconds the process still used a median of 153 MiB with the first five changes and 162 MiB with the sixth. The readings varied a lot. I added a longer test that also samples the bytes in use across malloc zones. I'll compare the two readings and run the demos a few more times.
+
+## 19:45 UTC · Checking the size of the playback gain
+
+I reran both demos six more times per build. With eight runs on each side the whole-app CPU difference for playing File Copy fell from 42% to 3%. Replaying the take used 9% more. I kept all [210 rows](QA/Hunt/partial-windows.csv) and will check the take compositor separately. I also checked that the ranking rejects missing, repeated, zero, negative and nonnumeric samples as well as a mistyped ratio.
+
+## 19:51 UTC · Checking replay separately
+
+The isolated take test didn't reproduce the extra CPU cost for File Copy in the window. All 1,300 complete image buffers matched. I saved the [six timing pairs for each movie](QA/Hunt/take-direct.csv) with the window results. The longer memory check is still running.
+
+## 20:02 UTC · Eight playbacks per process
+
+The longer run finished all 32 cycles and 64 checks of the view and last tile. Both builds ended within 0.5 MiB of their initial live allocations after close. The [report](10WH.md#what-stayed-in-memory-after-closing-a-clip) keeps the higher median process footprint separate. I also checked the proposed GitHub merge of each of the eight PRs against its local tree. All matched. The four published 1.0.0 assets still match their local digests.
