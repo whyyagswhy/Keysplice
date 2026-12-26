@@ -2,6 +2,8 @@
 
 Keysplice turns separate movements in a screen recording into keys you can play to change their timing.
 
+On `10wh/results`, see the [ranked performance PRs](10WH.md) and [local benchmark instructions](QA/Hunt/README.md). This branch keeps the original app source for comparison. Each optimization lives in its own PR.
+
 ![The green F key is down while all four parts of a single movie play on new cues](Documentation/Screenshots/Play.png)
 
 [See the screenshots](Documentation/Screenshots/README.md) · [App icon](Design/Icon/Keysplice.png) · [Release check](Documentation/Verification/README.md)

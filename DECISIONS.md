@@ -41,3 +41,11 @@ Use a separate small-text ink for stopped cues, tested against both window finis
 Keep the app focused on timing. The sixth walkthrough supported keeping the two visible examples and the comparison on B. Reopening an exported take was the most useful final test. The app found the check, bar and file again on the exact frames of the timing sheet, allowing a second performance. The [recorded example](Documentation/Verification/README.md) shows why this works where the moving regions are distinct.
 
 Keep generated binaries, the extra window recording and raw local test runs off GitHub. Commit the source, small example export, original design studies, screenshots and review sheets to the private repository. Leave GitHub Actions disabled. Package a locally signed Apple silicon build and a ZIP for this machine without asking for a signing identity or publishing a release.
+
+## Performance comparisons
+
+Keep each change independently reviewable against the original app. Rank the operation each PR measures and show elapsed or CPU units explicitly. A fast area query and a faster export answer different questions. For the import change, use full sparse decoding because one short per-frame result crossed 10× only for one way of calculating the ratio. Keep the clock duration intact during playback.
+
+This app has no user accounts, database or remote loading path. Exercise its actual limits, interruption paths and offline behavior. Use background priority and an Intel build under translation as partial coverage only. Leave system settings untouched on this shared Mac. Retain the 4.3% File Copy take CPU increase, the mixed moving-footage timings and the failed first constrained baseline in [the report](10WH.md).
+
+The five PRs are separate and unmerged. The [report branch](QA/Hunt/README.md) carries no changed production Swift. A local combined preview in dist/10WH can be compared with the original release without replacing it.
