@@ -80,12 +80,14 @@ if [[ "$task" == edit ]] && grep -q 'struct MotionGrid:' "$here/B/Keysplice/Core
 fi
 runner=(/usr/bin/env)
 if [[ "${BACKGROUND:-0}" == 1 ]]; then runner=(/usr/sbin/taskpolicy -b /usr/bin/nice -n 12); fi
+limit=180s
+if [[ "$task" == lifetime && "${KS_LONG_LIFETIME:-0}" == 1 ]]; then limit=480s; fi
 for item in A1 B1 B2 A2; do
     program="$here/${item:0:1}/Keysplice.app/Contents/MacOS/Keysplice"
     mkdir "$here/$item"
     echo "Running $item"
     KS_LABEL="$item" KS_TASK="$task" KS_PATHS="$movies" NSUnbufferedIO=YES \
-        timeout -k 5s 180s "${runner[@]}" /usr/bin/sandbox-exec -f QA/no-internet.sb "$program" \
+        timeout -k 5s "$limit" "${runner[@]}" /usr/bin/sandbox-exec -f QA/no-internet.sb "$program" \
         -ApplePersistenceIgnoreState YES --audit "$here/$item" > "$here/$item.log" 2> "$here/$item.err"
     grep -qx PASS "$here/$item.log"
 done

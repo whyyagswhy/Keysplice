@@ -222,6 +222,9 @@ func logSeries(_ key: String, _ v: [Double]) {
         for (delay, label) in [(360, "360ms"), (2140, "2500ms")] {
             try await pause(delay)
             footprint("closed-" + label)
+            var stats = malloc_statistics_t()
+            malloc_zone_statistics(nil, &stats)
+            print("HEAP", "closed-" + label, "MiB", f(Double(stats.size_in_use) / 1_048_576))
             print("RELEASE", cycle, label, "view", watch.view == nil, "tile", watch.tile == nil)
         }
         guard watch.view == nil, watch.tile == nil, deck.output == nil, deck.clip == nil else {
@@ -230,7 +233,8 @@ func logSeries(_ key: String, _ v: [Double]) {
     }
 
     private func lifetime(_ paths: [String]) async throws {
-        for cycle in 1...3 {
+        let cycles = env["KS_LONG_LIFETIME"] == "1" ? 8 : 3
+        for cycle in 1...cycles {
             for path in paths {
                 let url = URL(fileURLWithPath: path)
                 let name = url.deletingPathExtension().lastPathComponent

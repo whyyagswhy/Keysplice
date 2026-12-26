@@ -436,6 +436,14 @@ I measured the changing frames in File Copy before changing the painter. Each st
 
 All 48 tests passed. The [frame test](QA/SourceDeltaProbe.md) compared 5,316 frames with full decodes. The new painter took 127 µs per step, down from 2,513 µs. In a window the same step went from 1,880 µs to 97 µs. All 15 captures matched in four launches. Next I'll check how the app lets go of the last clip and retest the release candidate.
 
+## 19:41 UTC · Closing the clip
+
+Twelve passes through four movies finished with the stage and the last tile gone within 360 ms. After 2.5 seconds the process still used a median of 153 MiB with the first five changes and 162 MiB with the sixth. The readings varied a lot. I added a longer test that also samples the bytes in use across malloc zones. I'll compare the two readings and run the demos a few more times.
+
+## 19:45 UTC · Checking the size of the playback gain
+
+I reran both demos six more times per build. With eight runs on each side the whole-app CPU difference for playing File Copy fell from 42% to 3%. Replaying the take used 9% more. I kept all [210 rows](QA/Hunt/partial-windows.csv) and will check the take compositor separately. I also checked that the ranking rejects missing, repeated, zero, negative and nonnumeric samples as well as a mistyped ratio.
+
 ## 19:15 UTC · Preparing 1.0.1
 
 The candidate uses version 1.0.1 and build 2 in Xcode and the standalone build script. I kept the public 1.0.0 download link in the README. How to Play opens with a short example for the current demo. The new `round-help` test also checks the wording after a take, after reassigning the keys and with the smallest window.
