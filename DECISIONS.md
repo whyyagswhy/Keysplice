@@ -12,3 +12,6 @@
 
 * Add one everyday example beside the kinetic objects. The Delivery view copies only the generated Kinetic fixture in a separate design tool, checks the destination bytes and records the interface as it updates. The app ships the resulting movie. Replaying the file copy in Keysplice does no file work, and uses no preset zones.
 * Keep click and drag sampling in AppKit. Measure the pointer's down time, then keep actions, captions and focus in SwiftUI. Preserve the real window controls and system full-screen shortcut. Verify sizes after hosting, including the titlebar allowance.
+
+## After the first complete walkthrough
+On the first try I could play a surprising chord but could only compare it with the original by remembering two separate playbacks. That was good for the first minute and weak for someone reviewing the same transition next week. Keep the four keys. Rework the ruler into a same-time comparison. B should freeze playback and switch pictures at that exact elapsed time. If the second movie ends sooner, hold its last frame, say so and remember the starting time for the return trip. No extra editing mode or second timeline. Make the source of each number explicit and fix the misleading red standby light.

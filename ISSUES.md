@@ -85,3 +85,26 @@
 * H07 follow-up. Unified logs for the rehearsal still contained CFPasteboard sandbox cache misses (-9) with the named board and short-lived supplier process. No file URL was lost. Keep checking separately from stderr.
 
 * H11. The first press animated both the movement of the key and the replacement of the cue label. At 111 ms the old 1133 ms cue and the new 0 ms cue appeared superimposed. Animate the physical movement separately from the typography and verify via the key strip.
+
+## Round 1 · What a key means
+
+[366 checks](Documentation/Reviews/round-1/Checks.txt) · [All eight contact sheets and host windows](Documentation/Reviews/round-1)
+
+Reviewed the 67 instrument windows, 23 played frames, 21 key samples and four host images of a fresh panel run. The panels themselves are separate macOS services. The named source was selected via Accessibility and the save filename and exact containing folder were verified before and after submission. ffprobe measured 87 silent H.264 frames, 1536 × 576 at 60 fps. In the instrument, 168/168 original, 110/110 retimed and 168/168 warm frames reached draw, no late ticks. Idle was 0.041–0.059% of one core. The first and last warm pairs were 514.0 and 521.2 MiB physical footprint. The larger-than-baseline working set includes the entire UI walkthrough, captures, full-screen backing and test data. Output and tile references released. Monitor this again. Added observations in unified logging included two OS CoreAnalytics drops of VTPixelTransferSessionPerBuild due to a NaN in Apple's payload. No app analytics are included. Existing OS diagnostics described above recurred. No stderr other than the test isolation notice, no crash.
+
+### Designer review, in priority order
+
+1. R1.1. A frozen pose does not tell me whose timing I am looking at. The switch between playback buttons resets the time, so a one-frame comparison is impossible.
+2. R1.2. In [Travel](Documentation/Reviews/round-1/Travel.jpg) at 74–105 ms the numerals of the old and new cues crossfade into an unreadable jumble. See H11.
+3. R1.3. The round orange standby light reads like a recording indicator. Even a copied timing sheet looks like a recording.
+4. R1.4. The first instruction tells me to tap keys, without saying what plays. At one area it still uses the plural.
+5. R1.5. The [drop target](Documentation/Reviews/round-1/Documents.jpg) doubles up with the heading underneath. The dashed rule crosses the window controls.
+6. R1.6. An oversized file gets a memory warning. A file over 800 MB is refused regardless of working memory.
+7. R1.7. The four muted area tags almost disappear on the dark stage. Red is particularly hard to read when scaled.
+8. R1.8. A 4K original is silently described as 1600 × 900. This is the working resolution and needs to be identified.
+9. R1.9. The no-motion state has a tall blank screen, two buttons and no guidance on the kind of clip that works.
+10. R1.10. The header's copy glyph could mean a duplicate or a movie frame. The timing sheet is too well hidden.
+
+### First opening, without the guide
+
+D is the first thing I want to press. The stack moves as expected. I hit A and F and get a rhythm. Space stops and a second Space plays. I want to hold the picture and see the original at this moment. Original starts over. This is the main gap. I would also hesitate to drop a full-length recording when the length rule is hidden. The controls need to explain the sample, eight-second limit, and what can be shared by text.

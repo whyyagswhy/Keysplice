@@ -94,3 +94,9 @@ The combined trial finished normally, with 363 logged checks and 67 window image
 
 ## 04:18 · Network denial and key travel
 Saved and pushed c9b81f7 after verifying the private repo still had Actions disabled. The test-only profile denied a local socket bind with EPERM, without changing network or system settings. Imports, including the failure list, passed under that profile. Added a 21-image sequence centered on the third key and inspected it. Two strikes interrupted the spring, both arrived, and Escape restored the previous state. The overlay revealed a brief first-cue crossfade. Next, include these checks in round 1 and fix it.
+
+## 04:19 · Acceptance 1 started
+All 26 core tests passed in 18.68 seconds. The fresh running app also verified the process-only bind restriction. File panels and all the bad-input recovery paths have passed so far. Collecting first-run, editor, file, stress, transport, draw and physical key samples as separate contact sheets for review. Known issue is the moving cue label.
+
+## 04:25 · Round 1 observed and reviewed
+The app logged 366 checks. The next launch opened and exported the independent copy through real macOS file panels. Verified 87 video frames and silence. Inspected every capture, recorded ten design issues and the no-instructions walk in ISSUES.md. The live gesture is fun but comparing exact timing was too hard. Redesign the ruler and retest, including time differences between two unequal-length movies. [First review](Documentation/Reviews/round-1).
