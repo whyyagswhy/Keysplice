@@ -252,3 +252,6 @@ The first preview harness command used an absolute path, which its safety check 
 
 ## 06:54 · Fourth PR and pixel comparisons
 Opened [#4](https://github.com/whyyagswhy/Keysplice/pull/4) at de0c444 and synchronized the ranked list in all four descriptions. The constrained rerun produced 68.3× at the hit limit and matched all checksums. Logged the unresolved first probe trap. Checked all eight UI contact sheets including the two frame sequences. Compared the original and integrated builds at 15 fixed checkpoints with identical PNG bytes. Next finish the 8-launch open and 12-launch replay comparisons, and verify the branch tips against the local release.
+
+## 06:55 · Five private reviews
+Opened [#5](https://github.com/whyyagswhy/Keysplice/pull/5) at 8be10ef. Its 38 tests and 16 movie digests passed. The 480-frame sparse decoder improved 2.44× and the separate open-to-ready run improved 2.10× across eight launches. All five private PRs now carry the same table and exact first line. Verified a local merge simulation of the five code patches in both orders without changing main. Next publish sanitized measurements, include the longer replay sample and verify every final commit and Actions status.
