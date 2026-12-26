@@ -9,8 +9,11 @@ struct AreaEditor: View {
         case move(Int)
         case resize(Int)
     }
-    @State private var mode: GestureMode?
-    @State private var candidate: PixelBox?
+    // Use the SwiftUI.State property wrapper explicitly. The standalone Swift 6.4
+    // toolchain ships the wrapper but can lack the newer @State macro plug-in.
+    private typealias EditorState<Value> = SwiftUI.State<Value>
+    @EditorState private var mode: GestureMode?
+    @EditorState private var candidate: PixelBox?
 
     var body: some View {
         GeometryReader { proxy in
