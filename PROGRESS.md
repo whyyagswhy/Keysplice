@@ -22,3 +22,9 @@ Ran both AppKit trials and opened the six window captures. Fixed premature motio
 
 ## 02:43 · Private project
 The user requested a private GitHub repository and local-only CI. Verified personal ownership and private visibility for [whyyagswhy/Keysplice](https://github.com/whyyagswhy/Keysplice). Disabled GitHub Actions and verified enabled=false on the empty repository before the first push. Build, tests and temporary capture data stay local. Next, the three visual studies.
+
+## 02:44 · Design criteria
+[Design brief](DESIGN.md) started. First private push verified against local SHA 96efab0, with zero Actions runs. Three candidate compositions in progress. Known constraint from the trial is long media preparation under contention. Plan a bounded worker and a bundled start.
+
+## 02:48 · Phase 2 studies compared
+Rendered and visually inspected [Sequence](Design/Studies/Sequence.png), [Console](Design/Studies/Console.png), [Folio](Design/Studies/Folio.png). Chose Console for the physical mapping and clear invitation to play. Next, make a flattened kinetic example and prove the full key-to-picture path before adding secondary actions.
