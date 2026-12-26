@@ -1,0 +1,12 @@
+test row 0.65 min 0.18798208236694336 max 0.3996277153491974
+chart shifted -58.0
+starting 878666.0810649167
+track loaded 878666.084826875
+reading 878666.1504157917
+frame 0 878666.160943125
+frame 30 878666.1773514583
+frame 60 878666.2013229167
+decode seconds 0.13774512498639524 frame count 90 spans [Trials.Span(lo: 51, hi: 185, first: 12, last: 29), Trials.Span(lo: 269, hi: 370, first: 38, last: 57), Trials.Span(lo: 437, hi: 606, first: 63, last: 80)]
+key 2 878666.576411041
+key 0 878666.919273916
+key 1 878667.267999875

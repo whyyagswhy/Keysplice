@@ -16,3 +16,6 @@ Logged six sets of ten distinct web queries, six independent Product Hunt querie
 
 ## 02:30 · Narrowed to two
 Completed [prior-art comparisons](UNIQUENESS.md). Extended the search to 172 web searches plus 11 Product Hunt queries. A passive signal inspector, masked time shift and ordinary video sampler each have precedent. The second finalist turns separate movements in one flattened clip into keys for performing a new interaction rhythm. Next, test actual material sampling and actual motion separation with keyboard input in running prototypes.
+
+## 02:40 · Phase 1 complete
+Ran both AppKit trials and opened the six window captures. Fixed premature motion starts and addressed a slow open with a bundled clip and watchdog. [Results](Research/Trials/Result.txt). The selected app is Keysplice. See the bottom of [UNIQUENESS.md](UNIQUENESS.md). Next, render three distinct visual directions and choose the instrument that makes this interaction immediately readable. Use two compilation jobs at most and keep focus local to our windows.
