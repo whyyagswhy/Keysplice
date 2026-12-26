@@ -117,8 +117,8 @@ enum TimingSheet {
         let name = clip.url.lastPathComponent.components(separatedBy: .newlines).joined(separator: " ")
         var lines = [
             "Keysplice · \(name)",
-            "Source \(clip.original.label) px · Study \(clip.size.label) px at \(clip.rate) fps · Take \(ms(total))",
-            "Areas in source pixels (x, y, width, height from top left). Times start at frame zero.",
+            "Source \(clip.original.label) px · Study \(clip.size.label) px at \(clip.rate) fps · Take \(ms(total)) (\(total) frames)",
+            "Areas in source pixels (x, y, width, height from top left). Frame numbers start at zero.",
             "",
         ]
         for (i, area) in arrangement.areas.enumerated() {
@@ -126,15 +126,15 @@ enum TimingSheet {
             let name = Keys.names[i]
             let hits = arrangement.take.hits.filter { $0.area == i }
             let proposed = hits.map { ms($0.frame) }.joined(separator: ", ")
-            let starts = hits.isEmpty ? "hold first frame" : "start at " + proposed
+            let starts = hits.isEmpty ? "Unplayed, hold first frame" : "Start at " + proposed
             lines.append("\(name)  (\(b.x), \(b.y), \(b.width), \(b.height))")
-            lines.append("  Source \(ms(area.first)) to \(ms(area.last + 1)) · Take \(starts)")
+            lines.append("  Source \(ms(area.first)) to \(ms(area.last + 1)) · \(starts)")
         }
-        lines += ["", "Cue order"]
+        lines += ["", "Cue order", "Time   Key   Change from that area’s first source cue   Take frame"]
         for hit in arrangement.take.hits {
             let relative = hit.frame - arrangement.areas[hit.area].first
             let sign = relative > 0 ? "+" : ""
-            lines.append("  \(ms(hit.frame))   \(Keys.names[hit.area])   \(sign)\(ms(relative)) from source start")
+            lines.append("  \(ms(hit.frame))   \(Keys.names[hit.area])   \(sign)\(ms(relative))   frame \(hit.frame)")
         }
         lines += ["", "Repeat hits restart that area. Hold the last frame after each move. Unplayed areas stay still."]
         return lines.joined(separator: "\n")

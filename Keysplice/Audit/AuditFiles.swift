@@ -145,6 +145,27 @@ extension Audit {
         try expect(
             !FileManager.default.fileExists(atPath: cancel.path) && deck.state == state && !deck.exporting,
             "cancel leaves no partial output")
+        // A multi-second sequence keeps the real progress control visible
+        // long enough to also test cancellation through its on-screen button.
+        let base = ProcessInfo.processInfo.systemUptime
+        for step in 0..<9 { deck.strike(1, at: base + Double(step)) }
+        deck.stop()
+        try expect(deck.take.hits.count == 9, "long render setup")
+        let longFile = root.appendingPathComponent("cancel-button.mp4")
+        deck.writeTake(to: longFile)
+        try await pause(80)
+        try expect(deck.exporting, "long export in progress")
+        try await click("Cancel", settle: 350)
+        try expect(
+            !deck.exporting && !FileManager.default.fileExists(atPath: longFile.path),
+            "cancel button leaves no partial movie")
+        try expect(
+            !FileManager.default.contentsOfDirectory(atPath: root.path).contains { $0.hasPrefix(".keysplice-") },
+            "render intermediates removed")
+        deck.undo()
+        try expect(deck.state == state, "restore short performance after cancelling")
+        try await pause(160)
+
         deck.writeTake(to: file)
         for _ in 0..<12 {
             try await pause(8)

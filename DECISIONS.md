@@ -18,3 +18,10 @@ On the first try I could play a surprising chord but could only compare it with 
 
 ## After the second walkthrough
 A creator starting with a movie should be able to go straight from Finder. Register as an alternate viewer for MOV, MP4 and M4V. Do not request default status. Share the file checks and unsaved take guard with dropping a movie. When another file arrives during area editing, an export or a pending choice, preserve that work and decline the new file with an explanation. A newer request during a load can safely supersede the earlier read.
+
+## After the third walkthrough
+The guide labels now play their areas and disappear as click targets when G hides them. For a narrow clip a letter can sit in the empty margin level with the movement. Maintain a shared baseline for one row, even when a short progress bar is next to a tall icon.
+
+The event time of a strike and the presentation time of a recorded frame serve different purposes. Keep the incoming event's timestamp for the performance. Use the display link's target during preview, with one frame of tolerance for a missed refresh at 50–60 fps. On a longer stall return to the scheduled frame. Never change the contents of the take to hide a display delay. MP4 output uses the frame indices directly.
+
+A developer should be able to reproduce the same timing even when a millisecond value has been rounded. Include zero-based frame numbers in the copied sheet. Use the original raster for area coordinates and the working rate for take indices. Provide a real exported pair as a sample.

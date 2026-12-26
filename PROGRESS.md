@@ -148,3 +148,6 @@ The first guide-click test failed, the second hit each marked movement once and 
 
 ## 05:08 · File and editing retests
 Separate Release runs passed rendering, timing-copy, collision handling, unreadable and malformed input recovery, rapid editor commands and gestures. Opened the visible render progress, export, portrait, failed file and editor screenshots. The private repository is verified through 38a75e1. Next, clarify the developer handoff and cover Cancel by mouse on a long export before acceptance 4.
+
+## 05:09 · Export interruption
+The additional mouse click on Cancel stopped a nine-second take. No final or temporary file remained. Undo brought back the previous timing. The next attempt exposed a real AXProgressIndicator, exported, decoded, copied the timing including total frame count and withstood an attempted overwrite. Running core tests again before round 4.
