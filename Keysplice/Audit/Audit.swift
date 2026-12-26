@@ -65,6 +65,10 @@ import AppKit
     func scenario() async throws {
         for _ in 0..<250 where deck.loading { try await pause(70) }
         deck.auditDirectory = root
+        if root.lastPathComponent.hasPrefix("bench-") {
+            try await benchmark()
+            return
+        }
         if root.lastPathComponent.hasPrefix("panels-") {
             try await panels()
             return

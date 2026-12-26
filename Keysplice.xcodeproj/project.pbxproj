@@ -21,6 +21,7 @@
 		394270171C48ADA41DBC33DD /* Cinema.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 0079BB5F43B7A22BE920A511 /* Cinema.mp4 */; };
 		3BF2E623BBD06FF1970459DB /* Painter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56A1201A5F63814220804E60 /* Painter.swift */; };
 		3DB81D24A0D328AF8B2D373F /* Delivery.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = F87176AAE0E7F92EDEE448FF /* Delivery.mp4 */; };
+		3E000E367F644F61C180CB05 /* AuditPerformance.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68684D7A25A869C4841B0FA4 /* AuditPerformance.swift */; };
 		4C4B59701DC7D87B22E09EF5 /* Audit.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDE3CA449D558941922E28A6 /* Audit.swift */; };
 		4EF8CE1FA304A55661CB3EBA /* Delivery.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = F87176AAE0E7F92EDEE448FF /* Delivery.mp4 */; };
 		5C13F53B6F0512D581C9C2D1 /* Silence.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 842B8349266D59D9BC192E2D /* Silence.mp4 */; };
@@ -90,6 +91,7 @@
 		53BD563114E7048458A6C4C1 /* Wide.mp4 */ = {isa = PBXFileReference; path = Wide.mp4; sourceTree = "<group>"; };
 		56A1201A5F63814220804E60 /* Painter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Painter.swift; sourceTree = "<group>"; };
 		576BE29DFFA4F88C16020754 /* Style.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Style.swift; sourceTree = "<group>"; };
+		68684D7A25A869C4841B0FA4 /* AuditPerformance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuditPerformance.swift; sourceTree = "<group>"; };
 		7A66B3629D22449EE1D49F41 /* Portrait.mp4 */ = {isa = PBXFileReference; path = Portrait.mp4; sourceTree = "<group>"; };
 		7C5F98B2D827E1F68871C953 /* Still.mp4 */ = {isa = PBXFileReference; path = Still.mp4; sourceTree = "<group>"; };
 		842B8349266D59D9BC192E2D /* Silence.mp4 */ = {isa = PBXFileReference; path = Silence.mp4; sourceTree = "<group>"; };
@@ -190,6 +192,7 @@
 				1880D45C3EA02C33D3518720 /* AuditInput.swift */,
 				D6706BC70FAB293CC38FA67A /* AuditLayout.swift */,
 				C7B28C3514060E358CADE431 /* AuditPanels.swift */,
+				68684D7A25A869C4841B0FA4 /* AuditPerformance.swift */,
 			);
 			path = Audit;
 			sourceTree = "<group>";
@@ -401,6 +404,7 @@
 				DA511F52A9369628755C4512 /* AuditInput.swift in Sources */,
 				7764F01E12DF56A581789B1F /* AuditLayout.swift in Sources */,
 				36EBF5FC9B9FC0948CB079FA /* AuditPanels.swift in Sources */,
+				3E000E367F644F61C180CB05 /* AuditPerformance.swift in Sources */,
 				D73BF0908C0AF7B450AC7CC2 /* Commands.swift in Sources */,
 				7F4B9DEB2A46A69A5BB23BDA /* Console.swift in Sources */,
 				04EEBF696CA9ADEEDB0682A6 /* Deck.swift in Sources */,

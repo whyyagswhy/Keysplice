@@ -25,6 +25,10 @@ struct Stage: NSViewRepresentable {
     private var painter: Painter
     private var picture: CGImage?
     private var link: CADisplayLink?
+    #if KEYSPLICE_AUDIT
+    var probe: FrameProbe?
+    var ticking: Bool { link != nil }
+    #endif
 
     init(deck: Deck, movie: Clip) {
         self.deck = deck
@@ -70,7 +74,11 @@ struct Stage: NSViewRepresentable {
     }
 
     @objc private func step(_ link: CADisplayLink) {
-        deck?.advance(ProcessInfo.processInfo.systemUptime)
+        let now = ProcessInfo.processInfo.systemUptime
+        #if KEYSPLICE_AUDIT
+        probe?.ticks.append(now)
+        #endif
+        deck?.advance(now)
     }
 
     func displayFrame() {
@@ -85,6 +93,9 @@ struct Stage: NSViewRepresentable {
         guard let picture, let ctx = NSGraphicsContext.current?.cgContext else { return }
         ctx.interpolationQuality = .medium
         ctx.draw(picture, in: clip.size.fit(in: bounds))
+        #if KEYSPLICE_AUDIT
+        if let deck, let probe { probe.observe(picture, frame: deck.head.frame) }
+        #endif
     }
 
     override func hitTest(_ point: NSPoint) -> NSView? { nil }

@@ -10,7 +10,8 @@ import ImageIO
         let output = URL(fileURLWithPath:args[3])
         let inputs = args.dropFirst(4).map { URL(fileURLWithPath:$0) }
         let rows = (inputs.count+columns-1)/columns
-        let step = Int(Double(side)*0.72)+25
+        let frameStudy = inputs.allSatisfy { $0.deletingLastPathComponent().lastPathComponent == "Frames" }
+        let step = Int(Double(side)*(frameStudy ? 0.35 : 0.72))+25
         let width = side*columns, height = step*rows
         let rep = NSBitmapImageRep(bitmapDataPlanes:nil,pixelsWide:width,pixelsHigh:height,
              bitsPerSample:8,samplesPerPixel:4,hasAlpha:true,isPlanar:false,colorSpaceName:.deviceRGB,
