@@ -326,3 +326,7 @@ The [measurements](10WH.md) separate time in the controller, drawing and the ent
 | Under Rosetta, the thread CPU reading disagreed with elapsed time by about 42×. | I left the translated counters out, ran the original binary logs through the revised summary and checked native results separately. |
 | The first low-priority ruler test stopped before reporting a time. | I excluded that run and added messages for setup failures. On the rerun, checksums matched for every hit count. I still don't know why the first attempt stopped. |
 | I passed the launcher an absolute path and used an invalid grep pattern when checking the release. | I kept the relative path check, read both success markers with the corrected pattern and launched the packaged app three times. All six demo switches worked. |
+
+## Checking the five changes together
+
+* I opened a landscape movie and replaced the test file with a portrait movie at the same path. My first test required SwiftUI to keep the original view. It rebuilt the view while loading, so that check failed before it looked at the image. The revised test checks the visible pixels and also sends the replacement to the original view. Both showed the first portrait frame. The take, comparison and resize checks passed on the same run.

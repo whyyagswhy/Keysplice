@@ -421,3 +421,7 @@ I merged the five performance branches into a checkout of `e630809`. All 46 test
 I built and tested the five individual branches in separate worktrees before pushing them. Playback passed 38 tests, area edits 40, takes 37, the ruler 37 and import 38. Each branch contains the updated wording from main. A new test for small color changes between identical frames brought the combined suite to 47 passing tests. The motion probe returned the same checksums for all 45 comparisons.
 
 I added a `score` run to the window tests. It records how often the app rebuilds the timeline during a real replay and how much CPU time it spends doing so. The instrumentation goes into throwaway copies of both apps.
+
+## 19:11 UTC · Backwards seeks and file replacement
+
+The input and comparison runs passed 120 and 133 checks. I compared the visible pixels before and after reloading a movie at the same path, then repeated the check on the old stage. The Take slider moved a frame in each direction. The accessible counter kept the right frame when I switched to Original. These checks read accessibility values inside the app. I haven't listened with VoiceOver.

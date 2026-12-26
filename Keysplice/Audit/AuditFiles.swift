@@ -275,6 +275,53 @@ extension Audit {
         }
     }
 
+    /// Replace only our own copy. Finder can deliver different movies at the very same path.
+    private func checkReplacement() async throws {
+        let url = root.appendingPathComponent("replace-\(UUID().uuidString).mp4")
+        try Data(contentsOf: fixture("Steps")).write(to: url, options: .withoutOverwriting)
+        defer { try? FileManager.default.removeItem(at: url) }
+        deck.open(url)
+        try await ready()
+        guard let original = deck.clip, let view = deck.output as? StageView else {
+            throw CheckFailure("missing stage for the replacement test")
+        }
+        func checkPicture(_ expected: CGImage?, _ name: String, on stage: StageView? = nil) throws {
+            guard let pixels = expected?.dataProvider?.data,
+                let actual = (stage ?? view).displayedPicture?.dataProvider?.data
+            else { throw CheckFailure("missing picture for " + name) }
+            try expect((actual as Data) == (pixels as Data), name)
+        }
+        deck.seek(16)
+        try checkPicture(original.frames[16].makeImage(original.size), "held original")
+        deck.strike(3)
+        deck.stop()
+        deck.seek(4)
+        let expected = Painter(original).composite(deck.state, at: 4)
+        try checkPicture(expected, "take after a hold")
+        deck.compare()
+        try checkPicture(original.frames[4].makeImage(original.size), "seek back across a change")
+        let size = window.frame.size
+        try await resize(730, 526)
+        deck.compare()
+        try checkPicture(expected, "same take after resizing and comparing")
+        try await resize(size.width, size.height)
+        deck.reset()
+        try Data(contentsOf: fixture("Portrait")).write(to: url, options: .atomic)
+        deck.open(url)
+        try await ready()
+        guard let replacement = deck.clip, replacement.url == original.url else {
+            throw CheckFailure("the new movie should use the same URL")
+        }
+        try expect(replacement.size != original.size, "replacement has a different raster")
+        guard let visible = deck.output as? StageView else { throw CheckFailure("missing replacement stage") }
+        let first = replacement.frames.first?.makeImage(replacement.size)
+        try checkPicture(first, "fresh image at the same URL", on: visible)
+        // Loading can rebuild the SwiftUI hierarchy. Also exercise updateNSView's
+        // reuse path on the original stage, even when SwiftUI made a new one.
+        view.replaceIfNeeded(replacement)
+        try checkPicture(first, "reused stage discards the old picture")
+    }
+
     func inputStudy() async throws {
         trace("input and malformed recordings")
         try await pause(130)
@@ -373,6 +420,7 @@ extension Audit {
                 deck.ready && deck.failedFilename == nil && deck.clip?.name == "Sparse", "recover after \(error)")
         }
         try await pause(120)
+        try await checkReplacement()
         let long = root.appendingPathComponent(
             "Release Candidate 13 · どうぞ 🎚️ " + String(repeating: "Long ", count: 23) + "Final.mov")
         try Data(contentsOf: input).write(to: long, options: .withoutOverwriting)

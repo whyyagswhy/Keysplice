@@ -219,6 +219,15 @@ extension Audit {
         try expect(deck.activity == .idle, "take pauses")
         try await scrub("Take playhead", fraction: 0.42)
         try expect(abs(deck.head.frame - Int(Double(deck.total) * 0.42)) < 2, "scrub take")
+        let beforeStep = deck.head.frame
+        for increment in [true, false] {
+            try adjustSlider("Take playhead", increment: increment)
+            try await pause(130)
+            let position = beforeStep + (increment ? 1 : 0)
+            try expect(deck.head.frame == position && deck.channel == .take, "adjust the take one frame")
+            let clock = try target("Elapsed and total time")
+            try expect(clock.value.contains("Frame \(position)."), "take frame for VoiceOver")
+        }
         try await comparisonStudy()
         try await navigateTake()
         try await click("Original")
@@ -313,6 +322,8 @@ extension Audit {
         key("b", 11)
         try expect(deck.activity == .idle && deck.channel == .source && deck.head.frame == moment, "matched original")
         try await shot("07a-before")
+        let originalClock = try target("Elapsed and total time")
+        try expect(originalClock.value.contains("Frame \(moment)."), "spoken frame after switching to Original")
         try await click("Compare at current time")
         try expect(deck.channel == .take && deck.head.frame == moment, "matched take")
         try snapshot("07b-after")

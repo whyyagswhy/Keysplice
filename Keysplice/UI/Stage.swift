@@ -28,6 +28,7 @@ struct Stage: NSViewRepresentable {
     #if KEYSPLICE_AUDIT
     var probe: FrameProbe?
     var ticking: Bool { link != nil }
+    var displayedPicture: CGImage? { picture }
     #endif
 
     init(deck: Deck, movie: Clip) {
