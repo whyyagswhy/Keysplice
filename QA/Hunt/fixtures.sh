@@ -1,5 +1,5 @@
 #!/bin/bash
-# Create local synthetic stress clips. Print the new work directory to stdout.
+# Make the stress clips locally and print the path to the new folder.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 mkdir -p .work

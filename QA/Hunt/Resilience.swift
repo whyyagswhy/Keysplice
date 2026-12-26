@@ -22,7 +22,7 @@ final class Delay: @unchecked Sendable {
     var count = 0
     var pauseMs = 0.0
     var triggered = 0.0
-    // Accessed synchronously on the sole Decoder or Writer operation, inspected after it completes.
+    // Only the active reader or writer touches this value. Inspect it after the operation finishes.
     func onTick(_ mode: String, scratch: URL? = nil) {
         count += 1
         switch mode {
@@ -85,7 +85,7 @@ final class Delay: @unchecked Sendable {
                         fatalError("accepted invalid input")
                     } catch {
                         let elapsed = now() - t
-                        // An incomplete header can fail while AVURLAsset is still loading duration.
+                        // AVURLAsset can fail to read the duration if the header is incomplete.
                         let mediaError = (error as NSError).domain == AVFoundationErrorDomain
                         guard (error as? ClipError) == expected || (label == "interrupted" && mediaError) else {
                             throw error

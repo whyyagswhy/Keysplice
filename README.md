@@ -2,7 +2,7 @@
 
 Keysplice turns separate movements in a screen recording into keys you can play to change their timing.
 
-On `10wh/results`, see the [ranked performance PRs](10WH.md) and [local benchmark instructions](QA/Hunt/README.md). This branch keeps the original app source for comparison. Each optimization lives in its own PR.
+You're on the performance branch. [See what got faster and what got slower](10WH.md) or [repeat the tests on your Mac](QA/Hunt/README.md). The source here is the original baseline. Each of the five changes has its own pull request. [Get the current app](https://github.com/whyyagswhy/Keysplice#readme).
 
 ![The green F key is down while all four parts of a single movie play on new cues](Documentation/Screenshots/Play.png)
 

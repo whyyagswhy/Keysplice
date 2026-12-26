@@ -1,6 +1,6 @@
 import Foundation
 
-/// Compare the release motion index with direct UInt64 accumulation over individual source cells.
+/// Check the motion index by adding up the source cells directly in UInt64.
 @main struct CheckRegions {
     static func main() {
         var seed: UInt64 = 20_261_226

@@ -1,4 +1,4 @@
-"""Check the ABBA window runs before reporting the median of each timed series."""
+"""Check each group of window runs before reporting its median."""
 import re
 import subprocess
 import sys
@@ -65,7 +65,7 @@ def compare(paths, include_cpu):
         if reference is None:
             reference = signature
         elif signature != reference:
-            raise ValueError(f"Different trials or checksums in {path.name}")
+            raise ValueError(f"The trials or checksums in {path.name} differ from the other runs.")
         for key, measurements in values.items():
             groups[group][key].extend(measurements)
     print(f"{'Operation':40s} {'n/arm':>5s} {'A':>11s} {'B':>11s} {'A/B':>9s}")
@@ -85,7 +85,7 @@ if __name__ == "__main__":
     # Use elapsed timings only for that build, even when revisiting an old result.
     include_cpu = "arm64" in architecture
     if not include_cpu:
-        print("Omitting CPU counters for this architecture")
+        print("Skipping CPU readings for this architecture. Compare elapsed times instead.")
     paths = [(ord(tag[0]) - ord("A"), directory / (tag + ".log")) for tag in labels]
     compare(paths, include_cpu)
     images = sorted((directory / "A1").glob("*.png"))
@@ -97,6 +97,6 @@ if __name__ == "__main__":
                 if (directory / label / image.name).read_bytes() != original:
                     different.append((label, image.name))
         if different:
-            print("Review PNG differences", different)
+            print("Check these PNG differences", different)
             sys.exit(1)
         print("Identical PNGs at", len(images), "checkpoints in all four runs")

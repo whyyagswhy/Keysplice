@@ -42,10 +42,10 @@ Keep the app focused on timing. The sixth walkthrough supported keeping the two 
 
 Keep generated binaries, the extra window recording and raw local test runs off GitHub. Commit the source, small example export, original design studies, screenshots and review sheets to the private repository. Leave GitHub Actions disabled. Package a locally signed Apple silicon build and a ZIP for this machine without asking for a signing identity or publishing a release.
 
-## Performance comparisons
+## How I compared the performance changes
 
-Keep each change independently reviewable against the original app. Rank the operation each PR measures and show elapsed or CPU units explicitly. A fast area query and a faster export answer different questions. For the import change, use full sparse decoding because one short per-frame result crossed 10× only for one way of calculating the ratio. Keep the clock duration intact during playback.
+I kept each change on its own branch so I could compare it with the same original app. I ranked each PR on the operation it changed and labeled the clock and units. A faster area lookup tells me little about the time to write a movie. In the import test, one short stage crossed 10× only when I divided the medians. I chose the whole sparse decode for the ranking. Playback still has to take the recorded amount of time.
 
-This app has no user accounts, database or remote loading path. Exercise its actual limits, interruption paths and offline behavior. Use background priority and an Intel build under translation as partial coverage only. Leave system settings untouched on this shared Mac. Retain the 4.3% File Copy take CPU increase, the mixed moving-footage timings and the failed first constrained baseline in [the report](10WH.md).
+There are no accounts, database or remote downloads in Keysplice. I tested large local files, interruptions and offline use. I also tried background priority and an Intel build under Rosetta without changing system settings. I kept the 4.3% increase in File Copy replay CPU, the mixed results with moving footage and the failed first low-priority run in [the report](10WH.md). We need those results to judge the tradeoffs.
 
-The five PRs are separate and unmerged. The [report branch](QA/Hunt/README.md) carries no changed production Swift. A local combined preview in dist/10WH can be compared with the original release without replacing it.
+The five PRs are still separate. The [report branch](QA/Hunt/README.md) leaves the production Swift files alone. I kept a combined preview in `dist/10WH` on the build Mac so I could compare it with the original release without replacing it.

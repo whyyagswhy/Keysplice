@@ -1,5 +1,5 @@
 #!/bin/bash
-# Run the media pipeline with independent local faults in a temporary work directory.
+# Interrupt reads and writes in a new temporary folder for each test run.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 source script/env.sh

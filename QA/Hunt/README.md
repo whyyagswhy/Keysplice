@@ -1,8 +1,10 @@
 # Window and failure tests
 
-Use this reporting branch from the repository root. Run only trusted Git revisions. The harness compiles and executes the Swift in each revision with the same driver, without installing it. Inputs stay local. Output goes to fresh folders under `.work`. Use a logged-in Mac with Xcode, Git, Python 3, GNU `timeout` and the local macOS `sandbox-exec`. Generating test clips requires FFmpeg with libx264. No hosted runner.
+These tests answer two questions. How long do you wait for a change in a real window? What happens to the take if a read or write stops halfway through?
 
-The window test reads two commits with `git archive`, builds optimized app bundles and runs fresh processes in A B B A order with IP networking denied just for those processes. It drives Keysplice's controller directly. Expect the windows to appear briefly. The repeated test commands can occupy the main thread. Let one run complete before starting the next.
+Use a logged-in Mac with Xcode, Git, Python 3, GNU `timeout` and macOS `sandbox-exec`. To generate the test movies you'll also need FFmpeg with libx264. Start at the repo root on `10wh/results`. The scripts compile and run Swift from the revisions you choose, so use only commits you trust. They install nothing and keep the inputs and output on your Mac. Each run gets a new folder in `.work`.
+
+The window test reads two commits with `git archive`, builds an optimized app from each and runs four new processes in A, B, B, A order. Only those processes have IP access blocked. You'll see the windows briefly as the test drives Keysplice's controller. Each command can keep the main thread busy. Let one run finish before you start the next.
 
 ```sh
 clips=$(QA/Hunt/fixtures.sh)
@@ -12,11 +14,13 @@ QA/Hunt/pair.sh 06d0f2a origin/10wh/playback source "$clips/holds.mp4"
 QA/Hunt/resilience.sh 06d0f2a "$clips"
 ```
 
-The first command renders a sparse 480-frame square clip, a slowly changing 16:9 clip, an upscaled 4K demo, a dense pattern and high-entropy input. Supply the same folder when comparing revisions. The second also verifies motion sums if the candidate has the new index.
+The first command makes a sparse 480-frame square movie, a 16:9 movie with long pauses, a 4K version of the demo, a dense pattern and a high-entropy clip. Use that same folder for both revisions so they read identical input. If the new build has the motion index, the second command checks its sums too.
 
 ### Check all five together
 
-From `10wh/results` in a full clone with the five PR tips present, the following also runs locally. `combined.sh` uses Git 2.38 or later to compute merge trees from the fixed commit IDs without checking out or moving any branches. It creates unreferenced local commit objects. Their IDs vary with time. It returns the final ID only if the source and test trees exactly match the combined release build. No fetch or push occurs.
+In a full clone on `10wh/results` with the five measured PR commits present, use the commands below. `combined.sh` needs Git 2.38 or later. It works from fixed commit IDs without switching or moving branches, fetching or pushing.
+
+The script creates unreferenced local commits. Their IDs vary with time, so it compares the source and test trees with the ones in the combined release build. It prints the final ID only if both match.
 
 ```sh
 combined=$(QA/Hunt/combined.sh)
@@ -29,28 +33,36 @@ QA/Hunt/resilience.sh "$combined" "$clips"
 
 | Run | Work measured |
 | --- | --- |
-| `edit` | Three trials of 150 proposals per area type and process. Each position changes. The actual editor recomputes its movements. The test checks the selected rectangle and samples the result. |
-| `paint` | 96 requests per mode per process, covering repeats while seeking, adjacent-frame steps, jumps and same-position comparisons. Uses the actual stage. |
-| `source` | Entire original playback until idle plus 100 ms, sampled by an 18 ms wait. Reports process CPU, wall time, display callbacks and distinct indices seen in AppKit draws. |
-| `take` | Replay a retimed performance, with keys in reverse order at 26-frame intervals. Times include the same waits as `source`. |
-| `load` | Open until the requested clip is ready with a stage, polling every 2 ms. Choose inputs with different consecutive names. Kinetic already starts loaded. |
-| `idle` | Idle, playback and idle CPU as a fraction of one core. |
-| `swaps` | Five alternating pairs of bundled clips, then close. |
-| `snapshots` | Save the window's own content in dark and light modes at fixed checkpoints. Fails on any PNG byte difference, including metadata. Inspect nonidentical files separately. |
+| `edit` | Move a box 150 times per trial, with three trials per box type and process. Check the selected box after the editor updates its movement. |
+| `paint` | Send the stage 96 requests per mode per process. Repeat a seek, step a frame, jump or compare at the same time. |
+| `source` | Play the original, check every 18 ms for idle and wait another 100 ms. Record process CPU, elapsed time, display callbacks and distinct frames drawn. |
+| `take` | Play a take with the keys in reverse order, 26 frames apart. Include the same waits as `source`. |
+| `load` | Poll every 2 ms from Open until the clip and stage are ready. Kinetic is already loaded. Avoid two clips with the same name in a row. |
+| `idle` | Measure CPU as a fraction of a core before, during and after playback. |
+| `swaps` | Switch between the demos five times in each direction, then close the clip. |
+| `snapshots` | Save the window in light and dark modes at fixed points. Inspect any mismatched PNGs. Even a difference in metadata fails this check. |
 
-For `edit` and `paint`, the summary takes the median of per-trial **mean main-thread CPU per call**, in microseconds. Each run also records the median and p95 elapsed time. These loops exclude event delivery and subsequent redraws. The checksum compares controller state. Use the individual branch probes for full pixel or energy trace comparisons. SwiftUI rendering costs can show up outside the calling thread. For whole-playback comparisons use `source`, including its playback interval. AppKit may coalesce draws.
+For `edit` and `paint`, first take the **mean main-thread CPU time per call** in each trial. The summary gives the median of those means in microseconds. Each run also records median and 95th percentile elapsed time. The timer excludes event delivery and the redraw that follows. SwiftUI can do more work on other threads.
 
-`BACKGROUND=1` launches only the measured programs at background priority with niceness 12. It is a scheduling test. `HUNT_ARCH=x86_64` selects a translated Intel build on an Apple silicon machine that already has Rosetta. Both differ from using an older physical Mac. Compare the Intel build with elapsed time. The summary suppresses CPU counters for that architecture because the measured thread clock disagreed with elapsed time under translation.
+The checksum tells you whether the controller ended up in the same state. Use the tests on each PR branch to compare every pixel or trace value. Use `source` for the whole playback, including the time it takes to watch the movie. AppKit may combine draws.
 
-## Input loss and backpressure
+Set `BACKGROUND=1` to run only the programs under test at background priority with niceness 12. On an Apple silicon Mac that already has Rosetta, `HUNT_ARCH=x86_64` runs an Intel build under translation. Use elapsed time for that comparison. The summary leaves out Intel CPU readings because the translated thread clock disagreed with elapsed time. Neither option tells you how an older Mac will perform.
 
-`resilience.sh` compiles only Core and Media from a selected revision. Its child checks the IP sandbox with a denied loopback bind before any tests. It rejects remote URLs and missing, truncated, overlong and oversized inputs, then times three exports and their reimports. It cancels three other writes and verifies that no temporary output remains. It cancels active decodes, truncates fresh copies of a generated pattern during reading and checks the decoded data limit. Finally, it delays synchronous callbacks by 15 ms in alternating trials. This injects local backpressure without changing system network or power settings. The test never truncates the supplied source.
+## Slow reads and interrupted files
+
+`resilience.sh` builds Core and Media from the revision you choose. The child process first tries to bind a loopback socket. That has to fail before the tests proceed.
+
+It tries remote URLs and missing, truncated, overlong and oversized files. It times three exports and reopens them, then cancels three more writes and looks for leftover files. During import it cancels a decode, cuts short fresh copies of a test movie while reading and checks the decoded data limit. The original movie stays intact.
+
+On alternate trials it delays synchronous callbacks by 15 ms to make the reader wait. This leaves the Mac's network and power settings alone.
 
 ## How to read the samples
 
-Run `python3 -B QA/Hunt/rank.py` to check [the measurements](samples.csv) against the [ranked PRs](../../10WH.md). It checks paired samples, redoes the arithmetic at full precision, verifies the rounded table and reads the human risk assessments. This only reads files.
+To verify the [ranked PRs](../../10WH.md) against [the measurements](samples.csv), run `python3 -B QA/Hunt/rank.py`. It pairs the samples, recalculates the ratios at full precision, checks the rounding in the table and reads the risk ratings. It doesn't write any files.
 
-A denotes the original, B the revision. For window experiments each row is one metric per process. Numbered trials in columns ran within that process. Empty columns mean there were fewer than three trials. Take the median across populated values for an experiment, operation, unit and revision. For edits and commands, a trial is the mean over 150 edits or 96 commands. For playback `drawn` counts distinct frame indices observed in AppKit and `ticks` counts display callbacks. The column `revision` names the tested code, which can predate documentation on the same branch. The combined worktree was local at `412a6e0`. Both the scratch build and the later Git merge simulation are identified by that source revision. The merge simulation checked both tree IDs. Recreate the same source with `combined.sh`.
+A is the original and B is the revision. In the window experiments each row holds one measurement for one process. The numbered columns are trials inside that process. A blank means there were fewer than three trials. Take the median of the filled values for one experiment, operation, unit and revision. For edits and commands a trial is already the mean of 150 edits or 96 commands.
+
+During playback `drawn` counts distinct frames that reached AppKit and `ticks` counts display callbacks. The `revision` column names the code I tested. A branch can have newer documentation. Both the scratch build and the Git merge simulation use the source from my local combined worktree at `412a6e0`. The simulation checked both tree IDs. Use `combined.sh` to get the same source.
 
 | Experiment | Work | Process order |
 | --- | --- | --- |
@@ -63,7 +75,7 @@ A denotes the original, B the revision. For window experiments each row is one m
 | live-score | Play Kinetic takes of 4, 32, 128, 128, 32 and 4 hits | A B B A |
 | live-holds | Open seven clips per launch | A B B A B A A B |
 | combined-replay | Four retimed takes with all changes | A B B A B A A B B A A B |
-| combined-source | Original playback with all five PR tips | A B B A |
+| combined-source | Original playback with all five measured commits | A B B A |
 | combined-edit | Edit benchmark on the same executable pair as combined-source | A B B A |
 | source-first-median, source-median | Earlier and default fixture runs of the original painter probe | Each value is the median of four timings per side in A B B A A B B A order |
 | take-assembly, movie-export | Uncompressed take frames and finished MP4 writes | Six and four pairs respectively, alternating order |
@@ -72,8 +84,8 @@ A denotes the original, B the revision. For window experiments each row is one m
 | decoder | Uninstrumented import | Six pairs, alternating order |
 | sample-processing | Motion and tile stages in the decoder | Four pairs, alternating order |
 
-For the last six table rows a numbered run is one measurement or batch. `Amed` and `Bmed` are the only aggregate records. The playback probe prints medians, so individual calls within those medians are unavailable. All other values are the original reported samples. The stage p50 is a per-frame statistic, separate from the total for a whole import. Times vary with scheduling. A trial checks a specific operation, and two optimizations in a row need a separate end-to-end comparison.
+For the last six rows a numbered run means one measurement or batch. Only `Amed` and `Bmed` combine runs. The playback test prints medians, so the individual calls that went into them aren't available. Everything else is an original sample. The stage p50 covers one frame. The whole import includes many more steps. Scheduling affects both, and to tell how two changes work together you'll need to time the whole job again.
 
-In the score run, strikes cycle through the four keys over three seconds. Each playback starts after 160 ms of settling and ends with a 95 ms wait. Both snapshots were instrumented in temporary source copies with a thread clock immediately inside the `Score.segments` getter and a deferred record before returning. The table counts calls and sums these intervals. Process CPU includes the playback, drawing, instrumentation and waits. The probe in the ruler PR measures just one construction of the bars in a separate loop.
+In the score test I cycled through four keys over three seconds. I waited 160 ms before playback and 95 ms after it. In temporary copies of both builds I put a thread timer at the start of `Score.segments` and recorded it just before returning. The table counts calls and adds up those times. Process CPU covers playback, drawing, instrumentation and waits. The ruler PR times a single construction of the bars in a separate loop.
 
-The Recording input was a 330-frame, 1152 × 758 excerpt of our own Keysplice window. The test did not use personal recordings. The actual capture is local. To test another clip, pass its path to the driver. For the main sparse and hold comparisons use the generated inputs above.
+For Recording I used 330 frames of Keysplice's own window at 1152 × 758. The capture stayed local. I used no personal recordings. Pass a local path to the driver to try another clip. Use the generated movies above for the main sparse and long-hold comparisons.

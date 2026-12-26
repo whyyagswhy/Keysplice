@@ -215,52 +215,94 @@ Clean clone f7cd31e built Release and passed 36/36 tests in 8.9 s of test time. 
 ## 05:48 · Reopen and final delivery audit
 Reopened the sample MP4 from macOS in the packaged app. Three fresh regions. Option-Right advanced from D on frame 0 to S on 29 to A on 61. Retimed it again, compared frame 51 in the real window and quit. [Receipt and screenshots](Documentation/Verification/README.md). No new app issue. README includes the outstanding physical checks. The only changes since the clean build are this documentation and evidence. The last build, test, package and launch with the receipt included are logged beside the local app in dist/VERIFY.txt so the commit being checked stays unchanged.
 
-## 06:07 · 10WH baseline and worktrees
-On 06d0f2a, measured loading, source image assembly, comparisons, memory retention and area queries. Timings and sizes in [the win hunt](10WH.md). Separate survey agents use the unchanged source and serialize timed work. A focused agent owns the motion branch. The next checks use actual Deck commands and a production window offline. The earlier review’s missing physical hardware is still unavailable. Final PRs will target main individually. No changes to the delivered app or remote CI.
+## 06:07 · Where Keysplice spent its time
 
-## 06:14 · Baseline coverage
-Found independent costs during repeated-frame import, playback and area editing. Separate implementations are underway on 10wh/holds, 10wh/playback and 10wh/motion. The first playback trial compared 480 source frames byte for byte and reused 465 images. Also measured a screen recording of this app, multiple 128-hit performances, three process launches and offline load and export under disruption. [Measurements and limits](10WH.md). No network or account operation warrants a change. The branch for the ruler is reserved for a separate trial. Next check baseline/candidate pairs in the running window and review memory bounds.
+I started on `06d0f2a` with [measurements of loading, image assembly, comparisons, memory and area lookups](10WH.md). The survey agents worked from unchanged source and took turns running the timers. One agent took the motion branch. I wanted to try Deck commands in a real window offline next. I still had the same hardware. Each proposed change would get its own PR against main. The delivered app and remote CI stayed untouched.
+
+## 06:14 · Three places we repeated work
+
+I found repeated work when importing still frames, playing them and moving a box. The first experiments went on `10wh/holds`, `10wh/playback` and `10wh/motion`. The first playback test matched all 480 frames byte for byte and reused 465 images.
+
+I measured a recording of Keysplice's window, several 128-hit takes and three launches. I interrupted loads and exports offline too. There was no network or account code to change. I set aside a branch for the ruler. I still needed paired runs in the window and a check on what stayed in memory. [Measurements and limits](10WH.md).
 
 ## 06:17 · PR 1
-[Reuse exact source images](https://github.com/whyyagswhy/Keysplice/pull/1) targets main at 071abb9 on 10wh/playback. 38 tests, 4,131 complete image buffers compared. A 480-frame source preparation pass measured 2,129 → 58 ms on the second run. Repeated comparisons improved on the demos. Continuous motion varied from 0.93× to 1.03×. One extra retained source image is the tradeoff. Updated [running rank](10WH.md). The private repository reports the PR open and mergeable with the requested first line and zero Actions runs. Next, measure the actual controllers and display cadence against the release side by side.
 
-## 06:26 · Playback and scheduling checks
-Ran two full A B B A comparisons of 06d0f2a and [#1](https://github.com/whyyagswhy/Keysplice/pull/1), one driving 96-command trials and another playing original clips through the actual window. Each full run drew 1,136 distinct expected frame positions across four clips. CPU savings on holds were 61.5%. Recording cost 10% more CPU in this pair, so a separate one-clip run is queued. The background-priority selection test matched checksums and reduced the large sparse drag step from 7.27 ms to 10.35 µs. Checked 153,600 rectangular sums against direct arithmetic with zero mismatches. The new ruler probe and a separate take-render worktree are active. Next finish the fresh Git archive comparison and recheck adverse input handling.
+I opened [#1](https://github.com/whyyagswhy/Keysplice/pull/1) against main from `10wh/playback` at `071abb9`. The branch passed 38 tests and matched 4,131 full image buffers. Preparing 480 source frames went from 2,129 to 58 ms on the second run. Repeated comparisons got faster on the demos. Forward playback with constant motion ranged from 0.93× to 1.03×. The painter holds one more source image.
+
+I updated the [ranking](10WH.md). The private repo showed the PR open and mergeable with the requested first line and zero Actions runs. I wanted to compare the controller and display in the two apps next.
+
+## 06:26 · Playback under load
+
+I ran `06d0f2a` and [#1](https://github.com/whyyagswhy/Keysplice/pull/1) in A, B, B, A order twice. One series sent 96 commands per trial. The other played four originals and drew all 1,136 expected positions per run. The holds took 61.5% less CPU. The window recording cost 10% more, so I queued a test of just that movie.
+
+At background priority the large drag on the sparse clip dropped from 7.27 ms to 10.35 µs. The checksums and all 153,600 direct rectangle sums matched. I started a ruler probe and set up a separate worktree for take rendering. I still needed fresh Git archives for comparison and another try with bad inputs.
 
 ## 06:27 · PR 2
-[Area editing](https://github.com/whyyagswhy/Keysplice/pull/2) is open at 304be4e. Six trials of 150 synchronous updates on each build measured 3,324.9 → 7.197 µs of main-thread CPU per large selection on the 480-frame square fixture. File Copy's largest suggestion took 69.68 → 3.99 µs. Full open times varied, with the sparse archive test slower by 67 ms. 40 tests passed on the branch. Both PRs display the [running rank](10WH.md). Tested a fresh copy of the window runner and two independent scalar comparisons. Next check translated Intel performance and input loss. Installed Rosetta already runs x86_64 tools. This does not establish results on an older Mac.
 
-## 06:31 · Fault reproduction
-The second local offline suite verified denial before each of four phases on the baseline. All three exports reimported with 116 frames, all three truncated reads failed and all three cancelled writes cleaned up. A synthetic file just above the size ceiling was rejected in 0.022 ms median. Regeneration reproduced both UI clips, 4K and dense inputs byte for byte. Random noise differs across generations, so reuse the same generated file across paired runs. The ruler's initial window test went from 252 segment preparations per 128-hit play to two with all 251 positions drawn. The repeated comparison, window-image check and integrated stress run are next.
+I opened [#2](https://github.com/whyyagswhy/Keysplice/pull/2) at `304be4e`. Each build ran six trials of 150 changes. Moving a large box on the 480-frame square clip went from 3,324.9 to 7.197 µs of main-thread CPU. File Copy's largest box went from 69.68 to 3.99 µs. Opening the sparse archive clip took 67 ms longer. The branch passed 40 tests.
 
-## 06:35 · Architecture and visual checks
-Repeated the 480-frame comparison with both archives compiled as Intel binaries and executed with Rosetta. 3,503.94 → 8.314 µs elapsed per update. All 153,600 sums matched again. Excluded translated CPU readings because the timing discrepancy was about 42×. The summary tool now reports elapsed time alongside native CPU and suppresses Intel CPU readings. Fixed-state window capture produced identical PNG bytes at all 15 checkpoints in four launches against fda15ac, including a 128-hit take. Inspected dense dark and minimum-size light windows side by side. All five candidate source and test patches applied cleanly to an isolated local integration checkout at 412a6e0. Next, full build, launch and integrated fault testing, plus review of the remaining branches.
+Both PRs linked the [ranking](10WH.md). I checked a fresh window runner and two independent calculations of the sums. I could try Intel binaries with the installed Rosetta runtime, but I still lacked an older Mac. I also wanted to see how reads handled a disappearing file.
 
-## 06:40 · Take and export comparisons
-The separate take probe at 3bc2adc reported 2,879 matching uncompressed images, 64 duration checks and 37 passing tests. Long holds took 226.9 → 9.27 ms to assemble. Median elapsed MP4 export for that clip moved only 2,178 → 2,060 ms, while a full-screen brightness change took 6,704 → 3,461 ms. Dense imagery and recording export time can regress. Repeating with separate instrumentation. Verified both current PRs against the private origin with exact headers, branch heads and ranks, main still at 06d0f2a and Actions disabled. Added replay timing for an end-to-end check of the five changes before the final verdict.
+## 06:31 · Cutting a read short
 
-## 06:46 · Integrated logic and input loss
-All 46 tests passed with the five production patches together. Compared patch fingerprints with the checkouts. All matched. Combined replay tests under process-only IP denial opened and exported three clips and reimported all 116 frames per output, failed on truncated files, rejected all three high-entropy inputs at the payload guard and preserved every cue under 520 ms of injected delays. Logged the potential 5.8% CPU regression on continuous moving footage in [measurements](10WH.md) and the discarded prototypes in [issues](ISSUES.md). The full offline UI round is exercising keyboard, panels, file handling and memory. The benchmark-only background run of the old ruler trapped before a result, so diagnostics are being added and that sample is excluded.
+The second offline run confirmed the network block before each of four phases on the baseline. All three exports reopened with 116 frames, all three truncated reads failed and all three cancelled writes cleaned up. Rejecting a file just over the limit took a median of 0.022 ms. I regenerated the two interface clips, 4K clip and dense input byte for byte. Noise varies, so I saved one copy for both sides of each pair.
 
-## 06:48 · UI pass and ruler timing
-The native offline integration round passed 519 checks. All 445 frame positions reached AppKit across three replays, with zero late display ticks. Physical footprint after five demo-switch pairs was 0.5 MiB below the first warmed pair. Verified weak-reference release and stopped display links. No build warnings or runtime errors in the audit log. Inspected the 128-hit and sparse film windows. The interleaved ruler comparison found 12.2% less process CPU at 128 hits and 2.6% more at four. Next finish constrained comparisons, inspect contact sheets, check the packaged integrated binary in a separate directory and update ranks. The private reporting branch has no workflows.
+At 128 hits the ruler prepared the bars twice instead of 252 times. All 251 positions drew. I put a repeat, a picture comparison and a combined stress test on the list.
 
-## 06:52 · Third PR and integrated playback
-Opened [#3](https://github.com/whyyagswhy/Keysplice/pull/3) at b1ada6c and refreshed all three PR rankings. Measured the encoder wait separately. Logged the moving recording's 570 byte-for-byte comparisons and the timing tradeoffs. The release build from 412a6e0 succeeded without warnings. The new take-mode driver measured all 986 expected positions per launch in A B B A order. CPU increased 5–9% for three moving inputs in this short run, so a longer comparison is underway. Next inspect the UI sheets, finish the ruler and import reviews and launch the separate preview.
+## 06:35 · Trying the Intel build
 
-The first preview harness command used an absolute path, which its safety check rejected, and an invalid grep pattern. Rechecked the three successful Xcode log markers directly. A byte-identical copy at the permitted relative path dist/10WH/Keysplice.app passed strict signature verification and all three launches and six demo switches. Median window 309 ms and playable 871 ms, measured separately from the original build.
+I compiled both archives for Intel and ran the 480-frame test under Rosetta. Elapsed time went from 3,503.94 to 8.314 µs per move. The 153,600 sums matched again. The CPU clock differed from elapsed by about 42×, so I left translated CPU readings out of the summary. It now shows elapsed time alongside native CPU.
 
-## 06:54 · Fourth PR and pixel comparisons
-Opened [#4](https://github.com/whyyagswhy/Keysplice/pull/4) at de0c444 and synchronized the ranked list in all four descriptions. The constrained rerun produced 68.3× at the hit limit and matched all checksums. Logged the unresolved first probe trap. Checked all eight UI contact sheets including the two frame sequences. Compared the original and integrated builds at 15 fixed checkpoints with identical PNG bytes. Next finish the 8-launch open and 12-launch replay comparisons, and verify the branch tips against the local release.
+I compared four launches against `fda15ac`. The PNGs at all 15 checkpoints matched byte for byte, including a 128-hit take. I looked at the crowded dark window beside the smallest light window. All five changes and their tests applied to a separate local checkout at `412a6e0`. I was ready to build it, launch it and try the same interrupted reads.
 
-## 06:55 · Five private reviews
-Opened [#5](https://github.com/whyyagswhy/Keysplice/pull/5) at 8be10ef. Its 38 tests and 16 movie digests passed. The 480-frame sparse decoder improved 2.44× and the separate open-to-ready run improved 2.10× across eight launches. All five private PRs now carry the same table and exact first line. Verified a local merge simulation of the five code patches in both orders without changing main. Next publish sanitized measurements, include the longer replay sample and verify every final commit and Actions status.
+## 06:40 · Waiting for the writer
 
-## 06:59 · Reproducible comparison
-All 48 retimed playbacks drew 11,832 of 11,832 positions. The 12-launch medians include every run. File Copy remained 4.3% higher in process CPU. Recorded the first four and extended outcomes. Packaged the signed local preview with its verification record under dist/10WH. Added the paired sample file, offline rank checker and a branch-free way to reproduce the five PR sources. The checker matched every entry of the risk and gain table to 1,664 measurement rows. The first attempt while the last window was playing correctly rejected the incomplete log. Next finish the source playback comparison from a clean assembly of the five published PRs and verify remote state.
+The take test at `3bc2adc` matched 2,879 uncompressed images and 64 durations. All 37 tests passed. Long holds took 226.9 ms to assemble before and 9.27 ms after. Writing the MP4 took 2,178 and 2,060 ms. For a full-screen brightness change the wait fell from 6,704 to 3,461 ms. Dense pictures and the window recording could take longer. I added separate timers to find out why.
 
-## 07:01 · Fresh five-tip comparison
-Reconstructed the published PR commits and confirmed exact source and test trees. All 4,544 positions appeared over 16 original plays. Process CPU during long holds went from 3,513 to 1,023 ms. Four additional processes repeated the editor checks and matched every checksum. A large area proposal used 3,573.3 → 5.135 µs CPU with all five changes, and 69.91 → 4.09 µs for the File Copy suggestion. Kept the isolated PR medians in the ranking. The 1,728-row data file reproduced all five ranks. Four negative checks rejected wrong position, missing PR, stale gain and stale timing. Next verify the complete remote results and signatures again.
+The two open PRs on the private repo had the right headings, commits and rankings. Main still pointed to `06d0f2a` and Actions was off. I added a timing check for replay with all five changes.
 
-## 07:02 · Performance delivery
-Verified the five open, mergeable PRs, exact 10WH headings, feature branch heads and synchronized ranking bodies through GitHub. Matched the report, CSV, checker and combination script against the remote Git object IDs. The repository is private, its original main is still 06d0f2a, Actions are disabled and there are zero runs. Verified both app signatures, checked all worktrees and matched all five source patches with the preview. No merge or publish step is pending. The remaining limits are hardware coverage, workload-dependent timing and one excluded ruler probe failure as described in [10WH.md](10WH.md).
+## 06:46 · All five together
+
+The five patches matched their worktrees and all 46 tests passed. With IP access blocked for the test processes I opened and exported three clips. Each reopened with all 116 frames. The reader rejected truncated files and all three high-entropy inputs hit the memory limit. All the cues survived 520 ms of extra delays.
+
+I recorded the possible 5.8% CPU cost on moving footage in the [measurements](10WH.md) and the early attempts in [issues](ISSUES.md). While the window tests checked the keyboard, panels, files and memory, the old ruler stopped before reporting a result in the background test. I left that sample out and added setup diagnostics.
+
+## 06:48 · A short take costs more
+
+The combined app passed 519 checks offline. All 445 positions reached AppKit over three replays with zero late display ticks. After five demo pairs, physical memory was 0.5 MiB below the first warm pair. The weak references cleared and the display links stopped. I found no compiler warnings or runtime errors in the log.
+
+I examined the 128-hit and sparse movie windows. With the new ruler, process CPU fell 12.2% at 128 hits and rose 2.6% at four. I still had the background comparisons, contact sheets, a separate packaged copy and the rankings to finish. The private report branch had no workflows.
+
+## 06:52 · PR 3 and a longer replay test
+
+I opened [#3](https://github.com/whyyagswhy/Keysplice/pull/3) at `b1ada6c` and updated the three rankings. I measured the wait for the encoder and logged the 570 byte comparisons and times for the moving recording. Release built at `412a6e0` without warnings. In A, B, B, A order every launch drew the expected 986 positions. Three moving clips used 5–9% more CPU in this short test. I started a longer run while I checked the images, ruler, import and separate preview.
+
+I gave the launcher an absolute path it refused and used an invalid grep pattern. I read the three Xcode success markers directly. A byte-identical copy at `dist/10WH/Keysplice.app` passed strict signature checks, three launches and six demo switches. Median time to the window was 309 ms. The keys were ready in 871 ms. I timed that separately from the original.
+
+## 06:54 · PR 4 and a pixel check
+
+I opened [#4](https://github.com/whyyagswhy/Keysplice/pull/4) at `de0c444` and updated all four PR descriptions. At the hit limit the background rerun measured 68.3× and every checksum matched. I still couldn't explain the first failure. I reviewed eight contact sheets, including both frame sequences. All 15 fixed PNGs matched between the original and combined builds. I still had 8 launches for Open, 12 for replay and a source comparison to check.
+
+## 06:55 · PR 5
+
+I opened [#5](https://github.com/whyyagswhy/Keysplice/pull/5) at `8be10ef`. Its 38 tests passed and 16 movie digests matched. The 480-frame sparse decode improved 2.44×. From Open to ready, the gain was 2.10× over eight launches. All five private PRs had the same table and first line. I tried the five code changes in both orders locally and left main alone. I still needed to publish the measurements, add the longer replay and verify the remote commits and Actions settings.
+
+## 06:59 · A ranking you can check
+
+All 48 take replays drew 11,832 of 11,832 expected positions. I kept all 12 launches in the medians. File Copy still used 4.3% more process CPU. I recorded both the first four launches and the longer run, then packaged the signed preview and its checks under `dist/10WH`.
+
+I added the paired data, a local rank checker and a way to reproduce the combined source without switching branches. The checker verified every gain and risk entry against 1,664 measurement rows. It also rejected an incomplete log while the last window was playing. I wanted one more run of the originals with the five published commits before checking GitHub.
+
+## 07:01 · Rebuilding from the five commits
+
+I reconstructed the five published changes and matched the source and test trees. All 4,544 positions appeared in 16 original playbacks. CPU time on long holds fell from 3,513 to 1,023 ms. Four more processes repeated the editor checks and matched every checksum. With all five changes, CPU per large move fell from 3,573.3 to 5.135 µs and File Copy's largest box went from 69.91 to 4.09 µs.
+
+I kept the individual PR medians in the ranking. The 1,728-row file reproduced all five ranks. The checker rejected a wrong position, missing PR, stale gain and stale time. I went back to GitHub and checked the signatures again.
+
+## 07:02 · The five PRs on GitHub
+
+All five PRs were open and mergeable with the requested 10WH headings, source commits and matching ranks. I compared the Git object IDs for the report, CSV, checker and combination script. At that point the repo was private, main was still `06d0f2a`, Actions was off and the run count was zero. I checked the two app signatures and every worktree. The five source patches matched the preview. I left them separate for review. [The report](10WH.md) covers the limited hardware, the variation between clips and the ruler run I had to exclude.
+
+## 08:49 · Editing the public report
+
+I rewrote the report and test guide after the repo went public. Each PR now has a separate documentation commit. The links to the measured revisions and the commit list in `combined.sh` still point to the code I tested. I compared the tables and commands, rebuilt the same source and test trees and checked the rankings against all 1,728 original rows. The checker rejected seven deliberately broken copies. The data, ranking and hardware limits stayed the same. The remaining step was to check the public links after the edits went up.

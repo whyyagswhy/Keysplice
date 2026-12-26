@@ -305,18 +305,18 @@ No new functional failure or visual defect warranting a change in this pass. The
 * The first attempt to record just the production window for a short local preview failed in CGS_REQUIRE_INIT inside the separate recorder. The target remained open. Initialized AppKit in the helper before constructing the ScreenCaptureKit stream. This recording code is outside the app.
 * The initialized helper recorded the selected window. The first remux preserved 874 variable-rate frames with distinct presentation times, but decoding to a fixed-time-base null sink warned of coincident timestamps. Made a constant 60 fps walkthrough using the source timestamps. Full decode completed without warnings. Inspected 24 evenly spaced frames. The file is 16 seconds, 1,728 × 1,136 pixels, one H.264 stream, no audio. This is a demonstration of the app and is separate from its own export.
 
-## 10WH follow-up on 06d0f2a
+## Performance checks against 06d0f2a
 
-The [measurement log](10WH.md) distinguishes controller time, drawing and whole-operation time. The performance fixes live on separate branches for review. The installed release and main remain unchanged.
+The [measurements](10WH.md) separate time in the controller, drawing and the entire operation. I put each fix on its own branch and kept the original release and main out of the experiment.
 
-| Observed problem | Action and check |
+| What went wrong | What I tried and how I checked it |
 | --- | --- |
-| The original was repeatedly unpacked during holds and comparisons. | Keep one additional image per painter. Verify full buffers, forward playback, backward seeks and skipped changes. Retained memory and continuously moving footage remain tradeoffs. |
-| Large area edits rescanned every covered cell on every frame. | Use exact cropped sums. Rejected the initial 32-bit index after it added about 15 MiB to a dense case. The 16-bit version matched direct arithmetic for 153,600 rectangles. |
-| The first import prototype scanned a whole image twice when only its bottom edge changed. | Compare contiguous tile rows and skip unchanged bands. The bottom-only microbenchmark had regressed from 75.1 to 88.3 ms for 64 samples with the whole-image comparison. In a second series the original took 58.4 ms and the selected band variant took 41.0 ms. |
-| Even a stationary set of timeline bars was rebuilt on each tick. | Separate moving views and trim a retrigger's previous bar directly. All 15 fixed-state window images matched across four launches, including a 128-hit take. |
-| Retimed playback copied unchanged areas even when every covered pixel came from the same immutable tiles. | Check only tiles touched by those boxes. Checked complete image bytes and output durations. Compression can dominate the full write. |
-| The first background runner used an empty Bash array under nounset. | Use an explicit command in both paths. Re-ran the comparisons and checked process completion and checksums. |
-| Under Rosetta the thread CPU clock disagreed with elapsed time by about 42×. | Excluded those counters, replayed the same archived binaries' logs through the corrected summary and checked the native results separately. |
-| The first low-priority ruler baseline trapped before returning metrics. | Excluded that attempt. The probe now prints setup failures. The constrained rerun completed with matching checksums at every hit count. The initial cause is unknown. |
-| The first release validation command used a bad grep pattern and an absolute path refused by the launch helper. | Inspected both success markers with a valid pattern, retained the project-relative guard and launched the packaged app three times with six successful demo switches. |
+| The original picture kept getting unpacked on long holds and repeated comparisons. | I kept one extra source image per painter and compared full buffers during forward play, backward seeks and jumps over changes. The tradeoffs are memory and a possible CPU cost on moving footage. |
+| Each edit rescanned every cell under the box on every frame. | A 32-bit index added about 15 MiB on a dense clip. I switched to 16-bit sums for just the changed rectangle. They matched direct sums for 153,600 rectangles. |
+| Early import code scanned the image twice when only its bottom edge changed. | With 64 samples the whole-image comparison slowed from 75.1 to 88.3 ms. I tried comparing bands of rows and skipping bands that matched. In the second series the original took 58.4 ms and the new version 41.0 ms. |
+| The playhead rebuilt the bars on every tick even when the bars stayed put. | I gave the moving parts separate views. A new tap now trims just the previous bar on that key. All 15 window captures matched across four launches, including a 128-hit take. |
+| The painter copied unchanged areas as the take played. | I checked just the tiles touching each box. The image bytes and output durations matched. The encoder can still account for most of the wait. |
+| The first background script tried to use an empty Bash array with nounset on. | I used an explicit command in each path, repeated the comparisons and checked the exit status and checksums. |
+| Under Rosetta, the thread CPU reading disagreed with elapsed time by about 42×. | I left the translated counters out, ran the original binary logs through the revised summary and checked native results separately. |
+| The first low-priority ruler test stopped before reporting a time. | I excluded that run and added messages for setup failures. On the rerun, checksums matched for every hit count. I still don't know why the first attempt stopped. |
+| I passed the launcher an absolute path and used an invalid grep pattern when checking the release. | I kept the relative path check, read both success markers with the corrected pattern and launched the packaged app three times. All six demo switches worked. |

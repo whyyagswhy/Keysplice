@@ -1,5 +1,5 @@
 #!/bin/bash
-# Build trusted local commits and drive identical operations in two temporary app bundles.
+# Build two trusted commits in temporary folders and run the same tests on each.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 source script/env.sh
@@ -13,13 +13,13 @@ task=$3
 shift 3
 case "$task" in
     edit|paint|source|take|load|idle|swaps|snapshots) ;;
-    *) echo "Unknown operation $task" >&2; exit 2 ;;
+    *) echo "Unknown test $task. Run the script without arguments to see the test names." >&2; exit 2 ;;
 esac
 if (( $# == 0 )); then set -- Keysplice/Resources/{Delivery,Kinetic}.mp4; fi
 movies=""
 for path in "$@"; do
     if [[ ! -f "$path" || "$path" == *"|"* ]]; then
-        echo "Expected a local file without a vertical bar in its path" >&2
+        echo "Pass a local movie file. Its path can't contain a vertical bar (|)." >&2
         exit 2
     fi
     movies="${movies:+$movies|}$path"
