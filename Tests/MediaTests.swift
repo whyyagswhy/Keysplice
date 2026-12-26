@@ -53,8 +53,10 @@ import XCTest
         XCTAssertEqual(study.suggestions.map(\.first), [14])
         XCTAssertEqual(study.suggestions.map(\.last), [34])
         XCTAssertTrue(study.frames[0].tiles[0] === study.frames[14].tiles[0])
-        XCTAssertEqual(study.field.changes.count, study.frames.count)
-        XCTAssertTrue(study.field.changes[17].allSatisfy { $0 == 0 })
+        let full = PixelBox(x: 0, y: 0, width: study.size.width, height: study.size.height)
+        let motion = try XCTUnwrap(study.field.movement(in: full))
+        XCTAssertEqual(motion.energy.count, study.frames.count)
+        XCTAssertEqual(motion.energy[17], 0)
     }
 
     func testFourKScalingAndSourceBounds() async throws {

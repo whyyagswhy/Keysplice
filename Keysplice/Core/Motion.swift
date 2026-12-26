@@ -29,7 +29,7 @@ struct MotionField: Sendable {
     let columns: Int
     let rows: Int
     private var previous: [UInt8] = []
-    private(set) var changes: [[UInt16]] = []
+    private var changes: [MotionGrid?] = []
     private var peaks: [UInt16]
 
     init(size: PixelSize) {
@@ -54,8 +54,10 @@ struct MotionField: Sendable {
             return vImageScale_ARGB8888(&source, &reduced, nil, vImage_Flags(kvImageDoNotTile))
         }
         guard result == kvImageNoError else { throw ClipError.unreadable }
-        var delta = [UInt16](repeating: 0, count: columns * rows)
-        if !previous.isEmpty {
+        if previous.isEmpty {
+            changes.append(nil)
+        } else {
+            var delta = [UInt16](repeating: 0, count: columns * rows)
             for y in 0..<h {
                 let start = y / 3 * columns
                 for x in 0..<w {
@@ -69,14 +71,13 @@ struct MotionField: Sendable {
                     }
                 }
             }
-            for i in delta.indices { peaks[i] = max(peaks[i], delta[i]) }
+            changes.append(MotionGrid(delta, columns: columns, peaks: &peaks))
         }
         previous = current
-        changes.append(delta)
     }
 
     mutating func repeatPrevious() {
-        changes.append([UInt16](repeating: 0, count: columns * rows))
+        changes.append(nil)
     }
 
     private struct Group {
@@ -149,16 +150,7 @@ struct MotionField: Sendable {
         let x1 = (box.right * columns + size.width - 1) / size.width
         let y0 = box.y * rows / size.height
         let y1 = (box.bottom * rows + size.height - 1) / size.height
-        let series = changes.map { frame -> Int in
-            var total = 0
-            for y in y0..<y1 {
-                let start = y * columns
-                for x in x0..<x1 {
-                    total += Int(frame[start + x])
-                }
-            }
-            return total
-        }
+        let series = changes.map { $0?.sum(x0: x0, y0: y0, x1: x1, y1: y1) ?? 0 }
         guard let peak = series.max(), peak >= 55 else { return nil }
         // Ignore isolated encoding noise but retain tails below the main attack.
         let floor = max(28, min(peak / 65, (x1 - x0) * (y1 - y0) * 2))
@@ -168,5 +160,101 @@ struct MotionField: Sendable {
         return Movement(
             box: box, first: max(0, onset - 1), last: min(series.count - 1, release + 1),
             energy: series.map { (Float($0) / Float(peak)).squareRoot() })
+    }
+}
+
+/// A summed-area table over the nonzero part of one frame. Empty frames need only a nil slot.
+/// Totals are exact. The table uses the same 16 bits per cell as the original motion grid.
+struct MotionGrid: Sendable {
+    private let left: Int
+    private let top: Int
+    private let right: Int
+    private let bottom: Int
+    private let total: Int
+    private let sums: [UInt16]
+    private let bandWidth: Int
+    private let bandHeight: Int
+
+    init?(_ cells: [UInt16], columns: Int, peaks: inout [UInt16]) {
+        var minX = columns
+        var minY = cells.count / columns
+        var maxX = 0
+        var maxY = 0
+        var peak = 0
+        var energy = 0
+        // Even faint changes below the suggestion threshold contribute to a manual selection.
+        for i in cells.indices where cells[i] != 0 {
+            peaks[i] = max(peaks[i], cells[i])
+            peak = max(peak, Int(cells[i]))
+            energy += Int(cells[i])
+            let x = i % columns
+            let y = i / columns
+            minX = min(minX, x)
+            minY = min(minY, y)
+            maxX = max(maxX, x + 1)
+            maxY = y + 1
+        }
+        guard peak > 0 else { return nil }
+        left = minX
+        top = minY
+        right = maxX
+        bottom = maxY
+        total = energy
+
+        // Prefixes may wrap modulo 65,536. A four-corner difference gives the exact
+        // result whenever the queried sum fits in UInt16, even across a wrap.
+        let stride = maxX - minX
+        var table = [UInt16](repeating: 0, count: stride * (maxY - minY))
+        var largestRow = 0
+        for y in minY..<maxY {
+            var row = 0
+            let start = (y - minY) * stride
+            for x in minX..<maxX {
+                row += Int(cells[y * columns + x])
+                let i = start + x - minX
+                let above = y == minY ? 0 : table[i - stride]
+                table[i] = UInt16(truncatingIfNeeded: row) &+ above
+            }
+            largestRow = max(largestRow, row)
+        }
+        sums = table
+
+        // Use whole rows when possible. If a single row could overflow, split that
+        // row into shorter pieces whose size times the largest cell is at most 65,535.
+        let limit = Int(UInt16.max)
+        bandWidth = largestRow > limit ? limit / peak : maxX - minX
+        bandHeight = energy <= limit ? maxY - minY : max(1, limit / largestRow)
+    }
+
+    func sum(x0: Int, y0: Int, x1: Int, y1: Int) -> Int {
+        if x0 <= left, x1 >= right, y0 <= top, y1 >= bottom { return total }
+        let xStart = max(x0, left) - left
+        let xEnd = min(x1, right) - left
+        let yStart = max(y0, top) - top
+        let yEnd = min(y1, bottom) - top
+        guard xStart < xEnd, yStart < yEnd else { return 0 }
+        // Keep the zero border implicit so even a full-screen change uses at most
+        // columns × rows elements. Coordinates describe half-open cell ranges.
+        let stride = right - left
+        func prefix(_ x: Int, _ y: Int) -> UInt16 {
+            guard x > 0, y > 0 else { return 0 }
+            return sums[(y - 1) * stride + x - 1]
+        }
+
+        var result = 0
+        var y = yStart
+        while y < yEnd {
+            let nextY = min(y + bandHeight, yEnd)
+            var x = xStart
+            while x < xEnd {
+                let nextX = min(x + bandWidth, xEnd)
+                let lower = prefix(nextX, nextY) &- prefix(x, nextY)
+                let upper = prefix(nextX, y) &- prefix(x, y)
+                result += Int(lower &- upper)
+                x = nextX
+            }
+            y = nextY
+        }
+        return result
     }
 }
