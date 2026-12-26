@@ -1,0 +1,101 @@
+import SwiftUI
+
+/// The lanes are a time ruler, with one row per area. The trackpad can scrub
+/// across all movements without hitting any of the performance keys.
+struct Score: View {
+    let deck: Deck
+    let palette: Finish
+    @FocusState private var focused: Bool
+
+    private var segments: [(Int, Int, Int)] {
+        if deck.channel == .source {
+            return deck.areas.enumerated().map { ($0.offset, $0.element.first, $0.element.last + 1) }
+        }
+        return deck.take.hits.map { hit in
+            let end = min(hit.frame + deck.areas[hit.area].length,
+                          deck.take.hits.first { $0.area == hit.area && $0.frame > hit.frame }?.frame ?? Int.max)
+            return (hit.area, hit.frame, end)
+        }
+    }
+
+    var body: some View {
+        if let clip = deck.clip {
+            HStack(spacing: 21) {
+                ViewThatFits(in: .horizontal) {
+                    Text("\(clip.size.label)  /  \(clip.rate) FPS")
+                    Text("\(clip.rate) FPS")
+                }
+                .font(.system(size: 12, weight: .medium, design: .monospaced))
+                .foregroundStyle(palette.muted)
+                .lineLimit(1)
+                .fixedSize()
+                let total = max(1, deck.total)
+                let frame = deck.head.frame
+                let bars = segments
+                GeometryReader { proxy in
+                    Canvas { ctx, size in
+                        let width = max(1, size.width - 8)
+                        let tick = width / CGFloat(total)
+                        let guide = palette.ink.opacity(palette.dark ? 0.18 : 0.13)
+                        let lane = max(1, min(6.0, (size.height - 12) / CGFloat(max(1, deck.areas.count))))
+                        let top = (size.height - lane * CGFloat(deck.areas.count)) / 2
+                        for row in deck.areas.indices {
+                            let y = top + lane * (CGFloat(row) + 0.5)
+                            ctx.fill(Path(CGRect(x: 4, y: round(y), width: width, height: 1)), with: .color(guide))
+                        }
+                        for i in 0...20 {
+                            let x = CGFloat(i) * width / 20 + 4
+                            ctx.fill(Path(CGRect(x: x, y: 0, width: 1, height: i % 5 == 0 ? 5 : 2)),
+                                     with: .color(palette.muted.opacity(0.55)))
+                        }
+                        for (k, start, end) in bars {
+                            let x = 4 + tick * CGFloat(start)
+                            let y = top + lane * CGFloat(k) + 1
+                            let rect = CGRect(x: x, y: y, width: max(2, tick * CGFloat(end-start)), height: lane-1.5)
+                            ctx.fill(Path(roundedRect: rect, cornerRadius: 1.5), with: .color(Finish.accents[k]))
+                            ctx.stroke(Path(roundedRect: rect, cornerRadius: 1.5), with: .color(.black.opacity(0.15)), lineWidth: 0.5)
+                            ctx.fill(Path(CGRect(x: x, y: y, width: 1, height: rect.height)), with: .color(palette.ink))
+                        }
+                        let x = 4 + width * CGFloat(frame) / CGFloat(max(1, total-1))
+                        var needle = Path()
+                        needle.move(to: CGPoint(x: x-4, y: 0))
+                        needle.addLine(to: CGPoint(x: x+4, y: 0))
+                        needle.addLine(to: CGPoint(x: x, y: 5))
+                        needle.closeSubpath()
+                        needle.addRect(CGRect(x: x-0.75, y: 3, width: 1.5, height: size.height-3))
+                        ctx.fill(needle, with: .color(palette.ink))
+                    }
+                    .contentShape(Rectangle())
+                    .gesture(DragGesture(minimumDistance: 0).onChanged { value in
+                        guard deck.activity != .live else { return }
+                        let frac = max(0, min(1, (value.location.x - 4) / max(1, proxy.size.width-8)))
+                        deck.seek(Int((frac * Double(total-1)).rounded()))
+                    })
+                }
+                .frame(height: 36)
+                .focusable((deck.ready || deck.editor != nil) && deck.activity != .live)
+                .focused($focused)
+                .overlay(RoundedRectangle(cornerRadius: 5).inset(by: -2).stroke(focused ? Color.accentColor : .clear))
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel(deck.channel == .source ? "Original playhead" : "Take playhead")
+                .accessibilityValue("Frame \(frame+1) of \(total)")
+                .accessibilityAdjustableAction { direction in
+                    deck.seek(frame + (direction == .increment ? 1 : -1))
+                }
+                .help("Drag to scrub. Use ← or → to step one frame.")
+                HStack(spacing: 8) {
+                    Text(timeLabel(frame, rate: deck.rate))
+                        .font(.system(size: 16, weight: .semibold, design: .monospaced))
+                    Text("/  " + timeLabel(total, rate: deck.rate))
+                        .font(.system(size: 12, weight: .medium, design: .monospaced))
+                        .foregroundStyle(palette.muted)
+                }
+                .fixedSize()
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel("Elapsed and total time")
+            }
+            .disabled(!deck.ready && deck.editor == nil)
+            .padding(.horizontal, 8)
+        }
+    }
+}

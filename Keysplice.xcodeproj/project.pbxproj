@@ -8,34 +8,52 @@
 
 /* Begin PBXBuildFile section */
 		04EEBF696CA9ADEEDB0682A6 /* Deck.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAFB6574B0F53EA925458E3C /* Deck.swift */; };
+		268890CCF8926C818462094D /* AreaDraft.swift in Sources */ = {isa = PBXBuildFile; fileRef = BEF20EA9F2D6C977B553960C /* AreaDraft.swift */; };
 		2D28264C3121B5F6735C791E /* Take.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B277A97D2D6EAC79CF3CD9E /* Take.swift */; };
+		7367C35E6C1DE72A60E30537 /* Score.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4E34C5FDB09CE68D347087DB /* Score.swift */; };
 		745E0BEFC4D309E800D781AC /* Keys.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5B747945573ADC40FAB5859 /* Keys.swift */; };
 		7C8843BCF017D74CF9915D90 /* Stage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41F9480441AEEDAF27F733CD /* Stage.swift */; };
+		7D45714770E4CBA228150549 /* Panel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CCFD00046C79747E66995E3 /* Panel.swift */; };
 		7F4B9DEB2A46A69A5BB23BDA /* Console.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11FA0FA9257C44C096EBA3C9 /* Console.swift */; };
+		86E456482DA7A47F1AD35606 /* DropHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5DADC623E9096DE4912B1C1 /* DropHost.swift */; };
+		967EDC235834A97558A9ECA0 /* Header.swift in Sources */ = {isa = PBXBuildFile; fileRef = BF0E028A1C1D46004DC2F476 /* Header.swift */; };
+		A93F958F4201B22C9600ECAD /* AreaEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = C750E07C1B7C4C7032215685 /* AreaEditor.swift */; };
 		B0230F61C6F2D5CA08151C3F /* Motion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F26232A5437C7CBD3F749C7 /* Motion.swift */; };
 		B1D8A4D17232FECDD2982819 /* Painter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56A1201A5F63814220804E60 /* Painter.swift */; };
 		B4847399B81DEBA1229E8847 /* Frames.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F8C9F354F22003A84EB2398 /* Frames.swift */; };
+		B7277F84AB6A5B4D2775ED82 /* Export.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C4A6E73966BEDD6BB111A19 /* Export.swift */; };
 		B95E7049CB9AA38FA4018CAD /* Style.swift in Sources */ = {isa = PBXBuildFile; fileRef = 576BE29DFFA4F88C16020754 /* Style.swift */; };
 		CDDF4B9B379A4CBDD97C87D3 /* Audit.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5D0615D24CBB58E722979D7 /* Audit.swift */; };
+		D73BF0908C0AF7B450AC7CC2 /* Commands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100B3E737E4DFC78C5C9A900 /* Commands.swift */; };
 		DAA12B96EE04C980C144B7B9 /* KeyspliceApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D87BF9B9BB9D08C634D791C9 /* KeyspliceApp.swift */; };
 		E1DC0BEA46C96F50D00274E0 /* AppIntents.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2F0B1FCD4BB4A5E554655C0 /* AppIntents.framework */; };
+		EA685D9EF4A5FCC61BE31C19 /* Documents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D7754F370187386174ACF29 /* Documents.swift */; };
 		F7A4EF47BE6710540B7A902A /* Kinetic.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = EDA97BB131E12D5673155111 /* Kinetic.mp4 */; };
 		F7FD1E10E3812CCC25A19E8D /* Geometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AAEA991017D7D4637934D15 /* Geometry.swift */; };
 		F9C77EBAEC0FA2C3A754744E /* Decoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 374B68FC02ED47733ADAE263 /* Decoder.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		0CCFD00046C79747E66995E3 /* Panel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Panel.swift; sourceTree = "<group>"; };
+		0D7754F370187386174ACF29 /* Documents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Documents.swift; sourceTree = "<group>"; };
+		100B3E737E4DFC78C5C9A900 /* Commands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Commands.swift; sourceTree = "<group>"; };
 		11FA0FA9257C44C096EBA3C9 /* Console.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Console.swift; sourceTree = "<group>"; };
 		1AAEA991017D7D4637934D15 /* Geometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Geometry.swift; sourceTree = "<group>"; };
 		374B68FC02ED47733ADAE263 /* Decoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Decoder.swift; sourceTree = "<group>"; };
 		41F9480441AEEDAF27F733CD /* Stage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stage.swift; sourceTree = "<group>"; };
 		4B277A97D2D6EAC79CF3CD9E /* Take.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Take.swift; sourceTree = "<group>"; };
+		4E34C5FDB09CE68D347087DB /* Score.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Score.swift; sourceTree = "<group>"; };
 		4F26232A5437C7CBD3F749C7 /* Motion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Motion.swift; sourceTree = "<group>"; };
 		4F8C9F354F22003A84EB2398 /* Frames.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Frames.swift; sourceTree = "<group>"; };
 		56A1201A5F63814220804E60 /* Painter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Painter.swift; sourceTree = "<group>"; };
 		576BE29DFFA4F88C16020754 /* Style.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Style.swift; sourceTree = "<group>"; };
+		9C4A6E73966BEDD6BB111A19 /* Export.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Export.swift; sourceTree = "<group>"; };
 		A2F0B1FCD4BB4A5E554655C0 /* AppIntents.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppIntents.framework; path = System/Library/Frameworks/AppIntents.framework; sourceTree = SDKROOT; };
 		B5B747945573ADC40FAB5859 /* Keys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keys.swift; sourceTree = "<group>"; };
+		B5DADC623E9096DE4912B1C1 /* DropHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DropHost.swift; sourceTree = "<group>"; };
+		BEF20EA9F2D6C977B553960C /* AreaDraft.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AreaDraft.swift; sourceTree = "<group>"; };
+		BF0E028A1C1D46004DC2F476 /* Header.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Header.swift; sourceTree = "<group>"; };
+		C750E07C1B7C4C7032215685 /* AreaEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AreaEditor.swift; sourceTree = "<group>"; };
 		D87BF9B9BB9D08C634D791C9 /* KeyspliceApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyspliceApp.swift; sourceTree = "<group>"; };
 		EDA97BB131E12D5673155111 /* Kinetic.mp4 */ = {isa = PBXFileReference; path = Kinetic.mp4; sourceTree = "<group>"; };
 		F5D0615D24CBB58E722979D7 /* Audit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Audit.swift; sourceTree = "<group>"; };
@@ -59,7 +77,10 @@
 			isa = PBXGroup;
 			children = (
 				F5D0615D24CBB58E722979D7 /* Audit.swift */,
+				100B3E737E4DFC78C5C9A900 /* Commands.swift */,
 				FAFB6574B0F53EA925458E3C /* Deck.swift */,
+				0D7754F370187386174ACF29 /* Documents.swift */,
+				B5DADC623E9096DE4912B1C1 /* DropHost.swift */,
 				D87BF9B9BB9D08C634D791C9 /* KeyspliceApp.swift */,
 			);
 			path = App;
@@ -84,6 +105,7 @@
 		45826567B2B75FAF24CAB0E8 /* Core */ = {
 			isa = PBXGroup;
 			children = (
+				BEF20EA9F2D6C977B553960C /* AreaDraft.swift */,
 				1AAEA991017D7D4637934D15 /* Geometry.swift */,
 				4F26232A5437C7CBD3F749C7 /* Motion.swift */,
 				4B277A97D2D6EAC79CF3CD9E /* Take.swift */,
@@ -103,6 +125,7 @@
 			isa = PBXGroup;
 			children = (
 				374B68FC02ED47733ADAE263 /* Decoder.swift */,
+				9C4A6E73966BEDD6BB111A19 /* Export.swift */,
 				4F8C9F354F22003A84EB2398 /* Frames.swift */,
 				56A1201A5F63814220804E60 /* Painter.swift */,
 			);
@@ -112,8 +135,12 @@
 		96E83618729BCA62A98522C5 /* UI */ = {
 			isa = PBXGroup;
 			children = (
+				C750E07C1B7C4C7032215685 /* AreaEditor.swift */,
 				11FA0FA9257C44C096EBA3C9 /* Console.swift */,
+				BF0E028A1C1D46004DC2F476 /* Header.swift */,
 				B5B747945573ADC40FAB5859 /* Keys.swift */,
+				0CCFD00046C79747E66995E3 /* Panel.swift */,
+				4E34C5FDB09CE68D347087DB /* Score.swift */,
 				41F9480441AEEDAF27F733CD /* Stage.swift */,
 				576BE29DFFA4F88C16020754 /* Style.swift */,
 			);
@@ -213,16 +240,25 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				268890CCF8926C818462094D /* AreaDraft.swift in Sources */,
+				A93F958F4201B22C9600ECAD /* AreaEditor.swift in Sources */,
 				CDDF4B9B379A4CBDD97C87D3 /* Audit.swift in Sources */,
+				D73BF0908C0AF7B450AC7CC2 /* Commands.swift in Sources */,
 				7F4B9DEB2A46A69A5BB23BDA /* Console.swift in Sources */,
 				04EEBF696CA9ADEEDB0682A6 /* Deck.swift in Sources */,
 				F9C77EBAEC0FA2C3A754744E /* Decoder.swift in Sources */,
+				EA685D9EF4A5FCC61BE31C19 /* Documents.swift in Sources */,
+				86E456482DA7A47F1AD35606 /* DropHost.swift in Sources */,
+				B7277F84AB6A5B4D2775ED82 /* Export.swift in Sources */,
 				B4847399B81DEBA1229E8847 /* Frames.swift in Sources */,
 				F7FD1E10E3812CCC25A19E8D /* Geometry.swift in Sources */,
+				967EDC235834A97558A9ECA0 /* Header.swift in Sources */,
 				745E0BEFC4D309E800D781AC /* Keys.swift in Sources */,
 				DAA12B96EE04C980C144B7B9 /* KeyspliceApp.swift in Sources */,
 				B0230F61C6F2D5CA08151C3F /* Motion.swift in Sources */,
 				B1D8A4D17232FECDD2982819 /* Painter.swift in Sources */,
+				7D45714770E4CBA228150549 /* Panel.swift in Sources */,
+				7367C35E6C1DE72A60E30537 /* Score.swift in Sources */,
 				7C8843BCF017D74CF9915D90 /* Stage.swift in Sources */,
 				B95E7049CB9AA38FA4018CAD /* Style.swift in Sources */,
 				2D28264C3121B5F6735C791E /* Take.swift in Sources */,

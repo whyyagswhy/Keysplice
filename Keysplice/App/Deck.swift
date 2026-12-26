@@ -21,7 +21,28 @@ import Observation
     private(set) var progress = 0.0
     private(set) var liveTake = Take()
     private(set) var pressed: Set<Int> = []
+    var editor: AreaDraft?
+    @ObservationIgnored private var priorPosition: (Channel, Int)?
     var problem: String?
+    var problemTitle = "Couldn’t open clip"
+    var exporting = false
+    var exportProgress = 0.0
+    var pending: Request?
+    var exported: Arrangement?
+    var showGuide = false
+    var banner: String?
+    var quitting = false
+    var draggedOver = false
+    @ObservationIgnored weak var window: NSWindow?
+    @ObservationIgnored var exportNumber = 0
+    @ObservationIgnored var exportTask: Task<Void, Never>?
+    @ObservationIgnored var messageTask: Task<Void, Never>?
+    #if KEYSPLICE_AUDIT
+    var auditDirectory: URL?
+    var targetPasteboard = NSPasteboard.withUniqueName()
+    #else
+    var targetPasteboard: NSPasteboard { .general }
+    #endif
     var hover: Int?
     var showGuides = true
     let head = Playhead()
@@ -33,13 +54,13 @@ import Observation
     @ObservationIgnored private var loadNumber: Int = 0
     @ObservationIgnored private var loadTask: Task<Void, Never>?
     @ObservationIgnored private var deadline: Task<Void, Never>?
-    @ObservationIgnored private var sleeper: Task<Void, Never>?
 
     var rate: Int { clip?.rate ?? 60 }
     var areas: [Movement] { history.value.areas }
     var take: Take { activity == .live ? liveTake : history.value.take }
     var state: Arrangement { Arrangement(areas: areas, take: take) }
-    var ready: Bool { clip != nil && !loading && problem == nil }
+    var available: Bool { !loading && !exporting && problem == nil && pending == nil && !showGuide && editor == nil }
+    var ready: Bool { clip != nil && available }
     var hasTake: Bool { !take.isEmpty }
     var total: Int {
         channel == .source ? clip?.frames.count ?? 0 : take.end(areas, rate: rate)
@@ -50,13 +71,15 @@ import Observation
             problem = ClipError.missingExample.localizedDescription
             return
         }
-        open(url)
+        request(.load(url))
     }
 
     func open(_ url: URL) {
         stop()
         cancelOpen()
         problem = nil
+        problemTitle = "Couldn’t open clip"
+        banner = nil
         hover = nil
         loading = true
         progress = 0
@@ -97,6 +120,7 @@ import Observation
         guard number == loadNumber else { return }
         cancelOpen()
         clip = movie
+        exported = nil
         history = History(areas: movie.suggestions)
         channel = .source
         head.frame = 0
@@ -113,6 +137,7 @@ import Observation
         cancelOpen()
         stop()
         clip = nil
+        exported = nil
         history = History(areas: [])
         problem = nil
         channel = .source
@@ -122,6 +147,7 @@ import Observation
 
     func strike(_ key: Int, at time: Double = ProcessInfo.processInfo.systemUptime, fromKeyboard: Bool = false) {
         guard ready, areas.indices.contains(key) else { return }
+        banner = nil
         if activity == .live { advance(time) }
         if activity != .live || liveTake.hits.count == Take.maxCount {
             stop()
@@ -217,7 +243,7 @@ import Observation
     }
 
     func seek(_ frame: Int) {
-        guard ready else { return }
+        guard ready || editor != nil else { return }
         if activity != .idle { stop() }
         head.frame = min(max(0, frame), max(0, total - 1))
         output?.displayFrame()
@@ -243,5 +269,59 @@ import Observation
         history.redo()
         channel = hasTake ? .take : .source
         seek(0)
+    }
+}
+
+extension Deck {
+    func beginEditing() {
+        guard let clip, ready else { return }
+        stop()
+        hover = nil
+        priorPosition = (channel, head.frame)
+        editor = AreaDraft(size: clip.size, boxes: areas.map(\.box))
+        if channel == .take { head.frame = 0 }
+        channel = .source
+        output?.displayFrame()
+    }
+
+    func clearAreas() {
+        guard let clip, editor != nil else { return }
+        editor = AreaDraft(size: clip.size, boxes: [])
+    }
+
+    func autoAreas() {
+        guard let clip, editor != nil else { return }
+        editor = AreaDraft(size: clip.size, boxes: clip.suggestions.map(\.box))
+        if clip.suggestions.isEmpty { editor?.message = "No distinct motion found. Draw an area around a moving detail." }
+    }
+
+    var editorDescription: String {
+        guard let draft = editor, let box = draft.selectedBox, let i = draft.selected else { return "No area selected" }
+        return "\(Keys.names[i])   x \(box.x)   y \(box.y)    \(box.width) × \(box.height) px"
+    }
+
+    func endEditing(apply: Bool) {
+        guard let clip, let draft = editor else { return }
+        if apply && draft.boxes != areas.map(\.box) {
+            guard !draft.boxes.isEmpty else { return }
+            var changes: [Movement] = []
+            for (i, box) in draft.boxes.enumerated() {
+                guard let movement = clip.field.movement(in: box) else {
+                    editor?.selected = i
+                    editor?.message = "No motion in \(Keys.names[i]). Expand that area or remove it."
+                    return
+                }
+                changes.append(movement)
+            }
+            history.replace(Arrangement(areas: changes))
+            channel = .source
+            head.frame = 0
+        } else if let priorPosition {
+            channel = priorPosition.0
+            head.frame = priorPosition.1
+        }
+        priorPosition = nil
+        editor = nil
+        output?.displayFrame()
     }
 }

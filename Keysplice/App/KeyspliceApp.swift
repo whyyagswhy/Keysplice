@@ -19,6 +19,7 @@ final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
         window = InstrumentWindow(contentRect: frame, styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
                                   backing: .buffered, defer: false)
         window.deck = deck
+        deck.window = window
         window.title = "Keysplice"
         window.titleVisibility = .hidden
         window.titlebarAppearsTransparent = true
@@ -32,11 +33,16 @@ final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
         window.collectionBehavior = [.fullScreenPrimary]
         window.minSize = NSSize(width: 730, height: 526)
         window.isRestorable = false
-        let host = NSHostingView(rootView: Console(deck: deck))
+        let host = DropHost(rootView: Console(deck: deck))
         host.sizingOptions = []
         window.contentView = host
         window.delegate = self
         window.center()
+        installCommands()
+        NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(willSleep),
+            name: NSWorkspace.willSleepNotification, object: nil)
+        NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(didWake),
+            name: NSWorkspace.didWakeNotification, object: nil)
         deck.openDemo()
         #if KEYSPLICE_AUDIT
         if let base = CommandLine.arguments.firstIndex(of: "--audit"), CommandLine.arguments.indices.contains(base+1) {
@@ -49,33 +55,46 @@ final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
         NSApp.activate()
     }
 
+    @objc func willSleep() { deck.stop() }
+    @objc func didWake() { deck.releaseAll(); deck.output?.displayFrame() }
+
+    func windowShouldClose(_ sender: NSWindow) -> Bool {
+        if deck.exporting { return false }
+        if deck.editor != nil { deck.endEditing(apply: false); return false }
+        if deck.hasUnsavedTake {
+            deck.problem = nil
+            deck.request(.quit)
+            return false
+        }
+        return true
+    }
+
+    func applicationShouldTerminate(_ sender: NSApplication) -> NSApplication.TerminateReply {
+        if deck.quitting { return .terminateNow }
+        if deck.exporting { return .terminateCancel }
+        if deck.hasUnsavedTake {
+            if deck.editor != nil { deck.endEditing(apply: false) }
+            deck.problem = nil
+            deck.request(.quit)
+            window.makeKeyAndOrderFront(nil)
+            return .terminateCancel
+        }
+        return .terminateNow
+    }
+
+    func applicationWillResignActive(_ notification: Notification) { deck.releaseAll() }
+    func applicationDidHide(_ notification: Notification) { deck.stop() }
     func windowDidResignKey(_ notification: Notification) { deck.releaseAll() }
     func windowWillMiniaturize(_ notification: Notification) { deck.stop() }
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
-    func applicationWillTerminate(_ notification: Notification) { deck.cancelOpen(); deck.stop() }
+    func applicationWillTerminate(_ notification: Notification) { deck.cancelOpen(); deck.cancelExport(); deck.stop() }
 }
 
 final class InstrumentWindow: NSWindow {
     weak var deck: Deck?
 
     override func sendEvent(_ event: NSEvent) {
-        if let deck, attachedSheet == nil, event.type == .keyDown || event.type == .keyUp,
-           event.modifierFlags.intersection([.command, .option, .control]).isEmpty,
-           let name = event.charactersIgnoringModifiers?.uppercased() {
-            if let key = Keys.names.firstIndex(of: name) {
-                if event.type == .keyUp { deck.keyUp(key) }
-                else if !event.isARepeat { deck.strike(key, at: event.timestamp, fromKeyboard: true) }
-                return
-            }
-            if event.type == .keyDown && !event.isARepeat && deck.ready {
-                switch name {
-                case " ": deck.space(); return
-                case "O": deck.play(.source); return
-                case "R": deck.reset(); return
-                default: break
-                }
-            }
-        }
+        if attachedSheet == nil && deck?.handle(event) == true { return }
         super.sendEvent(event)
     }
 }

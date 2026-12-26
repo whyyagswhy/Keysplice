@@ -11,41 +11,14 @@ struct Console: View {
             let edge = min(32, max(18, proxy.size.width * 0.024))
             let keys = min(164, max(107, proxy.size.height * 0.194))
             VStack(spacing: 0) {
-                HStack(spacing: 11) {
-                    Mark()
-                    Text("Keysplice")
-                        .font(.system(size: 21, weight: .bold)).tracking(-0.6)
-                    Spacer()
-                    if let clip = deck.clip {
-                        Text(clip.name).lineLimit(1).truncationMode(.middle)
-                            .font(.system(size: 14, weight: .semibold))
-                        if clip.url.deletingLastPathComponent().path == Bundle.main.resourceURL?.path {
-                            Text("DEMO").font(.system(size: 10, weight: .bold, design: .monospaced))
-                                .padding(.horizontal, 6).padding(.vertical, 3)
-                                .background(palette.ink.opacity(0.09), in: RoundedRectangle(cornerRadius: 4))
-                        }
-                    }
-                }
-                .padding(.leading, 76)
-                .frame(height: 65)
-
+                Header(deck: deck, palette: palette)
                 ZStack {
-                    if deck.loading {
-                        VStack(spacing: 16) {
-                            ProgressView().controlSize(.small)
-                            Text("Separating movements…").font(.title3.weight(.medium))
-                            Button("Cancel") { deck.cancelOpen() }
-                        }.foregroundStyle(.white)
-                    } else if let error = deck.problem {
-                        VStack(spacing: 14) {
-                            Text("Couldn’t open the clip").font(.title2.weight(.semibold))
-                            Text(error).foregroundStyle(.white.opacity(0.8))
-                            Button("Dismiss") { deck.problem = nil }
-                        }.foregroundStyle(.white)
-                    } else if let clip = deck.clip {
+                    if let clip = deck.clip, deck.editor != nil {
+                        AreaEditor(deck: deck, clip: clip)
+                    } else if let clip = deck.clip, deck.ready {
                         Screen(deck: deck, clip: clip)
                     } else {
-                        Button("Play the example") { deck.openDemo() }
+                        Panel(deck: deck)
                     }
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -56,6 +29,9 @@ struct Console: View {
                 .overlay(RoundedRectangle(cornerRadius: 17).strokeBorder(.black.opacity(0.52)))
                 .shadow(color: palette.edge, radius: 0, y: 1)
 
+                if let draft = deck.editor {
+                    AreaControls(deck: deck, palette: palette, draft: draft)
+                } else if deck.ready && !deck.areas.isEmpty {
                 HStack(spacing: 8) {
                     Circle().fill(deck.activity == .live ? Color.red : Finish.accents[0]).frame(width: 11, height: 11)
                     Text(status)
@@ -82,18 +58,41 @@ struct Console: View {
                     .disabled(!deck.ready)
                     .frame(height: keys)
 
-                Counter(deck: deck, palette: palette)
-                    .frame(height: 66)
+                } else if deck.ready {
+                    HStack(spacing: 18) {
+                        Text("No distinct motion found").font(.headline)
+                        Spacer()
+                        Button("Draw Areas") { deck.beginEditing() }
+                        Button("Open Another Clip…") { deck.chooseClip() }
+                    }.buttonStyle(SmallControl()).frame(height: 70)
+                }
+                if deck.ready || deck.editor != nil {
+                    Score(deck: deck, palette: palette).frame(height: 67)
+                } else {
+                    Spacer().frame(height: edge)
+                }
             }
             .padding(.horizontal, edge)
             .foregroundStyle(palette.ink)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
         .background(palette.shell)
+        .overlay {
+            if deck.draggedOver {
+                RoundedRectangle(cornerRadius: 13)
+                    .fill(.black.opacity(0.78))
+                    .overlay(RoundedRectangle(cornerRadius: 13).strokeBorder(Finish.accents[1], style: StrokeStyle(lineWidth: 3, dash: [8,6])))
+                    .overlay(Label("Drop one short recording", systemImage: "film")
+                        .font(.title2.weight(.semibold)).foregroundStyle(.white))
+                    .padding(12)
+                    .allowsHitTesting(false)
+            }
+        }
         .ignoresSafeArea()
     }
 
     var status: String {
+        if let banner = deck.banner { return banner }
         if deck.loading { return "Reading clip" }
         if deck.clip == nil { return "Your stage is empty" }
         switch deck.activity {
@@ -102,28 +101,6 @@ struct Console: View {
         case .replay: return "Playing your take"
         case .idle: return deck.hasTake ? "Tap to start a new take" : "Tap the keys in any order"
         }
-    }
-}
-
-private struct Counter: View {
-    let deck: Deck
-    let palette: Finish
-    var body: some View {
-        HStack(spacing: 18) {
-            if let clip = deck.clip {
-                Text("\(clip.size.label)  /  \(clip.rate) FPS")
-                    .font(.system(size: 12, weight: .medium, design: .monospaced))
-                    .foregroundStyle(palette.muted)
-                Spacer()
-                ForEach(Array(deck.take.hits.suffix(8).enumerated()), id: \.offset) { _, hit in
-                    Text(Keys.names[hit.area]).font(.system(.body, design: .monospaced, weight: .bold))
-                }
-                Text(timeLabel(deck.head.frame, rate: deck.rate))
-                    .font(.system(size: 18, weight: .medium, design: .monospaced))
-                    .accessibilityLabel("Position")
-                    .accessibilityValue(timeLabel(deck.head.frame, rate: deck.rate))
-            }
-        }.padding(.horizontal, 8)
     }
 }
 

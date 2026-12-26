@@ -1,0 +1,129 @@
+import AVFoundation
+import Foundation
+
+/// Explicit user-selected export only. Render a silent proof into a fresh sibling,
+/// then move it in a single step. Neither input nor existing output is replaced.
+enum MovieExport {
+    enum Failure: LocalizedError {
+        case exists, invalid, timeout, empty
+        var errorDescription: String? {
+            switch self {
+            case .exists: "Choose a new filename. Keysplice leaves existing files untouched."
+            case .invalid: "Choose a local location for the MP4 file."
+            case .timeout: "Writing took too long. Try a smaller clip or another local folder."
+            case .empty: "Tap at least one movement to make a take."
+            }
+        }
+    }
+
+    static func write(_ state: Arrangement, clip: Clip, to destination: URL,
+                      progress: @Sendable (Double) -> Void = { _ in }) async throws {
+        let count = state.take.end(state.areas, rate: clip.rate)
+        guard count > 0 else { throw Failure.empty }
+        guard destination.isFileURL, destination.pathExtension.lowercased() == "mp4" else { throw Failure.invalid }
+        guard !FileManager.default.fileExists(atPath: destination.path) else { throw Failure.exists }
+        let permission = destination.startAccessingSecurityScopedResource()
+        defer { if permission { destination.stopAccessingSecurityScopedResource() } }
+        let temp = destination.deletingLastPathComponent().appendingPathComponent(".keysplice-\(UUID().uuidString).mp4")
+        let writer = try AVAssetWriter(outputURL: temp, fileType: .mp4)
+        var moved = false
+        defer {
+            if !moved {
+                if writer.status == .writing { writer.cancelWriting() }
+                try? FileManager.default.removeItem(at: temp)
+            }
+        }
+        let size = clip.size
+        let settings: [String: Any] = [
+            AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: size.width, AVVideoHeightKey: size.height,
+            AVVideoCompressionPropertiesKey: [
+                AVVideoAverageBitRateKey: max(1_200_000, min(20_000_000, size.pixels * clip.rate / 4)),
+                AVVideoExpectedSourceFrameRateKey: clip.rate,
+                AVVideoMaxKeyFrameIntervalKey: clip.rate
+            ]
+        ]
+        let input = AVAssetWriterInput(mediaType: .video, outputSettings: settings)
+        let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: input, sourcePixelBufferAttributes: [
+            kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA,
+            kCVPixelBufferWidthKey as String: size.width,
+            kCVPixelBufferHeightKey as String: size.height
+        ])
+        guard writer.canAdd(input) else { throw ClipError.writing }
+        writer.add(input)
+        guard writer.startWriting() else { throw ClipError.writing }
+        writer.startSession(atSourceTime: .zero)
+        guard let pool = adaptor.pixelBufferPool else { throw ClipError.writing }
+        let painter = Painter(clip)
+        let until = ProcessInfo.processInfo.systemUptime + 90
+        for frame in 0..<count {
+            try Task.checkCancellation()
+            while !input.isReadyForMoreMediaData {
+                guard writer.status == .writing else { throw ClipError.writing }
+                if ProcessInfo.processInfo.systemUptime > until { throw Failure.timeout }
+                try await Task.sleep(for: .milliseconds(3))
+            }
+            try autoreleasepool {
+                var buffer: CVPixelBuffer?
+                guard CVPixelBufferPoolCreatePixelBuffer(nil, pool, &buffer) == kCVReturnSuccess, let buffer,
+                      let image = painter.composite(state, at: frame) else { throw ClipError.writing }
+                try paint(image, to: buffer, size: size)
+                let time = CMTime(value: CMTimeValue(frame), timescale: CMTimeScale(clip.rate))
+                guard adaptor.append(buffer, withPresentationTime: time) else { throw ClipError.writing }
+            }
+            if frame.isMultiple(of: 4) { progress(Double(frame + 1) / Double(count)) }
+        }
+        input.markAsFinished()
+        writer.endSession(atSourceTime: CMTime(value: CMTimeValue(count), timescale: CMTimeScale(clip.rate)))
+        await writer.finishWriting()
+        try Task.checkCancellation()
+        guard writer.status == .completed else { throw ClipError.writing }
+        try FileManager.default.moveItem(at: temp, to: destination)
+        moved = true
+    }
+
+    private static func paint(_ image: CGImage, to buffer: CVPixelBuffer, size: PixelSize) throws {
+        guard CVPixelBufferLockBaseAddress(buffer, []) == kCVReturnSuccess else { throw ClipError.writing }
+        defer { CVPixelBufferUnlockBaseAddress(buffer, []) }
+        guard let dst = CVPixelBufferGetBaseAddress(buffer),
+              let source = image.dataProvider?.data,
+              let bytes = CFDataGetBytePtr(source),
+              CFDataGetLength(source) >= size.pixels * 4 else { throw ClipError.writing }
+        let stride = CVPixelBufferGetBytesPerRow(buffer)
+        for line in 0..<size.height {
+            memcpy(dst.advanced(by: line * stride), bytes.advanced(by: line * size.width * 4), size.width * 4)
+        }
+    }
+}
+
+enum TimingSheet {
+    static func text(for arrangement: Arrangement, clip: Clip) -> String {
+        func ms(_ frames: Int) -> String {
+            String(Int((Double(frames) * 1000 / Double(clip.rate)).rounded())) + " ms"
+        }
+        let total = arrangement.take.end(arrangement.areas, rate: clip.rate)
+        let name = clip.url.lastPathComponent.components(separatedBy: .newlines).joined(separator: " ")
+        var lines = [
+            "Keysplice · \(name)",
+            "Source \(clip.original.label) px · Study \(clip.size.label) px at \(clip.rate) fps · Take \(ms(total))",
+            "Areas in source pixels (x, y, width, height from top left). Times start at frame zero.",
+            ""
+        ]
+        for (i, area) in arrangement.areas.enumerated() {
+            let b = area.box.scaled(from: clip.size, to: clip.original)
+            let name = Keys.names[i]
+            let hits = arrangement.take.hits.filter { $0.area == i }
+            let proposed = hits.map { ms($0.frame) }.joined(separator: ", ")
+            let starts = hits.isEmpty ? "hold first frame" : "start at " + proposed
+            lines.append("\(name)  (\(b.x), \(b.y), \(b.width), \(b.height))")
+            lines.append("  Source \(ms(area.first)) to \(ms(area.last + 1)) · Take \(starts)")
+        }
+        lines += ["", "Cue order"]
+        for hit in arrangement.take.hits {
+            let relative = hit.frame - arrangement.areas[hit.area].first
+            let sign = relative > 0 ? "+" : ""
+            lines.append("  \(ms(hit.frame))   \(Keys.names[hit.area])   \(sign)\(ms(relative)) from source start")
+        }
+        lines += ["", "Repeat hits restart that area. Hold the last frame after each move. Unplayed areas stay still."]
+        return lines.joined(separator: "\n")
+    }
+}

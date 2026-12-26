@@ -37,3 +37,9 @@ The real Xcode target launched from .work/Audit/Build/Products/Release/Keysplice
 
 ## 03:03 · First verified instrument
 A second run in its own folder passed with D, A+F, S+D and two undo states. New destinations avoid a blocked open on a pre-existing test log. Reviewed titlebar, labels and corrected spacing. Release build succeeds with no warning lines locally. No credentialed services. Next, import, area correction, timing copy, export, and app commands.
+
+## 03:06 · Export engine
+Implemented shared playback/export composition, timing text, file choice and a temporary-file writer. QA/ExportProbe.swift used a repeated key and a two-key chord. The MP4 decoded to the expected 109 frames at 60 fps. Worst frame mean absolute RGB error was 1.352 out of 255 on every seventeenth pixel. A second write to the same path was refused. Next, integrate the area editor, score and commands into the UI, then retest these paths through actual user controls.
+
+## 03:10 · Editing and commands build
+Hooked up the drag destination, macOS menu routing, area editing, frame stepping, source/take score, copy/export controls, guard against losing takes, cancellation, idle/sleep handling and status panels. A fresh build and the seven-scene smoke sequence passed again. Integration is not yet verification of individual controls. Next, exercise every control against its observed window geometry, verify shortcuts and test an independent UI recording, not only the kinetic demo.

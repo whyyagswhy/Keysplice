@@ -20,6 +20,7 @@ import AppKit
             do {
                 try await audit.scenario()
                 print("PASS")
+                app.deck.quitting = true
                 NSApp.terminate(nil)
             } catch {
                 print("FAILED",error)

@@ -22,3 +22,4 @@
 * S04. The standard traffic lights were far above the product title on the first run. Test a unified native titlebar.
 * S02/S04 retest. A native unified toolbar moves the actual traffic lights into the header. The light and dark captures show the demo tag and an aligned row of key letters.
 * S03 retest. Selecting the host architecture eliminated the duplicate-destination warning. Guessed opt-out build settings did not stop Xcode's extractor and were removed. Explicitly linking Apple's AppIntents framework let the extractor run cleanly with no shortcuts registered. Release build succeeded with zero warnings.
+* S05. First drag host build used override on a SwiftUI required initializer. Added required and repeated the build and smoke run successfully.
