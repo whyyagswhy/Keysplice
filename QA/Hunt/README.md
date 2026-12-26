@@ -12,6 +12,7 @@ QA/Hunt/pair.sh e630809 HEAD edit "$clips/sparse-square.mp4" Keysplice/Resources
 QA/Hunt/pair.sh e630809 HEAD paint
 QA/Hunt/pair.sh e630809 HEAD source "$clips/holds.mp4"
 QA/Hunt/pair.sh e630809 HEAD score
+QA/Hunt/pair.sh 2c13be4 e4972f0 lifetime Keysplice/Resources/{Kinetic,Delivery}.mp4 "$clips"/{holds,dense}.mp4
 QA/Hunt/resilience.sh HEAD "$clips"
 ```
 
@@ -42,11 +43,14 @@ QA/Hunt/resilience.sh "$combined" "$clips"
 | `load` | Poll every 2 ms from Open until the clip and stage are ready. Kinetic is already loaded. Avoid two clips with the same name in a row. |
 | `idle` | Measure CPU as a fraction of a core before, during and after playback. |
 | `swaps` | Switch between the demos five times in each direction, then close the clip. |
+| `lifetime` | Play all the supplied movies and close the last one. Repeat three times. Check the stage and its last tile after 360 ms and 2.5 seconds. |
 | `snapshots` | Save the window in light and dark modes at fixed points. Inspect any mismatched PNGs. Even a difference in metadata fails this check. |
 
 For `edit` and `paint`, first take the **mean main-thread CPU time per call** in each trial. The summary gives the median of those means in microseconds. Each run also records median and 95th percentile elapsed time. The timer excludes event delivery and the redraw that follows. SwiftUI can do more work on other threads.
 
 The checksum tells you whether the controller ended up in the same state. Use the tests on each PR branch to compare every pixel or trace value. Use `source` for the whole playback, including the time it takes to watch the movie. AppKit may combine draws.
+
+In a `lifetime` log, `view true tile true` means both weak references have cleared. The test fails if either object survives for 2.5 seconds or if the deck still holds a clip or an output. `HEAP` reports the bytes still in use across malloc zones. The process footprint also includes memory that macOS and the allocator may keep after those objects go away. For eight cycles per process, set `KS_LONG_LIFETIME=1` before the command.
 
 Set `BACKGROUND=1` to run only the programs under test at background priority with niceness 12. On an Apple silicon Mac that already has Rosetta, `HUNT_ARCH=x86_64` runs an Intel build under translation. Use elapsed time for that comparison. The summary leaves out Intel CPU readings because the translated thread clock disagreed with elapsed time. Neither option tells you how an older Mac will perform.
 

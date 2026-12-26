@@ -57,6 +57,8 @@ def parse(path, include_cpu):
             metrics[sample + ".one-core-%"].append(value("core%"))
         elif kind == "MEMORY":
             metrics[sample + ".footprint-MiB"].append(value("MiB"))
+        elif kind == "HEAP":
+            metrics[sample + ".heap-MiB"].append(value("MiB"))
     if not metrics:
         raise ValueError(f"No timings in {path.name}")
     return metrics, fingerprints
