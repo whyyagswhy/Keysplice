@@ -1,3 +1,4 @@
+import Compression
 import XCTest
 
 final class GeometryTests: XCTestCase {
@@ -134,5 +135,65 @@ final class GeometryTests: XCTestCase {
         draft.add()
         XCTAssertNotNil(draft.message)
         XCTAssertEqual(draft.boxes.count, 1)
+    }
+}
+
+final class HeldRasterTests: XCTestCase {
+    func testOneByteChangeBreaksAHoldIncludingAcrossTileBoundaries() throws {
+        let size = PixelSize(width: 131, height: 135)
+        let encoder = TileEncoder(size)
+        let scratch = UnsafeMutableRawPointer.allocate(
+            byteCount: max(1, compression_encode_scratch_buffer_size(COMPRESSION_LZ4)), alignment: 64)
+        defer { scratch.deallocate() }
+        var pixels = Data(repeating: 0, count: size.pixels * 4)
+        func store() -> Picture { pixels.withUnsafeBytes { encoder.store($0.baseAddress!, scratch: scratch) } }
+        func checkHold(_ picture: Picture) throws {
+            XCTAssertGreaterThan(picture.byteCount, 0)
+            let held = store()
+            XCTAssertEqual(held.byteCount, 0)
+            held.tiles.withUnsafeBufferPointer { current in
+                picture.tiles.withUnsafeBufferPointer { prior in
+                    XCTAssertEqual(current.baseAddress, prior.baseAddress)
+                }
+            }
+            let bytes = try XCTUnwrap(held.makeImage(size)?.dataProvider?.data) as Data
+            XCTAssertEqual(bytes, pixels)
+        }
+        let original = store()
+        try checkHold(original)
+        for offset in [0, 64 * 4, 64 * size.width * 4, pixels.count - 1] {
+            pixels[offset] ^= 1
+            try checkHold(store())
+            pixels[offset] ^= 1
+            try checkHold(store())
+        }
+        pixels[0] ^= 1
+        pixels[pixels.count - 1] ^= 1
+        try checkHold(store())
+        pixels.resetBytes(in: 0..<pixels.count)
+        XCTAssertEqual(try XCTUnwrap(original.makeImage(size)?.dataProvider?.data) as Data, pixels)
+    }
+
+    @MainActor func testRasterHoldsKeepSamplePositionsAndShareTileLists() async throws {
+        func fixture(_ name: String) throws -> URL {
+            try XCTUnwrap(Bundle(for: Self.self).url(forResource: name, withExtension: "mp4"))
+        }
+        let clip = try await Decoder.read(fixture("Still"))
+        XCTAssertEqual(clip.frames.count, 24)
+        XCTAssertTrue(clip.suggestions.isEmpty)
+        let first = try XCTUnwrap(clip.frames.first)
+        first.tiles.withUnsafeBufferPointer { original in
+            for held in clip.frames.dropFirst() {
+                XCTAssertEqual(held.byteCount, 0)
+                held.tiles.withUnsafeBufferPointer { XCTAssertEqual($0.baseAddress, original.baseAddress) }
+            }
+        }
+
+        let steps = try await Decoder.read(fixture("Steps"))
+        XCTAssertEqual(steps.suggestions.map(\.first), [5, 17, 29, 41])
+        for area in steps.suggestions {
+            XCTAssertEqual(area.energy.count, steps.frames.count)
+            XCTAssertEqual(area.energy.firstIndex(of: 1), area.first + 1)
+        }
     }
 }
