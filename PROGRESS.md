@@ -471,3 +471,9 @@ The candidate includes the partial-frame change. Its release notes now explain h
 On 1.0.1, all 48 tests, 48 guide checks and 535 window checks passed. The window drew 168 frames, 109 in the take I recorded during the test and 168 after ten demo changes. No display callback crossed the test's lateness threshold. The [File Copy guide](Documentation/Screenshots/FileCopyGuide.png) comes from that build at the smallest width. I left the original screenshots and 1.0.0 download in place.
 
 The next step is a clean build, followed by a check of the packaged app and the copy built with Command Line Tools.
+
+## 20:05 UTC · Opening the candidate from GitHub
+
+I cloned the public 1.0.1 branch without signing in and opened the published guide image separately. It matched the capture from the app. The README, release notes, timings and in-app guide source matched byte for byte. The independent example check passed all 116 frames.
+
+I tested slow reads, truncated input, cancellation and the memory limit with IP traffic blocked. Both Apple silicon and the Intel build under Rosetta passed. Each rejected 66 invalid requests and reopened three completed movies at 116 frames. Cancelling the other six writes left no files. The first export comparison gave mixed times, so I'll repeat the same tests in reverse order.
