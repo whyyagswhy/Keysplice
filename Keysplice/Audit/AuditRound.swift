@@ -228,7 +228,7 @@ extension Audit {
         try await click("Copy timing sheet")
         let sheet = deck.targetPasteboard.string(forType: .string) ?? ""
         try expect(
-            sheet.contains("hold first frame") && sheet.contains("0 ms    D") && sheet.contains("Cue order"),
+            sheet.contains("Unplayed. Stays on the first frame.") && sheet.contains("0 ms    D") && sheet.contains("Cue order"),
             "copied actual timing")
         try snapshot("09-copied")
         try menuCommand(.copy)

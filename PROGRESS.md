@@ -260,3 +260,7 @@ The README, the app and the test notes all describe the same two movies, sometim
 ## 08:16 · First run and installation
 
 The README now starts with the green checkmark in File Copy. The guide walks through the same 116-frame take as the timing sheet. It explains what happens when a take ends, when you repeat a key and when you edit a box. I checked the release and contributor instructions against the scripts. The issue form parsed, all 18 Markdown files passed the link check and the hardware checklist matches the README. Next I'll check the words in the app itself.
+
+## 08:21 · Words on screen and in exports
+
+I ran 36 tests and 519 window checks with the revised labels, help and errors. All passed. I read the prompts at the narrowest window size and clarified the eight-pixel minimum for a box. The first live test produced 118 frames, so I replayed the original demo cues at 0, 29 and 61 to make the published example sheet. All 38 numbers stayed the same. The independent check of the 116-frame movie matched the earlier result. The review folders still contain the original transcripts. I'll run the window checks again after the last wording changes.

@@ -88,16 +88,16 @@ final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
             let alert = NSAlert()
             if deck.editor != nil {
                 alert.messageText = "Finish editing areas first"
-                alert.informativeText = "Choose Done or Cancel in Areas, then open the new movie again."
+                alert.informativeText = "Choose Done or Cancel in Areas, then try opening the clip again."
             } else if deck.exporting {
-                alert.messageText = "Couldn’t open during export"
-                alert.informativeText = "Try opening the movie again once the export is complete."
+                alert.messageText = "Your take is still exporting"
+                alert.informativeText = "Open the clip again when the export finishes."
             } else if deck.pending != nil {
-                alert.messageText = "Choose what to do with this take"
-                alert.informativeText = "Keep or discard your current take, then open the movie again."
+                alert.messageText = "You have an unsaved take"
+                alert.informativeText = "Choose Keep Take or Discard Take, then open the new clip again."
             } else {
-                alert.messageText = "A file dialog was open"
-                alert.informativeText = "Please open the movie again."
+                alert.messageText = "Another dialog is open"
+                alert.informativeText = "Close the dialog, then try opening the clip again."
             }
             alert.addButton(withTitle: "OK")
             busyAlert = alert
@@ -116,14 +116,13 @@ final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
         deck.output?.displayFrame()
     }
 
-    /// A click on the red window button or a system quit must never commit or
-    /// discard edited regions implicitly. Only Done, Cancel and Esc resolve them.
+    /// Keep the draft open on close or quit. Only Done, Cancel or Esc can resolve an edit.
     private func keepChangedDraft() -> Bool {
         guard let window, let draft = deck.editor, draft.boxes != deck.areas.map(\.box) else { return false }
         let message =
             draft.boxes.isEmpty
-            ? "Add an area, or choose Cancel to discard these changes."
-            : "Choose Done to apply your changes or Cancel to discard them."
+            ? "Add an area or choose Cancel to discard your changes."
+            : "Choose Done to keep your changes or Cancel to discard them."
         deck.editor?.message = message
         if window.isMiniaturized { window.deminiaturize(nil) }
         window.makeKeyAndOrderFront(nil)

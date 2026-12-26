@@ -1,17 +1,17 @@
 import AVFoundation
 import Foundation
 
-/// Explicit user-selected export only. Render a silent proof into a fresh sibling,
-/// then move it in a single step. Neither input nor existing output is replaced.
+/// Write to a temporary file beside the chosen destination. Move it into place only
+/// after the movie is complete. The move fails if a file already has that name.
 enum MovieExport {
     enum Failure: LocalizedError {
         case exists, invalid, timeout, empty
         var errorDescription: String? {
             switch self {
-            case .exists: "Choose a new filename. Keysplice leaves existing files untouched."
-            case .invalid: "Choose a local location for the MP4 file."
-            case .timeout: "Writing took too long. Try a smaller clip or another local folder."
-            case .empty: "Tap at least one movement to make a take."
+            case .exists: "A file with that name already exists. Choose a different name."
+            case .invalid: "Save the file as an MP4 in a folder on your Mac."
+            case .timeout: "The export took too long. Try a shorter clip or a different folder on your Mac."
+            case .empty: "Play at least one movement before exporting."
             }
         }
     }
@@ -120,8 +120,8 @@ enum TimingSheet {
         let name = clip.url.lastPathComponent.components(separatedBy: .newlines).joined(separator: " ")
         var lines = [
             "Keysplice · \(name)",
-            "Source \(clip.original.label) px · Study \(clip.size.label) px at \(clip.rate) fps · Take \(ms(total)) (\(total) frames)",
-            "Areas in source pixels (x, y, width, height from top left). Frame numbers start at zero.",
+            "Source \(clip.original.label) px · Preview \(clip.size.label) px at \(clip.rate) fps · Take \(ms(total)) (\(total) frames)",
+            "Each box gives x, y, width and height in source pixels, measured from the top left. Frames start at 0.",
             "",
         ]
         for (i, area) in arrangement.areas.enumerated() {
@@ -129,7 +129,7 @@ enum TimingSheet {
             let name = Keys.names[i]
             let hits = arrangement.take.hits.filter { $0.area == i }
             let proposed = hits.map { ms($0.frame) }.joined(separator: ", ")
-            let starts = hits.isEmpty ? "Unplayed, hold first frame" : "Start at " + proposed
+            let starts = hits.isEmpty ? "Unplayed. Stays on the first frame." : "Start at " + proposed
             lines.append("\(name)  (\(b.x), \(b.y), \(b.width), \(b.height))")
             lines.append("  Source \(ms(area.first)) to \(ms(area.last + 1)) · \(starts)")
         }
@@ -140,7 +140,7 @@ enum TimingSheet {
             column(time, 8) + "   " + key + "   " + column(change, 9) + "   " + column(frame, 5)
         }
         lines += [
-            "", "Cue order", "Change is measured from that area’s first source cue.",
+            "", "Cue order", "Change compares each tap with that key's first cue in the original. Earlier taps show a minus sign, later ones a plus.",
             row("Time", "Key", "Change", "Frame"),
         ]
         for hit in arrangement.take.hits {
@@ -148,7 +148,7 @@ enum TimingSheet {
             let sign = relative > 0 ? "+" : ""
             lines.append(row(ms(hit.frame), " \(Keys.names[hit.area]) ", sign + ms(relative), String(hit.frame)))
         }
-        lines += ["", "Repeat hits restart that area. Hold the last frame after each move. Unplayed areas stay still."]
+        lines += ["", "Tap the same key again to restart that part. Each part holds its last frame, or its first if you never play it."]
         return lines.joined(separator: "\n")
     }
 }

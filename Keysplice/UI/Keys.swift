@@ -35,7 +35,7 @@ private struct InstrumentKey: View {
     private var spokenCue: String {
         let location = deck.clip.map { area.box.position(in: $0.size).capitalized + ". " } ?? ""
         let duration = String(format: "%.2f seconds. ", Double(area.length) / Double(deck.rate))
-        return location + duration + (cue == "No cue" ? "Held still" : "First cue at \(cue)")
+        return location + duration + (cue == "No cue" ? "This part stays still." : "First cue at \(cue).")
     }
 
     private func face(width: CGFloat, capHeight: CGFloat, down: Bool) -> some View {
@@ -111,13 +111,13 @@ private struct InstrumentKey: View {
         .accessibilityLabel("Play movement \(name)")
         .accessibilityValue(spokenCue)
         .help(
-            "Play movement \(name)  (\(name))\n\(cue == "No cue" ? "Held still in this take" : "First cue at " + cue)\nThe trace shows how much the picture changes."
+            "Play movement \(name)  (\(name))\n\(cue == "No cue" ? "This part stays still in your take." : "First cue at " + cue)\nTaller bars mean more of the picture changed."
         )
     }
 }
 
-/// The ink follows the actual local time of each movement. The trace is the measured
-/// change in the region, never an audio track. It rewinds immediately on a retrigger.
+/// The bars measure pixel changes in this area. Fill them as the movement plays,
+/// starting over each time the user presses the key.
 private struct Trace: View {
     let deck: Deck
     let area: Movement

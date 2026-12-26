@@ -41,7 +41,7 @@ extension Audit {
         try await shot("22-discard")
         try expect(deck.pending != nil, "pending clip close")
         app.application(NSApp, open: [fixture("Steps")])
-        try await dismissBusy("Choose what to do with this take", shotName: "22a-busy")
+        try await dismissBusy("You have an unsaved take", shotName: "22a-busy")
         try expect(deck.pending != nil && deck.state == state, "queued choice preserved")
         try await click("Keep Take")
         try expect(deck.state == state && deck.ready, "keep take")
@@ -89,7 +89,7 @@ extension Audit {
         app.application(NSApp, open: [fixture("Steps")])
         try expect(deck.clip == nil && app.busyAlert != nil, "dialog keeps priority")
         open.cancel(nil)
-        try await dismissBusy("A file dialog was open", shotName: "23a-busy")
+        try await dismissBusy("Another dialog is open", shotName: "23a-busy")
         try expect(deck.clip == nil && deck.available, "cancel empty open")
         try await click("Try the Demo", settle: 40)
         if deck.loading {
@@ -177,13 +177,13 @@ extension Audit {
         deck.writeTake(to: file)
         for _ in 0..<12 {
             try await pause(8)
-            if nodes().contains(where: { $0.label == "Rendering silent video" }) { break }
+            if nodes().contains(where: { $0.label == "Exporting a silent MP4" }) { break }
         }
-        let progress = nodes().first { $0.label == "Rendering silent video" }
+        let progress = nodes().first { $0.label == "Exporting a silent MP4" }
         try expect(deck.exporting && progress?.role == "AXProgressIndicator", "visible rendering progress")
         try snapshot("28-rendering")
         app.application(NSApp, open: [fixture("Steps")])
-        try await dismissBusy("Couldn’t open during export", shotName: "28a-busy")
+        try await dismissBusy("Your take is still exporting", shotName: "28a-busy")
         try expect(deck.state == state && deck.clip?.name == "Delivery", "export rejects Finder replacement")
         for _ in 0..<300 where deck.exporting { try await pause(60) }
         try expect(deck.ready && !deck.hasUnsavedTake && deck.exported == state, "successful export")
@@ -201,7 +201,7 @@ extension Audit {
         let bytes = try Data(contentsOf: file)
         deck.writeTake(to: file)
         for _ in 0..<300 where deck.exporting { try await pause(60) }
-        try expect(deck.problem?.hasPrefix("Choose a new filename") == true, "existing destination error")
+        try expect(deck.problem?.hasPrefix("A file with that name already exists") == true, "existing destination error")
         let same = try Data(contentsOf: file)
         try expect(bytes == same && deck.state == state, "original remains identical")
         try await shot("30-overwrite")

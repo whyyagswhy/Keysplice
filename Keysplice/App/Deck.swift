@@ -116,7 +116,7 @@ import Observation
         seek(frame)
     }
 
-    /// A negative age denotes a region still waiting for its first cue.
+    /// A negative age means this area hasn't started yet.
     func age(of key: Int, movement: Movement) -> Int {
         let position = head.frame
         if channel == .source { return position - movement.first }
@@ -266,7 +266,7 @@ import Observation
         output?.playbackChanged()
     }
 
-    /// Compare at a common elapsed time. Play starts from the top as usual.
+    /// Keep the same timestamp when comparing versions. Play still starts at frame zero.
     func compare() {
         guard permits(.compare) else { return }
         let position = comparison ?? Comparison(head.frame)
@@ -379,7 +379,7 @@ extension Deck {
         guard let clip, editor != nil else { return }
         editor = AreaDraft(size: clip.size, boxes: clip.suggestions.map(\.box))
         if clip.suggestions.isEmpty {
-            editor?.message = "No distinct motion found. Draw an area around a moving detail."
+            editor?.message = "Draw a box around the part of the clip that moves."
         }
     }
 
@@ -396,7 +396,7 @@ extension Deck {
             for i in draft.boxes.indices {
                 guard draftMovements.indices.contains(i), let movement = draftMovements[i] else {
                     editor?.selected = i
-                    editor?.message = "No motion in \(Keys.names[i]). Expand that area or remove it."
+                    editor?.message = "No motion in \(Keys.names[i]). Make the box bigger or remove it."
                     return
                 }
                 changes.append(movement)
