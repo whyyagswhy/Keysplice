@@ -41,3 +41,11 @@ Use a separate small-text ink for stopped cues, tested against both window finis
 Keep the app focused on timing. The sixth walkthrough supported keeping the two visible examples and the comparison on B. Reopening an exported take was the most useful final test. The app found the check, bar and file again on the exact frames of the timing sheet, allowing a second performance. The [recorded example](Documentation/Verification/README.md) shows why this works where the moving regions are distinct.
 
 Keep generated binaries, the extra window recording and raw local test runs off GitHub. Commit the source, small example export, original design studies, screenshots and review sheets to the private repository. Leave GitHub Actions disabled. Package a locally signed Apple silicon build and a ZIP for this machine without asking for a signing identity or publishing a release.
+
+## Public release
+
+The request to publish Keysplice supersedes the initial private-only plan for this repository. Keep Actions off. Ship the stable source on main. Keep the five independent performance proposals open and keep the measurement branch available for review. Preserve the history after checking it for accidental disclosures. Do not upload local working directories, private captures or test logs.
+
+Use [T3 Code](https://github.com/pingdotgg/t3code#readme) as a reference for a compact identity, a short description, immediate download and documentation links, a product image, and separate usage and contributor material. Use our own assets throughout. Leave licensing decisions to the owner. Publishing the repository and choosing a license are separate decisions.
+
+Package a universal app with a local ad hoc signature. There is no Developer ID Application identity here. Clearly describe the distribution limits, offer a verified build from source, and avoid changing security settings.
