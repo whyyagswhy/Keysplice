@@ -27,8 +27,13 @@ struct AreaEditor: View {
                 }
             }
             .contentShape(Rectangle())
-            .gesture(drag(on: canvas))
+            .overlay {
+                PointerSurface(cursor: .crosshair) { sample in
+                    drag(sample, on: canvas)
+                }
+            }
             .accessibilityElement(children: .ignore)
+            .accessibilityAddTraits(.isImage)
             .accessibilityLabel("Draw or adjust areas")
             .accessibilityHint("Use A, S, D or F to select. Arrows move. Option and arrows resize. N adds an area.")
             .accessibilityValue(deck.editorDescription)
@@ -66,9 +71,11 @@ struct AreaEditor: View {
             .position(x: rect.midX, y: rect.midY)
     }
 
-    private func drag(on canvas: CGRect) -> some Gesture {
-        DragGesture(minimumDistance: 0, coordinateSpace: .local)
-            .onChanged { value in
+    private func drag(_ value: PointerSurface.Sample, on canvas: CGRect) {
+                if value.phase == .began {
+                    candidate = nil
+                    mode = nil
+                }
                 guard let draft = deck.editor, canvas.width > 0, canvas.height > 0 else { return }
                 let start = value.startLocation
                 if mode == nil {
@@ -102,7 +109,7 @@ struct AreaEditor: View {
                     candidate = box
                 default: break
                 }
-            }.onEnded { _ in
+            if value.phase == .ended {
                 if let candidate { deck.editor?.propose(candidate, replacing: editingKey) }
                 candidate = nil
                 mode = nil

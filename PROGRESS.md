@@ -43,3 +43,9 @@ Implemented shared playback/export composition, timing text, file choice and a t
 
 ## 03:10 · Editing and commands build
 Hooked up the drag destination, macOS menu routing, area editing, frame stepping, source/take score, copy/export controls, guard against losing takes, cancellation, idle/sleep handling and status panels. A fresh build and the seven-scene smoke sequence passed again. Integration is not yet verification of individual controls. Next, exercise every control against its observed window geometry, verify shortcuts and test an independent UI recording, not only the kinetic demo.
+
+## 03:16 · Control study
+Captured the actual menu list and accessibility tree, timing sheet on an isolated pasteboard, area controls, help, close confirmation, empty and loading states. First mouse-driven pass hit the right key and toolbar commands. The area move and score drag had no effect in this test. Changing event spacing and window movement didn't help. The rebuilt native pointer surface is next. Corrected two unknown accessibility roles and verified them as AXSlider and AXImage.
+
+## 03:17 · Pointer interactions verified
+Two passes with actual AppKit events moved an area and scrubbed the original. Added explicit checks for down, copy, editor, movement and playhead events. Confirmed only one of the system's two Full Screen entries was visible. No warnings or stderr output in the retest. Next, strengthen the playing feedback, then build a second test from a realistic interface motion.

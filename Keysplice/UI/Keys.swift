@@ -68,6 +68,7 @@ private struct InstrumentKey: View {
             }
         }
         .buttonStyle(.plain)
+        .triggerOnPress(deck: deck, key: index)
         .onHover { over in
             if over { deck.hover = index } else if deck.hover == index { deck.hover = nil }
         }

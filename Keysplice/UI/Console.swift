@@ -130,6 +130,7 @@ private struct Screen: View {
                     }
                     .buttonStyle(.plain)
                     .focusable(false)
+                    .triggerOnPress(deck: deck, key: key)
                     .positioned(in: rect)
                     .accessibilityHidden(true)
                     .onHover { over in

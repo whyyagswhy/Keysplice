@@ -56,6 +56,11 @@ import AppKit
 
     func scenario() async throws {
         for _ in 0..<250 where deck.loading { try await pause(70) }
+        deck.auditDirectory = root
+        if root.lastPathComponent.hasPrefix("controls-") {
+            try await controlStudy()
+            return
+        }
         try await pause(400)
         try snapshot("01-stage")
         key("d",2)

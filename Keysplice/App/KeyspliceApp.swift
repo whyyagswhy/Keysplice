@@ -29,7 +29,7 @@ final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
         window.toolbar = bar
         window.toolbarStyle = .unified
         window.isReleasedWhenClosed = false
-        window.isMovableByWindowBackground = true
+        window.isMovableByWindowBackground = false
         window.collectionBehavior = [.fullScreenPrimary]
         window.minSize = NSSize(width: 730, height: 526)
         window.isRestorable = false

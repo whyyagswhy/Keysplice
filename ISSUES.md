@@ -23,3 +23,10 @@
 * S02/S04 retest. A native unified toolbar moves the actual traffic lights into the header. The light and dark captures show the demo tag and an aligned row of key letters.
 * S03 retest. Selecting the host architecture eliminated the duplicate-destination warning. Guessed opt-out build settings did not stop Xcode's extractor and were removed. Explicitly linking Apple's AppIntents framework let the extractor run cleanly with no shortcuts registered. Release build succeeded with zero warnings.
 * S05. First drag host build used override on a SwiftUI required initializer. Added required and repeated the build and smoke run successfully.
+
+## Control study
+
+* C01. In the first control pass an apparent area drag and score drag sent through the app queue did nothing. Neither spacing five events over 150 ms nor disabling background window movement by itself fixed it. Replaced both gestures with an NSView receiving mouseDown, mouseDragged and mouseUp. Use the down timestamp on the keys too. On the repeat, key S fired once, A moved from (30,91) to (13,64), and the score scrubbed to frame 74. Captures show both changes. Added assertions and reran.
+* C02. The accessible score and editor initially exposed AXUnknown. Added a slider representation, a named image, area description and associated actions. Reread the tree. It now reports AXSlider, AXImage, four AXButton keys with durations and named toolbar items.
+* C03. The first raw menu dump appeared to list Full Screen twice. Removing it lost the command, removing its key equivalent lost the shortcut. Logged each item's modifiers and visibility. AppKit was adding a visible Globe-F version while preserving the hidden Control-Command-F equivalent. Restored both, confirmed one visible entry. Other injected system alternates should also be counted by visibility.
+* C04. The initial audit value reader had ambiguous Swift dynamic dispatch. Scope the selector call to objects responding to accessibilityValue in our own tree. The captured timing text came from a unique test pasteboard.

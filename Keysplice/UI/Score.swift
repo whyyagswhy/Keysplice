@@ -66,21 +66,25 @@ struct Score: View {
                         ctx.fill(needle, with: .color(palette.ink))
                     }
                     .contentShape(Rectangle())
-                    .gesture(DragGesture(minimumDistance: 0).onChanged { value in
+                    .overlay {
+                        PointerSurface(cursor: .resizeLeftRight) { value in
                         guard deck.activity != .live else { return }
                         let frac = max(0, min(1, (value.location.x - 4) / max(1, proxy.size.width-8)))
                         deck.seek(Int((frac * Double(total-1)).rounded()))
-                    })
+                        }
+                    }
                 }
                 .frame(height: 36)
                 .focusable((deck.ready || deck.editor != nil) && deck.activity != .live)
                 .focused($focused)
                 .overlay(RoundedRectangle(cornerRadius: 5).inset(by: -2).stroke(focused ? Color.accentColor : .clear))
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(deck.channel == .source ? "Original playhead" : "Take playhead")
-                .accessibilityValue("Frame \(frame+1) of \(total)")
-                .accessibilityAdjustableAction { direction in
-                    deck.seek(frame + (direction == .increment ? 1 : -1))
+                .accessibilityRepresentation {
+                    Slider(value: Binding(get: { Double(frame) }, set: { deck.seek(Int($0)) }),
+                           in: 0...Double(max(1, total - 1)), step: 1) {
+                        Text(deck.channel == .source ? "Original playhead" : "Take playhead")
+                    }
+                    .accessibilityValue("Frame \(frame+1) of \(total)")
+                    .disabled(deck.activity == .live)
                 }
                 .help("Drag to scrub. Use ← or → to step one frame.")
                 HStack(spacing: 8) {
