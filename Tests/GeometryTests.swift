@@ -2,38 +2,40 @@ import XCTest
 
 final class GeometryTests: XCTestCase {
     let size = PixelSize(width: 120, height: 80)
-    let first = PixelBox(x: 10,y: 10,width: 30,height: 40)
-    let second = PixelBox(x: 40,y: 10,width: 30,height: 40)
+    let first = PixelBox(x: 10, y: 10, width: 30, height: 40)
+    let second = PixelBox(x: 40, y: 10, width: 30, height: 40)
 
     func testLabelsUseCommonBaselineWithoutLosingStackedAreas() {
         let size = CGSize(width: 725, height: 254)
-        let regular = [CGRect(x:53,y:35,width:90,height:100), CGRect(x:190,y:26,width:84,height:120)]
-        let row = GuidePlacement.centers(regular, in:size)
-        XCTAssertEqual(row, [CGPoint(x:98,y:165), CGPoint(x:232,y:165)])
-        let tricky = [CGRect(x:3,y:4,width:119,height:81), CGRect(x:3,y:122,width:119,height:84),
-                      CGRect(x:200,y:1,width:100,height:236),CGRect(x:457,y:3,width:87,height:76)]
-        let labels = GuidePlacement.centers(tricky, in:size)
+        let regular = [CGRect(x: 53, y: 35, width: 90, height: 100), CGRect(x: 190, y: 26, width: 84, height: 120)]
+        let row = GuidePlacement.centers(regular, in: size)
+        XCTAssertEqual(row, [CGPoint(x: 98, y: 165), CGPoint(x: 232, y: 165)])
+        let tricky = [
+            CGRect(x: 3, y: 4, width: 119, height: 81), CGRect(x: 3, y: 122, width: 119, height: 84),
+            CGRect(x: 200, y: 1, width: 100, height: 236), CGRect(x: 457, y: 3, width: 87, height: 76),
+        ]
+        let labels = GuidePlacement.centers(tricky, in: size)
         XCTAssertEqual(labels.count, 4)
-        XCTAssertNotEqual(labels[0],labels[1])
+        XCTAssertNotEqual(labels[0], labels[1])
         for point in labels {
-            let footprint = CGRect(x:point.x-15,y:point.y-12,width:30,height:24)
-            XCTAssertTrue(CGRect(origin:.zero,size:size).contains(footprint))
-            XCTAssertFalse(tricky.contains(where:{ $0.intersects(footprint) }))
+            let footprint = CGRect(x: point.x - 15, y: point.y - 12, width: 30, height: 24)
+            XCTAssertTrue(CGRect(origin: .zero, size: size).contains(footprint))
+            XCTAssertFalse(tricky.contains(where: { $0.intersects(footprint) }))
         }
     }
 
     func testConcentratedLabelsDoNotCollideEvenAtCorners() {
-        let bounds = CGRect(x:0,y:0,width:660,height:216)
-        for top in [0,100,200] {
-            for left in [0,305,627] {
-                let marks = (0..<4).map { i in CGRect(x:left+i*8,y:top,width:7,height:8) }
-                let points = GuidePlacement.centers(marks,in:bounds.size)
-                XCTAssertEqual(points.count,4)
-                var accepted:[CGRect] = []
+        let bounds = CGRect(x: 0, y: 0, width: 660, height: 216)
+        for top in [0, 100, 200] {
+            for left in [0, 305, 627] {
+                let marks = (0..<4).map { i in CGRect(x: left + i * 8, y: top, width: 7, height: 8) }
+                let points = GuidePlacement.centers(marks, in: bounds.size)
+                XCTAssertEqual(points.count, 4)
+                var accepted: [CGRect] = []
                 for point in points {
-                    let tag = CGRect(x:point.x-15,y:point.y-12,width:30,height:24)
+                    let tag = CGRect(x: point.x - 15, y: point.y - 12, width: 30, height: 24)
                     XCTAssertTrue(bounds.contains(tag))
-                    XCTAssertFalse(accepted.contains(where:{ $0.intersects(tag) }))
+                    XCTAssertFalse(accepted.contains(where: { $0.intersects(tag) }))
                     accepted.append(tag)
                 }
             }
@@ -42,59 +44,59 @@ final class GeometryTests: XCTestCase {
 
     func testSpokenLocationsFollowDisplayOrientation() {
         let size = PixelSize(width: 960, height: 540)
-        XCTAssertEqual(PixelBox(x:500,y:40,width:63,height:70).position(in:size),"top center")
-        XCTAssertEqual(PixelBox(x:760,y:420,width:120,height:50).position(in:size),"bottom right")
-        XCTAssertEqual(PixelBox(x:460,y:200,width:130,height:100).position(in:size),"center")
+        XCTAssertEqual(PixelBox(x: 500, y: 40, width: 63, height: 70).position(in: size), "top center")
+        XCTAssertEqual(PixelBox(x: 760, y: 420, width: 120, height: 50).position(in: size), "bottom right")
+        XCTAssertEqual(PixelBox(x: 460, y: 200, width: 130, height: 100).position(in: size), "center")
     }
 
     func testHalfOpenIntersectionAndClipping() {
         XCTAssertFalse(first.intersects(second))
-        XCTAssertTrue(first.expanded(by:1,in:size).intersects(second))
-        XCTAssertEqual(first.union(second), PixelBox(x:10,y:10,width:60,height:40))
-        XCTAssertEqual(first.expanded(by:130,in:size),PixelBox(x:0,y:0,width:120,height:80))
-        XCTAssertFalse(PixelBox(x:0,y:0,width:0,height:1).isInside(size))
+        XCTAssertTrue(first.expanded(by: 1, in: size).intersects(second))
+        XCTAssertEqual(first.union(second), PixelBox(x: 10, y: 10, width: 60, height: 40))
+        XCTAssertEqual(first.expanded(by: 130, in: size), PixelBox(x: 0, y: 0, width: 120, height: 80))
+        XCTAssertFalse(PixelBox(x: 0, y: 0, width: 0, height: 1).isInside(size))
     }
 
     func testDisplayAndSourceCoordinates() {
-        let window = CGRect(x:15,y:50,width:480,height:640)
-        let fitted = size.fit(in:window)
-        XCTAssertEqual(fitted,CGRect(x:15,y:210,width:480,height:320))
-        XCTAssertEqual(first.displayed(in:fitted,canvas:size),CGRect(x:55,y:250,width:120,height:160))
-        let output = PixelSize(width:317,height:197)
-        XCTAssertEqual(first.scaled(from:size,to:output).right,second.scaled(from:size,to:output).x)
-        XCTAssertEqual(PixelBox(x:0,y:0,width:120,height:80).scaled(from:size,to:output).area,output.pixels)
+        let window = CGRect(x: 15, y: 50, width: 480, height: 640)
+        let fitted = size.fit(in: window)
+        XCTAssertEqual(fitted, CGRect(x: 15, y: 210, width: 480, height: 320))
+        XCTAssertEqual(first.displayed(in: fitted, canvas: size), CGRect(x: 55, y: 250, width: 120, height: 160))
+        let output = PixelSize(width: 317, height: 197)
+        XCTAssertEqual(first.scaled(from: size, to: output).right, second.scaled(from: size, to: output).x)
+        XCTAssertEqual(PixelBox(x: 0, y: 0, width: 120, height: 80).scaled(from: size, to: output).area, output.pixels)
     }
 
     func testRasterBoundsForPortraitPanoramicOddAndRetina() {
-        for w in stride(from:32,through:5120,by:33) {
-            for h in stride(from:32,through:5120,by:107) {
-                let original = PixelSize(width:w,height:h)
+        for w in stride(from: 32, through: 5120, by: 33) {
+            for h in stride(from: 32, through: 5120, by: 107) {
+                let original = PixelSize(width: w, height: h)
                 let s = original.workingSize()
                 XCTAssertTrue(s.width > 0 && s.height > 0)
-                XCTAssertLessThanOrEqual(s.width,min(1800,w))
-                XCTAssertLessThanOrEqual(s.height,min(1800,h))
-                XCTAssertLessThanOrEqual(s.pixels,1_440_000)
-                XCTAssertTrue(s.width.isMultiple(of:2) && s.height.isMultiple(of:2))
-                XCTAssertEqual(s.workingSize(),s)
+                XCTAssertLessThanOrEqual(s.width, min(1800, w))
+                XCTAssertLessThanOrEqual(s.height, min(1800, h))
+                XCTAssertLessThanOrEqual(s.pixels, 1_440_000)
+                XCTAssertTrue(s.width.isMultiple(of: 2) && s.height.isMultiple(of: 2))
+                XCTAssertEqual(s.workingSize(), s)
             }
         }
     }
 
     func testEditorSelectionOverlapAndResize() {
-        var draft = AreaDraft(size:size,boxes:[first,second])
-        draft.nudge(dx:1,dy:0,resize:false)
+        var draft = AreaDraft(size: size, boxes: [first, second])
+        draft.nudge(dx: 1, dy: 0, resize: false)
         XCTAssertNotNil(draft.message)
-        XCTAssertEqual(draft.boxes,[first,second])
+        XCTAssertEqual(draft.boxes, [first, second])
         draft.select(1)
-        draft.nudge(dx:500,dy:500,resize:false)
-        XCTAssertEqual(draft.selectedBox?.right,120)
-        XCTAssertEqual(draft.selectedBox?.bottom,80)
-        draft.nudge(dx:-400,dy:-400,resize:true)
-        XCTAssertEqual(draft.selectedBox?.area,64)
+        draft.nudge(dx: 500, dy: 500, resize: false)
+        XCTAssertEqual(draft.selectedBox?.right, 120)
+        XCTAssertEqual(draft.selectedBox?.bottom, 80)
+        draft.nudge(dx: -400, dy: -400, resize: true)
+        XCTAssertEqual(draft.selectedBox?.area, 64)
         draft.removeSelected()
-        XCTAssertEqual(draft.selected,0)
+        XCTAssertEqual(draft.selected, 0)
         draft.select(9)
-        XCTAssertEqual(draft.selectedBox,first)
+        XCTAssertEqual(draft.selectedBox, first)
         draft.removeSelected()
         XCTAssertNil(draft.selected)
         draft.removeSelected()
@@ -102,20 +104,20 @@ final class GeometryTests: XCTestCase {
     }
 
     func testEditorAddsDisjointRegionsAndRejectsImpossibleOnes() {
-        var draft = AreaDraft(size:size,boxes:[])
+        var draft = AreaDraft(size: size, boxes: [])
         for _ in 0...5 { draft.add() }
-        XCTAssertEqual(draft.boxes.count,4)
-        for (i,box) in draft.boxes.enumerated() {
+        XCTAssertEqual(draft.boxes.count, 4)
+        for (i, box) in draft.boxes.enumerated() {
             XCTAssertTrue(box.isInside(size))
-            for other in draft.boxes.dropFirst(i+1) { XCTAssertFalse(other.intersects(box)) }
+            for other in draft.boxes.dropFirst(i + 1) { XCTAssertFalse(other.intersects(box)) }
         }
         let old = draft.boxes
-        draft.propose(PixelBox(x:0,y:0,width:3,height:8))
-        XCTAssertEqual(draft.boxes,old)
+        draft.propose(PixelBox(x: 0, y: 0, width: 3, height: 8))
+        XCTAssertEqual(draft.boxes, old)
         XCTAssertNotNil(draft.message)
-        draft = AreaDraft(size:size,boxes:[PixelBox(x:0,y:0,width:120,height:80)])
+        draft = AreaDraft(size: size, boxes: [PixelBox(x: 0, y: 0, width: 120, height: 80)])
         draft.add()
         XCTAssertNotNil(draft.message)
-        XCTAssertEqual(draft.boxes.count,1)
+        XCTAssertEqual(draft.boxes.count, 1)
     }
 }

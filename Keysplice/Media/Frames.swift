@@ -38,8 +38,9 @@ struct Picture: Sendable {
             let source = raw.assumingMemoryBound(to: UInt8.self)
             var data = Data(count: length)
             let written = data.withUnsafeMutableBytes { ptr in
-                compression_encode_buffer(ptr.baseAddress!.assumingMemoryBound(to: UInt8.self),
-                                          length, source, length, scratch, COMPRESSION_LZ4)
+                compression_encode_buffer(
+                    ptr.baseAddress!.assumingMemoryBound(to: UInt8.self),
+                    length, source, length, scratch, COMPRESSION_LZ4)
             }
             if written == 0 || written == length {
                 bytes = Data(bytes: source, count: length)
@@ -54,7 +55,8 @@ struct Picture: Sendable {
                     memcpy(dest, src.baseAddress!, count)
                     return true
                 }
-                return compression_decode_buffer(dest.assumingMemoryBound(to: UInt8.self), count,
+                return compression_decode_buffer(
+                    dest.assumingMemoryBound(to: UInt8.self), count,
                     src.baseAddress!.assumingMemoryBound(to: UInt8.self), bytes.count, nil, COMPRESSION_LZ4) == count
             }
         }
@@ -90,9 +92,10 @@ struct Picture: Sendable {
             }
         }
         guard valid, let provider = CGDataProvider(data: buffer as CFData) else { return nil }
-        return CGImage(width: size.width, height: size.height, bitsPerComponent: 8, bitsPerPixel: 32,
-                       bytesPerRow: size.width * 4, space: FrameFormat.colorSpace, bitmapInfo: FrameFormat.info,
-                       provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
+        return CGImage(
+            width: size.width, height: size.height, bitsPerComponent: 8, bitsPerPixel: 32,
+            bytesPerRow: size.width * 4, space: FrameFormat.colorSpace, bitmapInfo: FrameFormat.info,
+            provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
     }
 }
 
@@ -146,8 +149,8 @@ final class TileEncoder {
 }
 
 enum FrameFormat {
-    static let info = CGBitmapInfo(rawValue: CGBitmapInfo.byteOrder32Little.rawValue |
-                                  CGImageAlphaInfo.premultipliedFirst.rawValue)
+    static let info = CGBitmapInfo(
+        rawValue: CGBitmapInfo.byteOrder32Little.rawValue | CGImageAlphaInfo.premultipliedFirst.rawValue)
     static let colorSpace = CGColorSpace(name: CGColorSpace.sRGB)!
 }
 

@@ -22,15 +22,16 @@ import AppKit
                 app.deck.targetPasteboard.releaseGlobally()
                 print("PASS")
                 if app.deck.available && !app.deck.hasUnsavedTake {
-                    try audit.standard(#selector(NSApplication.terminate(_:)),window:false)
+                    try audit.standard(#selector(NSApplication.terminate(_:)), window: false)
                 } else {
                     // Only diagnostic subroutines can finish with a throwaway take.
                     app.deck.quitting = true
                     NSApp.terminate(nil)
                 }
             } catch {
-                try? Data("FAILED \(error)".utf8).write(to:audit.root.appendingPathComponent("failure.txt"),options:.withoutOverwriting)
-                print("FAILED",error)
+                try? Data("FAILED \(error)".utf8).write(
+                    to: audit.root.appendingPathComponent("failure.txt"), options: .withoutOverwriting)
+                print("FAILED", error)
                 exit(2)
             }
         }
@@ -51,7 +52,7 @@ import AppKit
             throw CheckFailure("No backing store at \(v.bounds), minimum \(window.minSize)")
         }
         v.cacheDisplay(in: v.bounds, to: rep)
-        let url = root.appendingPathComponent(name+".png")
+        let url = root.appendingPathComponent(name + ".png")
         guard let data = rep.representation(using: .png, properties: [:]) else {
             throw CheckFailure("Failed to encode \(name)")
         }
@@ -61,10 +62,11 @@ import AppKit
 
     func key(_ letter: String, _ code: UInt16 = 0, mods: NSEvent.ModifierFlags = []) {
         for type in [NSEvent.EventType.keyDown, .keyUp] {
-            let e = NSEvent.keyEvent(with: type, location: .zero, modifierFlags: mods,
-                                     timestamp: ProcessInfo.processInfo.systemUptime,
-                                     windowNumber: window.windowNumber, context: nil, characters: letter,
-                                     charactersIgnoringModifiers: letter, isARepeat: false, keyCode: code)!
+            let e = NSEvent.keyEvent(
+                with: type, location: .zero, modifierFlags: mods,
+                timestamp: ProcessInfo.processInfo.systemUptime,
+                windowNumber: window.windowNumber, context: nil, characters: letter,
+                charactersIgnoringModifiers: letter, isARepeat: false, keyCode: code)!
             window.sendEvent(e)
         }
     }
@@ -87,18 +89,18 @@ import AppKit
         }
         try await pause(400)
         try snapshot("01-stage")
-        key("d",2)
+        key("d", 2)
         try await pause(275)
         try snapshot("02-twist")
         key("a")
-        key("f",3)
+        key("f", 3)
         try await pause(180)
         try snapshot("03-chord")
-        key("s",1)
-        key("d",2)
+        key("s", 1)
+        key("d", 2)
         try await pause(2450)
         try snapshot("04-take")
-        key(" ",49)
+        key(" ", 49)
         try await pause(320)
         try snapshot("05-replay")
         deck.stop()

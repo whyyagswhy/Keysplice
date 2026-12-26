@@ -2,8 +2,9 @@ import SwiftUI
 
 extension Color {
     init(hex: Int, opacity: Double = 1) {
-        self.init(.sRGB, red: Double((hex >> 16) & 255) / 255, green: Double((hex >> 8) & 255) / 255,
-                  blue: Double(hex & 255) / 255, opacity: opacity)
+        self.init(
+            .sRGB, red: Double((hex >> 16) & 255) / 255, green: Double((hex >> 8) & 255) / 255,
+            blue: Double(hex & 255) / 255, opacity: opacity)
     }
 }
 
@@ -30,7 +31,7 @@ struct Mark: View {
         HStack(spacing: 2) {
             ForEach(0..<4) { i in
                 RoundedRectangle(cornerRadius: 1.5).frame(width: 4.7, height: 17.5)
-                    .offset(y: (1.5-CGFloat(i)) * 2.8)
+                    .offset(y: (1.5 - CGFloat(i)) * 2.8)
             }
         }
         .rotationEffect(.degrees(16))

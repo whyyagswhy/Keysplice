@@ -1,5 +1,5 @@
-import Accelerate
 import AVFoundation
+import Accelerate
 import Compression
 import CoreImage
 
@@ -16,12 +16,17 @@ enum Decoder {
         let accessed = url.startAccessingSecurityScopedResource()
         defer { if accessed { url.stopAccessingSecurityScopedResource() } }
         guard FileManager.default.isReadableFile(atPath: url.path),
-              let metadata = try? url.resourceValues(forKeys: [.isRegularFileKey, .fileSizeKey]),
-              metadata.isRegularFile == true else { throw ClipError.cannotRead }
+            let metadata = try? url.resourceValues(forKeys: [.isRegularFileKey, .fileSizeKey]),
+            metadata.isRegularFile == true
+        else { throw ClipError.cannotRead }
         guard (metadata.fileSize ?? 0) <= 800_000_000 else { throw ClipError.fileLimit }
         // Only a local, self-contained container. Never follow network references embedded in a movie.
-        let asset = AVURLAsset(url: url, options: [AVURLAssetReferenceRestrictionsKey:
-            AVAssetReferenceRestrictions.forbidAll.rawValue])
+        let asset = AVURLAsset(
+            url: url,
+            options: [
+                AVURLAssetReferenceRestrictionsKey:
+                    AVAssetReferenceRestrictions.forbidAll.rawValue
+            ])
         try Task.checkCancellation()
         let duration = try await asset.load(.duration).seconds
         try Task.checkCancellation()
@@ -38,9 +43,11 @@ enum Decoder {
         let size = original.workingSize()
         let rate = nominal.isFinite && nominal >= 10 ? Int(min(60, nominal.rounded())) : 30
         let reader = try AVAssetReader(asset: asset)
-        let output = AVAssetReaderTrackOutput(track: track, outputSettings: [
-            kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA
-        ])
+        let output = AVAssetReaderTrackOutput(
+            track: track,
+            outputSettings: [
+                kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA
+            ])
         output.alwaysCopiesSampleData = false
         guard reader.canAdd(output) else { throw ClipError.unreadable }
         reader.add(output)
@@ -65,14 +72,16 @@ enum Decoder {
         guard reader.status == .completed else { throw ClipError.unreadable }
         guard bank.frames.count >= 2 else { throw ClipError.tooShort }
         let suggestions = bank.field.suggestions()
-        return Clip(url: url, size: size, original: original, rate: rate, frames: bank.frames,
-                    field: bank.field, suggestions: suggestions)
+        return Clip(
+            url: url, size: size, original: original, rate: rate, frames: bank.frames,
+            field: bank.field, suggestions: suggestions)
     }
 }
 
 private final class Scratch {
-    let compression = UnsafeMutableRawPointer.allocate(byteCount: max(1, compression_encode_scratch_buffer_size(COMPRESSION_LZ4)),
-                                                        alignment: 64)
+    let compression = UnsafeMutableRawPointer.allocate(
+        byteCount: max(1, compression_encode_scratch_buffer_size(COMPRESSION_LZ4)),
+        alignment: 64)
     let image: UnsafeMutableRawPointer
     let encoder: TileEncoder
     lazy var context = CIContext(options: [.cacheIntermediates: false, .workingColorSpace: NSNull()])
@@ -127,31 +136,39 @@ private struct Bank {
             guard let source = CVPixelBufferGetBaseAddress(pixel) else { throw ClipError.unreadable }
             let stride = CVPixelBufferGetBytesPerRow(pixel)
             if CVPixelBufferGetWidth(pixel) == size.width && CVPixelBufferGetHeight(pixel) == size.height
-                && stride == size.width * 4 {
+                && stride == size.width * 4
+            {
                 try store(source)
                 return
             }
-            var input = vImage_Buffer(data: source, height: vImagePixelCount(CVPixelBufferGetHeight(pixel)),
-                                      width: vImagePixelCount(CVPixelBufferGetWidth(pixel)), rowBytes: stride)
-            var output = vImage_Buffer(data: scratch.image, height: vImagePixelCount(size.height),
-                                       width: vImagePixelCount(size.width), rowBytes: size.width * 4)
+            var input = vImage_Buffer(
+                data: source, height: vImagePixelCount(CVPixelBufferGetHeight(pixel)),
+                width: vImagePixelCount(CVPixelBufferGetWidth(pixel)), rowBytes: stride)
+            var output = vImage_Buffer(
+                data: scratch.image, height: vImagePixelCount(size.height),
+                width: vImagePixelCount(size.width), rowBytes: size.width * 4)
             guard vImageScale_ARGB8888(&input, &output, nil, vImage_Flags(kvImageDoNotTile)) == kvImageNoError
-                else { throw ClipError.unreadable }
+            else { throw ClipError.unreadable }
         } else {
             // Track coordinates count rows from the top. Core Image counts from the bottom.
             // Conjugate the linear part by a vertical reflection. Origin normalization below
             // absorbs the translation, including the track's quarter-turn offset.
-            let adjusted = CGAffineTransform(a: transform.a, b: -transform.b, c: -transform.c,
-                                             d: transform.d, tx: 0, ty: 0)
+            let adjusted = CGAffineTransform(
+                a: transform.a, b: -transform.b, c: -transform.c,
+                d: transform.d, tx: 0, ty: 0)
             let image = CIImage(cvPixelBuffer: pixel, options: [.colorSpace: NSNull()]).transformed(by: adjusted)
             guard image.extent.width.isFinite, image.extent.height.isFinite,
-                  image.extent.width > 0, image.extent.height > 0 else { throw ClipError.unusableSize }
+                image.extent.width > 0, image.extent.height > 0
+            else { throw ClipError.unusableSize }
             let origin = image.extent.origin
             let normalized = image.transformed(by: .init(translationX: -origin.x, y: -origin.y))
-                .transformed(by: .init(scaleX: CGFloat(size.width) / image.extent.width,
-                                       y: CGFloat(size.height) / image.extent.height))
-            scratch.context.render(normalized, toBitmap: scratch.image, rowBytes: size.width * 4,
-                                   bounds: size.rect, format: .BGRA8, colorSpace: nil)
+                .transformed(
+                    by: .init(
+                        scaleX: CGFloat(size.width) / image.extent.width,
+                        y: CGFloat(size.height) / image.extent.height))
+            scratch.context.render(
+                normalized, toBitmap: scratch.image, rowBytes: size.width * 4,
+                bounds: size.rect, format: .BGRA8, colorSpace: nil)
         }
         try store(scratch.image)
     }

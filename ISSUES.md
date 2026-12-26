@@ -162,3 +162,5 @@ The demo teaches the keys. The first useful thing I want to do with my own file 
 
 * R2.15 verified. All seven transition widths passed both button containment and title width. The 815 pt capture now shows “Kinetic”. NSApplication dispatch recognized one long S and ignored seven repeats. Checked the ruler focus ring and forward and reverse stepping.
 * R2.17. Window capture of a request received during export revealed a stale present tense. The underlying status already read “Movie exported” while the alert still said “Export in progress”. Describe what happened at the time of opening. Retest with a short export and the alert left on screen.
+
+* R2.17 resolved. Repeated all three native interruptions through separate window-level confirmations. The [replacement alert](Documentation/Evidence/22a-busy.png), [file dialog alert](Documentation/Evidence/23a-busy.png) and [export alert](Documentation/Evidence/28a-busy.png) show the reason and the next action. The last now explains the past event even after “Movie exported” appears. The app reopened, decoded and checked the finished file.

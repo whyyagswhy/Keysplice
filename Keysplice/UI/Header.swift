@@ -26,24 +26,41 @@ struct Header: View {
             }
             Spacer(minLength: 0)
             HStack(spacing: 3) {
-                Button { deck.chooseClip() } label: { Label(compact ? "Open" : "Open Clip", systemImage: "folder") }
-                    .accessibilityLabel("Open Clip")
-                    .help("Open a screen recording  (⌘O)")
-                Button { deck.beginEditing() } label: { Label("Areas", systemImage: "viewfinder") }
-                    .help("Adjust playable areas  (⌘R)")
-                    .disabled(!deck.ready)
-                Button { deck.copyTiming() } label: {
-                    if compact { Image(systemName: "doc.on.doc") }
-                    else { Label("Copy Timing", systemImage: "doc.on.doc") }
+                Button {
+                    deck.chooseClip()
+                } label: {
+                    Label(compact ? "Open" : "Open Clip", systemImage: "folder")
                 }
-                    .accessibilityLabel("Copy timing sheet")
-                    .help("Copy area bounds, start times and changes  (⌘C)")
-                    .disabled(!deck.hasTake)
+                .accessibilityLabel("Open Clip")
+                .help("Open a screen recording  (⌘O)")
+                Button {
+                    deck.beginEditing()
+                } label: {
+                    Label("Areas", systemImage: "viewfinder")
+                }
+                .help("Adjust playable areas  (⌘R)")
+                .disabled(!deck.ready)
+                Button {
+                    deck.copyTiming()
+                } label: {
+                    if compact {
+                        Image(systemName: "doc.on.doc")
+                    } else {
+                        Label("Copy Timing", systemImage: "doc.on.doc")
+                    }
+                }
+                .accessibilityLabel("Copy timing sheet")
+                .help("Copy area bounds, start times and changes  (⌘C)")
+                .disabled(!deck.hasTake)
                 Divider().frame(height: 19).padding(.horizontal, 6)
-                Button { deck.exportPanel() } label: { Label("Export", systemImage: "square.and.arrow.up") }
-                    .buttonStyle(SmallControl(prominent: true))
-                    .help("Export a silent movie  (⌘E)")
-                    .disabled(!deck.hasTake)
+                Button {
+                    deck.exportPanel()
+                } label: {
+                    Label("Export", systemImage: "square.and.arrow.up")
+                }
+                .buttonStyle(SmallControl(prominent: true))
+                .help("Export a silent movie  (⌘E)")
+                .disabled(!deck.hasTake)
             }
             .fixedSize()
             .buttonStyle(SmallControl())

@@ -26,7 +26,10 @@ extension Deck {
         panel.beginSheetModal(for: window) { [weak self] result in
             if result == .OK, let url = panel.url {
                 #if KEYSPLICE_AUDIT
-                guard url.deletingLastPathComponent().standardizedFileURL.path == self?.auditDirectory?.standardizedFileURL.path else { return }
+                guard
+                    url.deletingLastPathComponent().standardizedFileURL.path
+                        == self?.auditDirectory?.standardizedFileURL.path
+                else { return }
                 #endif
                 self?.request(.load(url))
             }
@@ -76,10 +79,15 @@ extension Deck {
         panel.beginSheetModal(for: window) { [weak self] response in
             if response == .OK, let url = panel.url {
                 #if KEYSPLICE_AUDIT
-                let inside = url.deletingLastPathComponent().standardizedFileURL.path == self?.auditDirectory?.standardizedFileURL.path
+                let inside =
+                    url.deletingLastPathComponent().standardizedFileURL.path
+                    == self?.auditDirectory?.standardizedFileURL.path
                 if let dir = self?.auditDirectory {
-                    let message = "service confirmed. Inside expected folder \(inside), filename as expected \(url.lastPathComponent == "Transfer Take.mp4")"
-                    try? Data(message.utf8).write(to: dir.deletingLastPathComponent().appendingPathComponent("save.txt"),options:.withoutOverwriting)
+                    let message =
+                        "service confirmed. Inside expected folder \(inside), filename as expected \(url.lastPathComponent == "Transfer Take.mp4")"
+                    try? Data(message.utf8).write(
+                        to: dir.deletingLastPathComponent().appendingPathComponent("save.txt"),
+                        options: .withoutOverwriting)
                 }
                 guard inside else { return }
                 #endif
@@ -107,7 +115,8 @@ extension Deck {
             } catch is CancellationError {
                 return
             } catch {
-                let text = (error as? MovieExport.Failure)?.localizedDescription ?? ClipError.writing.localizedDescription
+                let text =
+                    (error as? MovieExport.Failure)?.localizedDescription ?? ClipError.writing.localizedDescription
                 await self?.wrote(number: number, state: snapshot, error: text)
             }
         }
@@ -147,10 +156,12 @@ extension Deck {
         bannerIsError = error
         banner = message
         if let window {
-            NSAccessibility.post(element: window, notification: .announcementRequested, userInfo: [
-                .announcement: message,
-                .priority: NSAccessibilityPriorityLevel.medium.rawValue
-            ])
+            NSAccessibility.post(
+                element: window, notification: .announcementRequested,
+                userInfo: [
+                    .announcement: message,
+                    .priority: NSAccessibilityPriorityLevel.medium.rawValue,
+                ])
         }
         messageTask?.cancel()
         messageTask = Task { [weak self] in

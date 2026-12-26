@@ -309,7 +309,10 @@ import Observation
     }
 
     func undo() {
-        if activity == .live { stop(discard: true); return }
+        if activity == .live {
+            stop(discard: true)
+            return
+        }
         stop()
         history.undo()
         channel = hasTake ? .take : .source
@@ -344,7 +347,9 @@ extension Deck {
     func autoAreas() {
         guard let clip, editor != nil else { return }
         editor = AreaDraft(size: clip.size, boxes: clip.suggestions.map(\.box))
-        if clip.suggestions.isEmpty { editor?.message = "No distinct motion found. Draw an area around a moving detail." }
+        if clip.suggestions.isEmpty {
+            editor?.message = "No distinct motion found. Draw an area around a moving detail."
+        }
     }
 
     var editorDescription: String {

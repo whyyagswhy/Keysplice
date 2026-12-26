@@ -24,8 +24,10 @@ extension KeyspliceApp: NSMenuItemValidation {
             return section
         }
 
-        func command(_ section: NSMenu, _ title: String, _ id: Command, _ key: String,
-                     _ mods: NSEvent.ModifierFlags = .command) {
+        func command(
+            _ section: NSMenu, _ title: String, _ id: Command, _ key: String,
+            _ mods: NSEvent.ModifierFlags = .command
+        ) {
             let item = section.addItem(withTitle: title, action: #selector(invoke(_:)), keyEquivalent: key)
             item.tag = id.rawValue
             item.keyEquivalentModifierMask = mods
@@ -52,7 +54,7 @@ extension KeyspliceApp: NSMenuItemValidation {
 
         let edit = category("Edit")
         command(edit, "Undo", .undo, "z")
-        command(edit, "Redo", .redo, "z", [.command,.shift])
+        command(edit, "Redo", .redo, "z", [.command, .shift])
         edit.addItem(.separator())
         command(edit, "Copy Timing Sheet", .copy, "c")
         command(edit, "Adjust Areas…", .edit, "r")
@@ -72,7 +74,8 @@ extension KeyspliceApp: NSMenuItemValidation {
         let view = category("View")
         command(view, "Show Key Guides", .guides, "g", [])
         view.addItem(.separator())
-        let fullScreen = view.addItem(withTitle: "Enter Full Screen", action: #selector(NSWindow.toggleFullScreen(_:)), keyEquivalent: "f")
+        let fullScreen = view.addItem(
+            withTitle: "Enter Full Screen", action: #selector(NSWindow.toggleFullScreen(_:)), keyEquivalent: "f")
         fullScreen.identifier = NSUserInterfaceItemIdentifier("KeyspliceFullScreen")
         fullScreen.keyEquivalentModifierMask = [.control, .command]
         let windows = category("Window")
@@ -148,13 +151,21 @@ extension Deck {
     }
 
     func escape() {
-        if loading { cancelOpen() }
-        else if exporting { cancelExport() }
-        else if problem != nil { problem = nil }
-        else if pending != nil { pending = nil }
-        else if showGuide { showGuide = false }
-        else if editor != nil { endEditing(apply: false) }
-        else if activity != .idle { stop(discard: activity == .live) }
+        if loading {
+            cancelOpen()
+        } else if exporting {
+            cancelExport()
+        } else if problem != nil {
+            problem = nil
+        } else if pending != nil {
+            pending = nil
+        } else if showGuide {
+            showGuide = false
+        } else if editor != nil {
+            endEditing(apply: false)
+        } else if activity != .idle {
+            stop(discard: activity == .live)
+        }
     }
 
     func arrow(_ code: UInt16, flags: NSEvent.ModifierFlags) {
@@ -182,33 +193,57 @@ extension Deck {
             return false
         }
         guard !modified else { return false }
-        if e.keyCode == 53 { escape(); return true }
+        if e.keyCode == 53 {
+            escape()
+            return true
+        }
         if (123...126).contains(e.keyCode), editor != nil || (ready && e.keyCode < 125) {
             arrow(e.keyCode, flags: flags)
             return true
         }
         if flags.contains(.option) { return false }
         if e.keyCode == 36 || e.keyCode == 76 {
-            if editor != nil { endEditing(apply: true); return true }
-            if showGuide || pending != nil || problem != nil { escape(); return true }
+            if editor != nil {
+                endEditing(apply: true)
+                return true
+            }
+            if showGuide || pending != nil || problem != nil {
+                escape()
+                return true
+            }
         }
         if let index = Keys.names.firstIndex(of: name) {
             if e.isARepeat { return true }
-            if editor != nil { editor?.select(index) }
-            else { strike(index, at: e.timestamp, fromKeyboard: true) }
+            if editor != nil { editor?.select(index) } else { strike(index, at: e.timestamp, fromKeyboard: true) }
             return true
         }
         if editor != nil {
-            if name == "N" && !e.isARepeat { editor?.add(); return true }
-            if e.keyCode == 51 || e.keyCode == 117 { editor?.removeSelected(); return true }
+            if name == "N" && !e.isARepeat {
+                editor?.add()
+                return true
+            }
+            if e.keyCode == 51 || e.keyCode == 117 {
+                editor?.removeSelected()
+                return true
+            }
         }
         if ready {
             switch name {
-            case " ": if !e.isARepeat { space() }; return true
-            case "B": if !e.isARepeat { perform(.compare) }; return true
-            case "G": if !e.isARepeat { perform(.guides) }; return true
-            case "O": if !e.isARepeat { play(.source) }; return true
-            case "R": if !e.isARepeat { perform(.reset) }; return true
+            case " ":
+                if !e.isARepeat { space() }
+                return true
+            case "B":
+                if !e.isARepeat { perform(.compare) }
+                return true
+            case "G":
+                if !e.isARepeat { perform(.guides) }
+                return true
+            case "O":
+                if !e.isARepeat { play(.source) }
+                return true
+            case "R":
+                if !e.isARepeat { perform(.reset) }
+                return true
             default: break
             }
         }

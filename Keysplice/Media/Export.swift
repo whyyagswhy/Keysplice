@@ -16,8 +16,10 @@ enum MovieExport {
         }
     }
 
-    static func write(_ state: Arrangement, clip: Clip, to destination: URL,
-                      progress: @Sendable (Double) -> Void = { _ in }) async throws {
+    static func write(
+        _ state: Arrangement, clip: Clip, to destination: URL,
+        progress: @Sendable (Double) -> Void = { _ in }
+    ) async throws {
         let count = state.take.end(state.areas, rate: clip.rate)
         guard count > 0 else { throw Failure.empty }
         guard destination.isFileURL, destination.pathExtension.lowercased() == "mp4" else { throw Failure.invalid }
@@ -41,20 +43,22 @@ enum MovieExport {
             AVVideoColorPropertiesKey: [
                 AVVideoColorPrimariesKey: AVVideoColorPrimaries_ITU_R_709_2,
                 AVVideoTransferFunctionKey: AVVideoTransferFunction_ITU_R_709_2,
-                AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_709_2
+                AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_709_2,
             ],
             AVVideoCompressionPropertiesKey: [
                 AVVideoAverageBitRateKey: max(1_200_000, min(20_000_000, size.pixels * clip.rate / 4)),
                 AVVideoExpectedSourceFrameRateKey: clip.rate,
-                AVVideoMaxKeyFrameIntervalKey: clip.rate
-            ]
+                AVVideoMaxKeyFrameIntervalKey: clip.rate,
+            ],
         ]
         let input = AVAssetWriterInput(mediaType: .video, outputSettings: settings)
-        let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: input, sourcePixelBufferAttributes: [
-            kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA,
-            kCVPixelBufferWidthKey as String: size.width,
-            kCVPixelBufferHeightKey as String: size.height
-        ])
+        let adaptor = AVAssetWriterInputPixelBufferAdaptor(
+            assetWriterInput: input,
+            sourcePixelBufferAttributes: [
+                kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA,
+                kCVPixelBufferWidthKey as String: size.width,
+                kCVPixelBufferHeightKey as String: size.height,
+            ])
         guard writer.canAdd(input) else { throw ClipError.writing }
         writer.add(input)
         guard writer.startWriting() else { throw ClipError.writing }
@@ -72,7 +76,8 @@ enum MovieExport {
             try autoreleasepool {
                 var buffer: CVPixelBuffer?
                 guard CVPixelBufferPoolCreatePixelBuffer(nil, pool, &buffer) == kCVReturnSuccess, let buffer,
-                      let image = painter.composite(state, at: frame) else { throw ClipError.writing }
+                    let image = painter.composite(state, at: frame)
+                else { throw ClipError.writing }
                 try paint(image, to: buffer, size: size)
                 let time = CMTime(value: CMTimeValue(frame), timescale: CMTimeScale(clip.rate))
                 guard adaptor.append(buffer, withPresentationTime: time) else { throw ClipError.writing }
@@ -92,9 +97,10 @@ enum MovieExport {
         guard CVPixelBufferLockBaseAddress(buffer, []) == kCVReturnSuccess else { throw ClipError.writing }
         defer { CVPixelBufferUnlockBaseAddress(buffer, []) }
         guard let dst = CVPixelBufferGetBaseAddress(buffer),
-              let source = image.dataProvider?.data,
-              let bytes = CFDataGetBytePtr(source),
-              CFDataGetLength(source) >= size.pixels * 4 else { throw ClipError.writing }
+            let source = image.dataProvider?.data,
+            let bytes = CFDataGetBytePtr(source),
+            CFDataGetLength(source) >= size.pixels * 4
+        else { throw ClipError.writing }
         let stride = CVPixelBufferGetBytesPerRow(buffer)
         for line in 0..<size.height {
             memcpy(dst.advanced(by: line * stride), bytes.advanced(by: line * size.width * 4), size.width * 4)
@@ -113,7 +119,7 @@ enum TimingSheet {
             "Keysplice · \(name)",
             "Source \(clip.original.label) px · Study \(clip.size.label) px at \(clip.rate) fps · Take \(ms(total))",
             "Areas in source pixels (x, y, width, height from top left). Times start at frame zero.",
-            ""
+            "",
         ]
         for (i, area) in arrangement.areas.enumerated() {
             let b = area.box.scaled(from: clip.size, to: clip.original)

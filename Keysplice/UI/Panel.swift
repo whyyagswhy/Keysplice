@@ -39,8 +39,8 @@ struct Panel: View {
                             .frame(width: 46, height: 48)
                             .background(Finish.accents[i], in: RoundedRectangle(cornerRadius: 8))
                             .foregroundStyle(.black)
-                            .rotationEffect(.degrees(Double(i)*6-9))
-                            .offset(y: CGFloat(abs(Double(i)-1.5))*4)
+                            .rotationEffect(.degrees(Double(i) * 6 - 9))
+                            .offset(y: CGFloat(abs(Double(i) - 1.5)) * 4)
                     }
                 }.padding(.bottom, 8)
                 Text("Play a screen recording by hand")
@@ -68,7 +68,8 @@ private struct Guide: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 9) {
             Text("Play the timing yourself").font(.system(size: 22, weight: .semibold))
-            Text("Drop a short, steady recording. Each key plays one area. Everything else holds still.").foregroundStyle(.white.opacity(0.86))
+            Text("Drop a short, steady recording. Each key plays one area. Everything else holds still.")
+                .foregroundStyle(.white.opacity(0.86))
             Grid(alignment: .leading, horizontalSpacing: 24, verticalSpacing: 5) {
                 row("A  S  D  F", "Tap in any order. Repeating a key restarts it.")
                 row("Space", "Finish a take or play it back.")

@@ -26,8 +26,9 @@ struct PixelBox: Hashable, Sendable {
     func expanded(by pad: Int, in frame: PixelSize) -> Self {
         let left = max(0, x - pad)
         let top = max(0, y - pad)
-        return Self(x: left, y: top, width: min(frame.width, right + pad) - left,
-                    height: min(frame.height, bottom + pad) - top)
+        return Self(
+            x: left, y: top, width: min(frame.width, right + pad) - left,
+            height: min(frame.height, bottom + pad) - top)
     }
 
     func isInside(_ size: PixelSize) -> Bool {
@@ -37,15 +38,17 @@ struct PixelBox: Hashable, Sendable {
     func scaled(from fromSize: PixelSize, to toSize: PixelSize) -> Self {
         func horizontal(_ v: Int) -> Int { (v * toSize.width + fromSize.width / 2) / fromSize.width }
         func vertical(_ v: Int) -> Int { (v * toSize.height + fromSize.height / 2) / fromSize.height }
-        return Self(x: horizontal(x), y: vertical(y), width: horizontal(right) - horizontal(x),
-                    height: vertical(bottom) - vertical(y))
+        return Self(
+            x: horizontal(x), y: vertical(y), width: horizontal(right) - horizontal(x),
+            height: vertical(bottom) - vertical(y))
     }
 
     func displayed(in rect: CGRect, canvas: PixelSize) -> CGRect {
         let sx = rect.width / CGFloat(canvas.width)
         let sy = rect.height / CGFloat(canvas.height)
-        return CGRect(x: rect.minX + CGFloat(x) * sx, y: rect.minY + CGFloat(y) * sy,
-                      width: CGFloat(width) * sx, height: CGFloat(height) * sy)
+        return CGRect(
+            x: rect.minX + CGFloat(x) * sx, y: rect.minY + CGFloat(y) * sy,
+            width: CGFloat(width) * sx, height: CGFloat(height) * sy)
     }
 }
 
@@ -58,8 +61,9 @@ struct PixelSize: Hashable, Sendable {
 
     /// Keep the aspect ratio and make both dimensions even for 4:2:0 output.
     func workingSize(longEdge: Int = 1800, pixelLimit: Int = 1_440_000) -> PixelSize {
-        let scale = min(1.0, Double(longEdge) / Double(max(width, height)),
-                        (Double(pixelLimit) / Double(pixels)).squareRoot())
+        let scale = min(
+            1.0, Double(longEdge) / Double(max(width, height)),
+            (Double(pixelLimit) / Double(pixels)).squareRoot())
         func fit(_ value: Int) -> Int { max(2, 2 * Int((Double(value) * scale / 2).rounded(.down))) }
         return PixelSize(width: fit(width), height: fit(height))
     }
@@ -76,10 +80,12 @@ extension PixelBox {
     func position(in size: PixelSize) -> String {
         let horizontal = midX * 3 / max(1, size.width)
         let vertical = midY * 3 / max(1, size.height)
-        let rows = [["top left", "top center", "top right"],
-                    ["left", "center", "right"],
-                    ["bottom left", "bottom center", "bottom right"]]
-        return rows[min(2,max(0,vertical))][min(2,max(0,horizontal))]
+        let rows = [
+            ["top left", "top center", "top right"],
+            ["left", "center", "right"],
+            ["bottom left", "bottom center", "bottom right"],
+        ]
+        return rows[min(2, max(0, vertical))][min(2, max(0, horizontal))]
     }
 }
 
@@ -94,27 +100,27 @@ enum GuidePlacement {
             }
             let baseline = row.map(\.maxY).max() ?? rect.maxY
             var choices = [
-                CGPoint(x:rect.midX,y:baseline+19),
-                CGPoint(x:rect.midX,y:rect.maxY+19),
-                CGPoint(x:rect.midX,y:rect.minY-19),
-                CGPoint(x:rect.maxX+22,y:rect.midY),
-                CGPoint(x:rect.minX-22,y:rect.midY)
+                CGPoint(x: rect.midX, y: baseline + 19),
+                CGPoint(x: rect.midX, y: rect.maxY + 19),
+                CGPoint(x: rect.midX, y: rect.minY - 19),
+                CGPoint(x: rect.maxX + 22, y: rect.midY),
+                CGPoint(x: rect.minX - 22, y: rect.midY),
             ]
             // Dense groups of very small marks can be narrower than a label.
             for step in 1...4 {
-                for sign: CGFloat in [-1,1] {
-                    choices.append(CGPoint(x:rect.midX+sign*36*CGFloat(step),y:rect.maxY+19))
-                    choices.append(CGPoint(x:rect.midX,y:rect.maxY+19+sign*30*CGFloat(step)))
+                for sign: CGFloat in [-1, 1] {
+                    choices.append(CGPoint(x: rect.midX + sign * 36 * CGFloat(step), y: rect.maxY + 19))
+                    choices.append(CGPoint(x: rect.midX, y: rect.maxY + 19 + sign * 30 * CGFloat(step)))
                 }
             }
             var best = CGRect.null
             var bestCover = CGFloat.infinity
             for point in choices {
-                let x = min(max(21,point.x),stage.width-21)
-                let y = min(max(18,point.y),stage.height-18)
-                let zone = CGRect(x:x-17,y:y-14,width:34,height:28)
+                let x = min(max(21, point.x), stage.width - 21)
+                let y = min(max(18, point.y), stage.height - 18)
+                let zone = CGRect(x: x - 17, y: y - 14, width: 34, height: 28)
                 if reserved.contains(where: { $0.intersects(zone) }) { continue }
-                let obscured = rects.reduce(CGFloat.zero) { sum,other in
+                let obscured = rects.reduce(CGFloat.zero) { sum, other in
                     let part = zone.intersection(other)
                     return sum + (part.isNull ? 0 : part.width * part.height)
                 }
@@ -124,9 +130,9 @@ enum GuidePlacement {
                     if obscured == 0 { break }
                 }
             }
-            guard !best.isNull else { return CGPoint(x:rect.midX, y:rect.midY) }
+            guard !best.isNull else { return CGPoint(x: rect.midX, y: rect.midY) }
             reserved.append(best)
-            return CGPoint(x:best.midX, y:best.midY)
+            return CGPoint(x: best.midX, y: best.midY)
         }
     }
 }

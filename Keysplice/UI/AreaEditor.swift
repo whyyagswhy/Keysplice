@@ -4,7 +4,11 @@ struct AreaEditor: View {
     let deck: Deck
     let clip: Clip
 
-    private enum GestureMode { case create, move(Int), resize(Int) }
+    private enum GestureMode {
+        case create
+        case move(Int)
+        case resize(Int)
+    }
     @State private var mode: GestureMode?
     @State private var candidate: PixelBox?
 
@@ -17,12 +21,14 @@ struct AreaEditor: View {
                     ForEach(draft.boxes.indices, id: \.self) { i in
                         let original = draft.boxes[i]
                         let box = i == editingKey ? candidate ?? original : original
-                        outline(box.displayed(in: canvas, canvas: clip.size),
-                                key: i, selected: i == draft.selected || i == editingKey)
+                        outline(
+                            box.displayed(in: canvas, canvas: clip.size),
+                            key: i, selected: i == draft.selected || i == editingKey)
                     }
                     if let candidate, case .create = mode {
-                        outline(candidate.displayed(in: canvas, canvas: clip.size),
-                                key: min(draft.boxes.count, Keys.names.count-1), selected: true)
+                        outline(
+                            candidate.displayed(in: canvas, canvas: clip.size),
+                            key: min(draft.boxes.count, Keys.names.count - 1), selected: true)
                     }
                 }
             }
@@ -72,48 +78,52 @@ struct AreaEditor: View {
     }
 
     private func drag(_ value: PointerSurface.Sample, on canvas: CGRect) {
-                if value.phase == .began {
-                    candidate = nil
-                    mode = nil
-                }
-                guard let draft = deck.editor, canvas.width > 0, canvas.height > 0 else { return }
-                let start = value.startLocation
-                if mode == nil {
-                    let rects = draft.boxes.map { $0.displayed(in: canvas, canvas: clip.size) }
-                    if let index = rects.lastIndex(where: { hypot($0.maxX-start.x, $0.maxY-start.y) < 15 }) {
-                        mode = .resize(index)
-                    } else if let index = rects.lastIndex(where: { $0.contains(start) }) {
-                        mode = .move(index)
-                    } else if canvas.contains(start) {
-                        mode = .create
-                    }
-                }
-                let sx = CGFloat(clip.size.width) / canvas.width, sy = CGFloat(clip.size.height) / canvas.height
-                let dx = Int((value.translation.width * sx).rounded())
-                let dy = Int((value.translation.height * sy).rounded())
-                switch mode {
-                case .create:
-                    let x = Int((start.x - canvas.minX) * sx), y = Int((start.y - canvas.minY) * sy)
-                    let endX = min(clip.size.width, max(0, x + dx)), endY = min(clip.size.height, max(0, y + dy))
-                    candidate = PixelBox(x: min(x,endX), y: min(y,endY),
-                                         width: abs(x-endX), height: abs(y-endY))
-                case .move(let index) where draft.boxes.indices.contains(index):
-                    var box = draft.boxes[index]
-                    box.x = min(max(0, box.x + dx), clip.size.width-box.width)
-                    box.y = min(max(0, box.y + dy), clip.size.height-box.height)
-                    candidate = box
-                case .resize(let index) where draft.boxes.indices.contains(index):
-                    var box = draft.boxes[index]
-                    box.width = max(8, min(box.width + dx, clip.size.width - box.x))
-                    box.height = max(8, min(box.height + dy, clip.size.height - box.y))
-                    candidate = box
-                default: break
-                }
-            if value.phase == .ended {
-                if let candidate { deck.editor?.propose(candidate, replacing: editingKey) }
-                candidate = nil
-                mode = nil
+        if value.phase == .began {
+            candidate = nil
+            mode = nil
+        }
+        guard let draft = deck.editor, canvas.width > 0, canvas.height > 0 else { return }
+        let start = value.startLocation
+        if mode == nil {
+            let rects = draft.boxes.map { $0.displayed(in: canvas, canvas: clip.size) }
+            if let index = rects.lastIndex(where: { hypot($0.maxX - start.x, $0.maxY - start.y) < 15 }) {
+                mode = .resize(index)
+            } else if let index = rects.lastIndex(where: { $0.contains(start) }) {
+                mode = .move(index)
+            } else if canvas.contains(start) {
+                mode = .create
             }
+        }
+        let sx = CGFloat(clip.size.width) / canvas.width
+        let sy = CGFloat(clip.size.height) / canvas.height
+        let dx = Int((value.translation.width * sx).rounded())
+        let dy = Int((value.translation.height * sy).rounded())
+        switch mode {
+        case .create:
+            let x = Int((start.x - canvas.minX) * sx)
+            let y = Int((start.y - canvas.minY) * sy)
+            let endX = min(clip.size.width, max(0, x + dx))
+            let endY = min(clip.size.height, max(0, y + dy))
+            candidate = PixelBox(
+                x: min(x, endX), y: min(y, endY),
+                width: abs(x - endX), height: abs(y - endY))
+        case .move(let index) where draft.boxes.indices.contains(index):
+            var box = draft.boxes[index]
+            box.x = min(max(0, box.x + dx), clip.size.width - box.width)
+            box.y = min(max(0, box.y + dy), clip.size.height - box.height)
+            candidate = box
+        case .resize(let index) where draft.boxes.indices.contains(index):
+            var box = draft.boxes[index]
+            box.width = max(8, min(box.width + dx, clip.size.width - box.x))
+            box.height = max(8, min(box.height + dy, clip.size.height - box.y))
+            candidate = box
+        default: break
+        }
+        if value.phase == .ended {
+            if let candidate { deck.editor?.propose(candidate, replacing: editingKey) }
+            candidate = nil
+            mode = nil
+        }
     }
 }
 
@@ -135,24 +145,35 @@ struct AreaControls: View {
             }
             HStack(spacing: 8) {
                 ForEach(draft.boxes.indices, id: \.self) { i in
-                    Button { deck.editor?.select(i) } label: {
+                    Button {
+                        deck.editor?.select(i)
+                    } label: {
                         Text(Keys.names[i]).font(.system(size: 17, weight: .bold, design: .monospaced))
                             .foregroundStyle(.black)
                             .frame(width: 39, height: 34)
                             .background(Finish.accents[i], in: RoundedRectangle(cornerRadius: 7))
-                            .overlay(RoundedRectangle(cornerRadius: 9).inset(by: -3)
-                                .stroke(draft.selected == i ? palette.ink : .clear, lineWidth: 2))
+                            .overlay(
+                                RoundedRectangle(cornerRadius: 9).inset(by: -3)
+                                    .stroke(draft.selected == i ? palette.ink : .clear, lineWidth: 2))
                     }
                     .buttonStyle(.plain)
                     .accessibilityLabel("Select area \(Keys.names[i])")
                     .accessibilityAddTraits(draft.selected == i ? .isSelected : [])
                 }
-                Button { deck.editor?.add() } label: { Label("Add", systemImage: "plus") }
-                    .disabled(draft.boxes.count == 4)
-                    .help("Add area (N)")
-                Button { deck.editor?.removeSelected() } label: { Label("Remove", systemImage: "minus") }
-                    .disabled(draft.selected == nil)
-                    .help("Remove selected area (Delete)")
+                Button {
+                    deck.editor?.add()
+                } label: {
+                    Label("Add", systemImage: "plus")
+                }
+                .disabled(draft.boxes.count == 4)
+                .help("Add area (N)")
+                Button {
+                    deck.editor?.removeSelected()
+                } label: {
+                    Label("Remove", systemImage: "minus")
+                }
+                .disabled(draft.selected == nil)
+                .help("Remove selected area (Delete)")
                 Spacer()
                 Button("Clear All") { deck.clearAreas() }.disabled(draft.boxes.isEmpty)
                 Button("Auto Detect") { deck.autoAreas() }
@@ -162,8 +183,11 @@ struct AreaControls: View {
                 Text(deck.editorDescription)
                     .font(.system(size: 12, weight: .medium, design: .monospaced))
                 Spacer()
-                Text(deck.hasTake ? "New areas clear your take. Undo restores it." : "Arrows move  ·  Option + arrows resize")
-                    .font(.system(size: 12))
+                Text(
+                    deck.hasTake
+                        ? "New areas clear your take. Undo restores it." : "Arrows move  ·  Option + arrows resize"
+                )
+                .font(.system(size: 12))
             }.foregroundStyle(palette.muted)
         }
         .padding(.horizontal, 8)

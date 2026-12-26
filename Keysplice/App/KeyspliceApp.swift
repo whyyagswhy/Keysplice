@@ -23,12 +23,14 @@ final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
         // Supply the bundled artwork even when LaunchServices still has a generic icon
         // cached for a development build at the same path.
         if let url = Bundle.main.url(forResource: "Keysplice", withExtension: "icns"),
-           let art = NSImage(contentsOf: url) {
+            let art = NSImage(contentsOf: url)
+        {
             NSApp.applicationIconImage = art
         }
         let frame = NSRect(x: 0, y: 0, width: 1080, height: 710)
-        window = InstrumentWindow(contentRect: frame, styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
-                                  backing: .buffered, defer: false)
+        window = InstrumentWindow(
+            contentRect: frame, styleMask: [.titled, .closable, .miniaturizable, .resizable, .fullSizeContentView],
+            backing: .buffered, defer: false)
         window.deck = deck
         deck.window = window
         window.title = "Keysplice"
@@ -50,9 +52,11 @@ final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
         window.delegate = self
         window.center()
         installCommands()
-        NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(willSleep),
+        NSWorkspace.shared.notificationCenter.addObserver(
+            self, selector: #selector(willSleep),
             name: NSWorkspace.willSleepNotification, object: nil)
-        NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(didWake),
+        NSWorkspace.shared.notificationCenter.addObserver(
+            self, selector: #selector(didWake),
             name: NSWorkspace.didWakeNotification, object: nil)
         if initialFiles.isEmpty {
             deck.openDemo()
@@ -61,9 +65,10 @@ final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
             initialFiles.removeAll()
         }
         #if KEYSPLICE_AUDIT
-        if let base = CommandLine.arguments.firstIndex(of: "--audit"), CommandLine.arguments.indices.contains(base+1) {
+        if let base = CommandLine.arguments.firstIndex(of: "--audit"), CommandLine.arguments.indices.contains(base + 1)
+        {
             window.orderFront(nil)
-            Audit.run(self, path: CommandLine.arguments[base+1])
+            Audit.run(self, path: CommandLine.arguments[base + 1])
             return
         }
         #endif
@@ -73,8 +78,7 @@ final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
     func application(_ application: NSApplication, open urls: [URL]) {
         guard !urls.isEmpty else { return }
-        if window == nil { initialFiles += urls }
-        else { openFromFinder(urls) }
+        if window == nil { initialFiles += urls } else { openFromFinder(urls) }
     }
 
     private func openFromFinder(_ urls: [URL]) {
@@ -86,8 +90,8 @@ final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
                 alert.messageText = "Finish editing areas first"
                 alert.informativeText = "Choose Done or Cancel in Areas, then open the new movie again."
             } else if deck.exporting {
-                alert.messageText = "Export in progress"
-                alert.informativeText = "Finish or cancel the export before opening another movie."
+                alert.messageText = "Couldn’t open during export"
+                alert.informativeText = "Try opening the movie again once the export is complete."
             } else if deck.pending != nil {
                 alert.messageText = "Choose what to do with this take"
                 alert.informativeText = "Keep or discard your current take, then open the movie again."
@@ -107,11 +111,17 @@ final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     @objc func willSleep() { deck.stop() }
-    @objc func didWake() { deck.releaseAll(); deck.output?.displayFrame() }
+    @objc func didWake() {
+        deck.releaseAll()
+        deck.output?.displayFrame()
+    }
 
     func windowShouldClose(_ sender: NSWindow) -> Bool {
         if deck.exporting { return false }
-        if deck.editor != nil { deck.endEditing(apply: false); return false }
+        if deck.editor != nil {
+            deck.endEditing(apply: false)
+            return false
+        }
         if deck.hasUnsavedTake {
             deck.problem = nil
             deck.request(.quit)
@@ -149,7 +159,11 @@ final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
     func windowWillMiniaturize(_ notification: Notification) { deck.stop() }
     func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
-    func applicationWillTerminate(_ notification: Notification) { deck.cancelOpen(); deck.cancelExport(); deck.stop() }
+    func applicationWillTerminate(_ notification: Notification) {
+        deck.cancelOpen()
+        deck.cancelExport()
+        deck.stop()
+    }
 }
 
 final class InstrumentWindow: NSWindow {
@@ -157,8 +171,9 @@ final class InstrumentWindow: NSWindow {
 
     override func performKeyEquivalent(with event: NSEvent) -> Bool {
         if let deck, let next = deck.pending, attachedSheet == nil,
-           event.modifierFlags.intersection([.command, .shift, .option, .control]) == .command,
-           event.charactersIgnoringModifiers?.lowercased() == "d" {
+            event.modifierFlags.intersection([.command, .shift, .option, .control]) == .command,
+            event.charactersIgnoringModifiers?.lowercased() == "d"
+        {
             if !event.isARepeat { deck.fulfill(next) }
             return true
         }

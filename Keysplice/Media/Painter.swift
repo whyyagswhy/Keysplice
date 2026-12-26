@@ -39,14 +39,16 @@ final class Painter {
             guard let raw = data.baseAddress else { return false }
             for (i, box) in boxes.enumerated() where times[i] > 0 {
                 guard box.isInside(size), clip.frames.indices.contains(times[i]),
-                      overlay(clip.frames[times[i]], box: box, onto: raw) else { return false }
+                    overlay(clip.frames[times[i]], box: box, onto: raw)
+                else { return false }
             }
             return true
         }
         guard ok, let provider = CGDataProvider(data: output as CFData) else { return nil }
-        let image = CGImage(width: size.width, height: size.height, bitsPerComponent: 8, bitsPerPixel: 32,
-                            bytesPerRow: size.width * 4, space: FrameFormat.colorSpace, bitmapInfo: FrameFormat.info,
-                            provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
+        let image = CGImage(
+            width: size.width, height: size.height, bitsPerComponent: 8, bitsPerPixel: 32,
+            bytesPerRow: size.width * 4, space: FrameFormat.colorSpace, bitmapInfo: FrameFormat.info,
+            provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
         previous = times
         lastAreas = boxes
         lastImage = image
@@ -65,12 +67,14 @@ final class Painter {
                 let width = min(pitch, canvas.width - x)
                 let tileIndex = row * across + col
                 guard picture.tiles.indices.contains(tileIndex),
-                      picture.tiles[tileIndex].unpack(to: scratch, count: width * height * 4) else { return false }
-                let left = max(x, box.x), right = min(x + width, box.right)
+                    picture.tiles[tileIndex].unpack(to: scratch, count: width * height * 4)
+                else { return false }
+                let left = max(x, box.x)
+                let right = min(x + width, box.right)
                 for line in max(y, box.y)..<min(y + height, box.bottom) {
                     let dest = output.advanced(by: (line * canvas.width + left) * 4)
-                    let source = scratch.advanced(by: ((line-y) * width + left-x) * 4)
-                    memcpy(dest, source, (right-left) * 4)
+                    let source = scratch.advanced(by: ((line - y) * width + left - x) * 4)
+                    memcpy(dest, source, (right - left) * 4)
                 }
             }
         }

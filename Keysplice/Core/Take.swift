@@ -18,7 +18,8 @@ struct Take: Equatable, Sendable {
     /// Quantize once against the source cadence. Simultaneous keys stay simultaneous.
     mutating func strike(_ index: Int, frame: Int, rate: Int) {
         guard Keys.names.indices.contains(index), hits.count < Self.maxCount,
-              frame >= 0, frame < rate * Self.timeLimit else { return }
+            frame >= 0, frame < rate * Self.timeLimit
+        else { return }
         let moment = hits.isEmpty ? 0 : max(frame, hits.last?.frame ?? 0)
         let hit = Hit(area: index, frame: moment)
         if !hits.suffix(4).contains(hit) { hits.append(hit) }

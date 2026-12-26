@@ -60,10 +60,12 @@ private struct InstrumentKey: View {
                     .frame(width: narrow ? 19 : 30, height: 8)
             }
             Spacer(minLength: 0)
-            Trace(deck: deck, area: area, index: index,
-                  data: data,
-                  palette: palette, reduced: reduced)
-                .frame(height: min(30, capHeight * 0.32))
+            Trace(
+                deck: deck, area: area, index: index,
+                data: data,
+                palette: palette, reduced: reduced
+            )
+            .frame(height: min(30, capHeight * 0.32))
         }
     }
 
@@ -80,20 +82,26 @@ private struct InstrumentKey: View {
                     shoulder.fill(palette.side.gradient)
                     shoulder.strokeBorder(Color.black.opacity(0.25), lineWidth: 1)
                     face(width: proxy.size.width, capHeight: capHeight, down: down)
-                    .foregroundStyle(palette.ink)
-                    .padding(.horizontal, proxy.size.width < 202 ? 14 : 19)
-                    .padding(.vertical, min(15, capHeight * 0.12))
-                    .frame(height: capHeight)
-                    .background(shoulder.fill(LinearGradient(
-                        colors: [palette.key, palette.key.opacity(0.9)],
-                        startPoint: .top, endPoint: .bottom)))
-                    .background(shoulder.fill(accent.opacity(down ? 0.55 : 0)))
-                    .overlay(shoulder.fill(accent.opacity(down ? 0.15 : hover ? 0.085 : 0)))
-                    .overlay(shoulder.strokeBorder(down || hover ? accent : palette.edge, lineWidth: down || hover ? 2 : 1))
-                    .padding(.horizontal, 3)
-                    .padding(.top, 1)
-                    .offset(y: down && !reduced ? 7 : 0)
-                    .animation(reduced || down ? nil : .spring(duration: 0.18, bounce: 0.24), value: down)
+                        .foregroundStyle(palette.ink)
+                        .padding(.horizontal, proxy.size.width < 202 ? 14 : 19)
+                        .padding(.vertical, min(15, capHeight * 0.12))
+                        .frame(height: capHeight)
+                        .background(
+                            shoulder.fill(
+                                LinearGradient(
+                                    colors: [palette.key, palette.key.opacity(0.9)],
+                                    startPoint: .top, endPoint: .bottom))
+                        )
+                        .background(shoulder.fill(accent.opacity(down ? 0.55 : 0)))
+                        .overlay(shoulder.fill(accent.opacity(down ? 0.15 : hover ? 0.085 : 0)))
+                        .overlay(
+                            shoulder.strokeBorder(
+                                down || hover ? accent : palette.edge, lineWidth: down || hover ? 2 : 1)
+                        )
+                        .padding(.horizontal, 3)
+                        .padding(.top, 1)
+                        .offset(y: down && !reduced ? 7 : 0)
+                        .animation(reduced || down ? nil : .spring(duration: 0.18, bounce: 0.24), value: down)
                 }
                 .contentShape(Rectangle())
             }
@@ -101,11 +109,16 @@ private struct InstrumentKey: View {
         .buttonStyle(.plain)
         .triggerOnPress(deck: deck, key: index)
         .onHover { over in
-            if over && deck.window?.isKeyWindow == true { deck.hover = index } else if deck.hover == index { deck.hover = nil }
+            if over && deck.window?.isKeyWindow == true {
+                deck.hover = index
+            } else if deck.hover == index {
+                deck.hover = nil
+            }
         }
         .accessibilityLabel("Play movement \(name)")
         .accessibilityValue(spokenCue)
-        .help("Play movement \(name)  (\(name))\n\(cue == "No cue" ? "Held still in this take" : "First cue at " + cue)")
+        .help(
+            "Play movement \(name)  (\(name))\n\(cue == "No cue" ? "Held still in this take" : "First cue at " + cue)")
     }
 }
 
@@ -133,10 +146,13 @@ private struct Trace: View {
             for (i, value) in data.enumerated() {
                 let height = max(width, size.height * CGFloat(value))
                 let x = (CGFloat(i) + 0.5) * pitch
-                let stick = CGRect(x: x - width/2, y: (size.height-height)/2, width: width, height: height)
-                let corners = CGSize(width: width/2, height: width/2)
-                if x < size.width * until { struck.addRoundedRect(in: stick, cornerSize: corners) }
-                else { plain.addRoundedRect(in: stick, cornerSize: corners) }
+                let stick = CGRect(x: x - width / 2, y: (size.height - height) / 2, width: width, height: height)
+                let corners = CGSize(width: width / 2, height: width / 2)
+                if x < size.width * until {
+                    struck.addRoundedRect(in: stick, cornerSize: corners)
+                } else {
+                    plain.addRoundedRect(in: stick, cornerSize: corners)
+                }
             }
             context.fill(plain, with: .color(palette.ink))
             context.fill(struck, with: .color(ink))

@@ -75,7 +75,7 @@ struct AreaDraft: Equatable {
             for right in xs where right - left >= 8 {
                 for top in ys {
                     for bottom in ys where bottom - top >= 8 {
-                        let candidate = PixelBox(x: left, y: top, width: right-left, height: bottom-top)
+                        let candidate = PixelBox(x: left, y: top, width: right - left, height: bottom - top)
                         if candidate.area > (largest?.area ?? 0), !boxes.contains(where: { $0.intersects(candidate) }) {
                             largest = candidate
                         }
@@ -89,7 +89,9 @@ struct AreaDraft: Equatable {
         }
         let width = min(region.width, max(8, size.width / 4))
         let height = min(region.height, max(8, size.height / 2))
-        propose(PixelBox(x: region.midX - width / 2, y: region.midY - height / 2,
-                         width: width, height: height))
+        propose(
+            PixelBox(
+                x: region.midX - width / 2, y: region.midY - height / 2,
+                width: width, height: height))
     }
 }

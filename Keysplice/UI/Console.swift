@@ -32,45 +32,51 @@ struct Console: View {
                 if let draft = deck.editor {
                     AreaControls(deck: deck, palette: palette, draft: draft)
                 } else if deck.ready && !deck.areas.isEmpty {
-                HStack(spacing: 8) {
-                    Image(systemName: signal)
-                        .font(.system(size: deck.activity == .live ? 12 : 16, weight: .semibold))
-                        .foregroundStyle(deck.activity == .live ? palette.transient(0) : palette.muted)
-                        .frame(width: 23)
-                        .accessibilityHidden(true)
-                    Text(status)
-                        .font(.system(size: proxy.size.width < 900 ? 17 : 20, weight: .semibold)).tracking(-0.35)
-                        .lineLimit(1).minimumScaleFactor(0.8)
-                    if proxy.size.width >= 940, deck.banner == nil, let hint {
-                        Text(hint)
-                            .font(.system(size: 14))
-                            .foregroundStyle(palette.muted)
-                            .padding(.leading, 8)
-                            .lineLimit(1)
-                            .minimumScaleFactor(0.9)
+                    HStack(spacing: 8) {
+                        Image(systemName: signal)
+                            .font(.system(size: deck.activity == .live ? 12 : 16, weight: .semibold))
+                            .foregroundStyle(deck.activity == .live ? palette.transient(0) : palette.muted)
+                            .frame(width: 23)
+                            .accessibilityHidden(true)
+                        Text(status)
+                            .font(.system(size: proxy.size.width < 900 ? 17 : 20, weight: .semibold)).tracking(-0.35)
+                            .lineLimit(1).minimumScaleFactor(0.8)
+                        if proxy.size.width >= 940, deck.banner == nil, let hint {
+                            Text(hint)
+                                .font(.system(size: 14))
+                                .foregroundStyle(palette.muted)
+                                .padding(.leading, 8)
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.9)
+                        }
+                        Spacer(minLength: 2)
+                        Button {
+                            deck.play(.source)
+                        } label: {
+                            Label("Original", systemImage: deck.activity == .original ? "stop.fill" : "play.fill")
+                        }.help("Play original  (O)")
+                        Button {
+                            if deck.activity == .live { deck.stop() } else { deck.play(.take) }
+                        } label: {
+                            Label(
+                                deck.activity == .live ? "Finish" : "Take",
+                                systemImage: [.live, .replay].contains(deck.activity) ? "stop.fill" : "play.fill")
+                        }.disabled(!deck.hasTake).help(
+                            deck.activity == .live ? "Finish take  (Space)" : "Play or stop take  (Space)")
+                        Button {
+                            deck.reset()
+                        } label: {
+                            Label("Reset", systemImage: "arrow.counterclockwise")
+                        }.disabled(!deck.hasTake).help("Clear take  (R)")
                     }
-                    Spacer(minLength: 2)
-                    Button { deck.play(.source) } label: {
-                        Label("Original", systemImage: deck.activity == .original ? "stop.fill" : "play.fill")
-                    }.help("Play original  (O)")
-                    Button {
-                        if deck.activity == .live { deck.stop() } else { deck.play(.take) }
-                    } label: {
-                        Label(deck.activity == .live ? "Finish" : "Take",
-                              systemImage: [.live, .replay].contains(deck.activity) ? "stop.fill" : "play.fill")
-                    }.disabled(!deck.hasTake).help(deck.activity == .live ? "Finish take  (Space)" : "Play or stop take  (Space)")
-                    Button { deck.reset() } label: {
-                        Label("Reset", systemImage: "arrow.counterclockwise")
-                    }.disabled(!deck.hasTake).help("Clear take  (R)")
-                }
-                .buttonStyle(SmallControl())
-                .disabled(!deck.ready)
-                .padding(.leading, 9)
-                .frame(height: min(74, max(58, proxy.size.height * 0.097)))
-
-                KeyBank(deck: deck, palette: palette)
+                    .buttonStyle(SmallControl())
                     .disabled(!deck.ready)
-                    .frame(height: keys)
+                    .padding(.leading, 9)
+                    .frame(height: min(74, max(58, proxy.size.height * 0.097)))
+
+                    KeyBank(deck: deck, palette: palette)
+                        .disabled(!deck.ready)
+                        .frame(height: keys)
 
                 } else if deck.ready {
                     HStack(spacing: 18) {
@@ -100,7 +106,10 @@ struct Console: View {
             if deck.draggedOver {
                 RoundedRectangle(cornerRadius: 14)
                     .fill(palette.screen)
-                    .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Finish.accents[1], style: StrokeStyle(lineWidth: 2, dash: [8,6])))
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 14).strokeBorder(
+                            Finish.accents[1], style: StrokeStyle(lineWidth: 2, dash: [8, 6]))
+                    )
                     .overlay {
                         VStack(spacing: 12) {
                             Image(systemName: "film").font(.system(size: 34)).foregroundStyle(Finish.accents[1])
@@ -110,9 +119,9 @@ struct Console: View {
                         }
                         .foregroundStyle(.white)
                     }
-                    .padding(.horizontal,20)
-                    .padding(.top,64)
-                    .padding(.bottom,20)
+                    .padding(.horizontal, 20)
+                    .padding(.top, 64)
+                    .padding(.bottom, 20)
                     .allowsHitTesting(false)
             }
         }
@@ -131,7 +140,8 @@ struct Console: View {
 
     private var hint: String? {
         if let point = deck.comparison {
-            return deck.showingEnd ? "B to return to " + timeLabel(point.requested, rate: deck.rate)
+            return deck.showingEnd
+                ? "B to return to " + timeLabel(point.requested, rate: deck.rate)
                 : (deck.channel == .source ? "B to see your take" : "B to see the original")
         }
         switch deck.activity {
@@ -173,7 +183,9 @@ private struct Screen: View {
                     let rect = boxes[key]
                     let hover = deck.hover == key
                     let tint = Finish.accents[key]
-                    Button { deck.strike(key) } label: {
+                    Button {
+                        deck.strike(key)
+                    } label: {
                         RoundedRectangle(cornerRadius: 7).strokeBorder(tint.opacity(hover ? 0.78 : 0), lineWidth: 1.5)
                             .contentShape(Rectangle())
                     }
@@ -183,7 +195,11 @@ private struct Screen: View {
                     .positioned(in: rect)
                     .accessibilityHidden(true)
                     .onHover { over in
-                        if over && deck.window?.isKeyWindow == true { deck.hover = key } else if deck.hover == key { deck.hover = nil }
+                        if over && deck.window?.isKeyWindow == true {
+                            deck.hover = key
+                        } else if deck.hover == key {
+                            deck.hover = nil
+                        }
                     }
                     if deck.showGuides {
                         GuideTag(deck: deck, key: key, area: deck.areas[key])
@@ -197,12 +213,14 @@ private struct Screen: View {
         .accessibilityElement(children: .ignore)
         .accessibilityAddTraits(.isImage)
         .accessibilityLabel("Screen recording")
-        .accessibilityValue("\(clip.name), \(deck.channelLabel). \(deck.areas.count) playable \(deck.areas.count == 1 ? "area" : "areas").")
+        .accessibilityValue(
+            "\(clip.name), \(deck.channelLabel). \(deck.areas.count) playable \(deck.areas.count == 1 ? "area" : "areas")."
+        )
     }
 }
 
-private extension View {
-    func positioned(in rect: CGRect) -> some View {
+extension View {
+    fileprivate func positioned(in rect: CGRect) -> some View {
         frame(width: rect.width, height: rect.height).position(x: rect.midX, y: rect.midY)
     }
 }

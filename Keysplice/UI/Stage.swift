@@ -43,7 +43,9 @@ struct Stage: NSViewRepresentable {
     required init?(coder: NSCoder) { nil }
 
     func replaceIfNeeded(_ movie: Clip) {
-        guard clip.url != movie.url || clip.frames.first?.tiles.first !== movie.frames.first?.tiles.first else { return }
+        guard clip.url != movie.url || clip.frames.first?.tiles.first !== movie.frames.first?.tiles.first else {
+            return
+        }
         clip = movie
         painter = Painter(movie)
         displayFrame()
@@ -83,7 +85,8 @@ struct Stage: NSViewRepresentable {
 
     func displayFrame() {
         guard let deck, let current = deck.clip, current.url == clip.url else { return }
-        picture = deck.channel == .source
+        picture =
+            deck.channel == .source
             ? painter.source(at: deck.head.frame)
             : painter.composite(deck.state, at: deck.head.frame)
         needsDisplay = true

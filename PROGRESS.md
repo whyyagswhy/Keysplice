@@ -133,3 +133,6 @@ At 815 pt Kinetic disappeared into an ellipsis while the smaller 814 pt window s
 
 ## 04:54 · Keyboard and modal confirmations
 The seven boundary widths, active key event dispatch and actual three native alert buttons passed in fresh processes. Captured a stale “Export in progress” after the status had already changed to success in the dimmed window. Next, change the wording to remain true throughout and inspect it on a real short export. Keep the application code and exercise code easy to navigate.
+
+## 04:55 · Acceptance 3
+Inspected the three real system alerts after the wording fix and confirmed the export by decoding it. Formatted Swift sources and described the local walkthrough and performance measures in QA/README.md. Release audit built without warnings. All 30 automated tests passed in 14.82 s. Starting the third full run on this build, including all seven header widths. The private remote was last checked at 5f7c71c with Actions disabled.

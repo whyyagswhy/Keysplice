@@ -10,11 +10,14 @@ import AppKit
         print("Loaded", icon.representations.map { $0.pixelsWide })
         icon.size = NSSize(width: 256, height: 256)
         let frame = CGRect(origin: .zero, size: icon.size)
-        guard let bitmap = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: 256, pixelsHigh: 256,
-                                            bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true,
-                                            isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0,
-                                            bitsPerPixel: 0),
-              let context = NSGraphicsContext(bitmapImageRep: bitmap) else { exit(2) }
+        guard
+            let bitmap = NSBitmapImageRep(
+                bitmapDataPlanes: nil, pixelsWide: 256, pixelsHigh: 256,
+                bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true,
+                isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0,
+                bitsPerPixel: 0),
+            let context = NSGraphicsContext(bitmapImageRep: bitmap)
+        else { exit(2) }
         NSGraphicsContext.current = context
         icon.draw(in: frame)
         context.flushGraphics()

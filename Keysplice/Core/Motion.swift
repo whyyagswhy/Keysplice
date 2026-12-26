@@ -41,13 +41,16 @@ struct MotionField: Sendable {
     }
 
     mutating func append(_ bytes: UnsafeMutableRawPointer, rowBytes: Int) throws {
-        let w = columns * 3, h = rows * 3
+        let w = columns * 3
+        let h = rows * 3
         var current = [UInt8](repeating: 0, count: w * h * 4)
-        var source = vImage_Buffer(data: bytes, height: vImagePixelCount(size.height),
-                                   width: vImagePixelCount(size.width), rowBytes: rowBytes)
+        var source = vImage_Buffer(
+            data: bytes, height: vImagePixelCount(size.height),
+            width: vImagePixelCount(size.width), rowBytes: rowBytes)
         let result = current.withUnsafeMutableBytes { data -> vImage_Error in
-            var reduced = vImage_Buffer(data: data.baseAddress, height: vImagePixelCount(h),
-                                        width: vImagePixelCount(w), rowBytes: w * 4)
+            var reduced = vImage_Buffer(
+                data: data.baseAddress, height: vImagePixelCount(h),
+                width: vImagePixelCount(w), rowBytes: w * 4)
             return vImageScale_ARGB8888(&source, &reduced, nil, vImage_Flags(kvImageDoNotTile))
         }
         guard result == kvImageNoError else { throw ClipError.unreadable }
@@ -58,8 +61,8 @@ struct MotionField: Sendable {
                 for x in 0..<w {
                     let offset = (y * w + x) * 4
                     let b = abs(Int(current[offset]) - Int(previous[offset]))
-                    let g = abs(Int(current[offset+1]) - Int(previous[offset+1]))
-                    let r = abs(Int(current[offset+2]) - Int(previous[offset+2]))
+                    let g = abs(Int(current[offset + 1]) - Int(previous[offset + 1]))
+                    let r = abs(Int(current[offset + 2]) - Int(previous[offset + 2]))
                     let magnitude = max(b, g, r)
                     if magnitude > 8 {
                         delta[start + x / 3] += UInt16(magnitude - 8)
@@ -89,18 +92,22 @@ struct MotionField: Sendable {
         for start in peaks.indices where !visited[start] {
             var queue = [start]
             visited[start] = true
-            var left = columns, right = 0, top = rows, bottom = 0
+            var left = columns
+            var right = 0
+            var top = rows
+            var bottom = 0
             var head = 0
             while head < queue.count {
                 let i = queue[head]
                 head += 1
-                let x = i % columns, y = i / columns
+                let x = i % columns
+                let y = i / columns
                 left = min(left, x)
                 top = min(top, y)
                 right = max(right, x + 1)
                 bottom = max(bottom, y + 1)
-                for row in max(0, y-2)...min(rows-1, y+2) {
-                    for col in max(0, x-2)...min(columns-1, x+2) {
+                for row in max(0, y - 2)...min(rows - 1, y + 2) {
+                    for col in max(0, x - 2)...min(columns - 1, x + 2) {
                         let other = row * columns + col
                         if !visited[other] {
                             visited[other] = true
@@ -112,8 +119,9 @@ struct MotionField: Sendable {
             guard queue.count >= 3 else { continue }
             let x0 = left * size.width / columns
             let y0 = top * size.height / rows
-            let box = PixelBox(x: x0, y: y0, width: right * size.width / columns - x0,
-                               height: bottom * size.height / rows - y0)
+            let box = PixelBox(
+                x: x0, y: y0, width: right * size.width / columns - x0,
+                height: bottom * size.height / rows - y0)
             let pad = max(2, size.width / columns)
             var group = Group(box: box.expanded(by: pad, in: size), count: queue.count)
             while let index = groups.firstIndex(where: { $0.box.intersects(group.box) }) {
@@ -146,7 +154,7 @@ struct MotionField: Sendable {
             for y in y0..<y1 {
                 let start = y * columns
                 for x in x0..<x1 {
-                    total += Int(frame[start+x])
+                    total += Int(frame[start + x])
                 }
             }
             return total
@@ -155,8 +163,10 @@ struct MotionField: Sendable {
         // Ignore isolated encoding noise but retain tails below the main attack.
         let floor = max(28, min(peak / 65, (x1 - x0) * (y1 - y0) * 2))
         guard let onset = series.firstIndex(where: { $0 >= floor }),
-              let release = series.lastIndex(where: { $0 >= floor }) else { return nil }
-        return Movement(box: box, first: max(0, onset - 1), last: min(series.count - 1, release + 1),
-                        energy: series.map { (Float($0) / Float(peak)).squareRoot() })
+            let release = series.lastIndex(where: { $0 >= floor })
+        else { return nil }
+        return Movement(
+            box: box, first: max(0, onset - 1), last: min(series.count - 1, release + 1),
+            energy: series.map { (Float($0) / Float(peak)).squareRoot() })
     }
 }
