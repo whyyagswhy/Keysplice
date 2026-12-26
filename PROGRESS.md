@@ -399,3 +399,11 @@ The command-line errors now name the missing setting, expected file or allowed t
 ## 08:38 · Following the README at the keyboard
 
 The first File Copy exercise now tells you how to jump straight to the start of the bar with Option-Left and compare that frame with B. I checked the cue lookup, recording limit and undo behavior in the code. All 18 Markdown files passed the relative link check and the hands-on list matches the README. I'm testing this revision from a clean clone while reviewing the performance branch notes.
+
+## 08:51 · Clean build and a run through the README
+
+I built `f269dbe` from a fresh clone. All 36 tests and 519 offline window checks passed. The view drew 168/168, 110/110 and 168/168 frames. One callback ran late. Xcode built both architectures without warnings, the signature checked out, and the Command Line Tools also built a working copy. I opened both versions and switched demos both ways.
+
+In the regular app I followed the README from the first chord to File Copy. Option-Left landed on S at frame 30. B switched between the green checkmark and the blue arrow at 500 ms and back again. I checked the discard prompt and How to Play in the same window. I left the edited app in `dist/Edited-f269dbe/Keysplice.app` beside the original release files.
+
+The rendered README fit at 390, 820 and 990 pixels with the expected light, dark and reduced-motion artwork. I checked all 18 Markdown files on main and 301 local links and image references across the edited documents. The 38 timing values and the zero-based frame count match the published example. The 1,728-row performance table still gives the same ranking and all five trial merges were clean. I kept the measured commits and v1.0.0 intact. The last step is to compare the public files and descriptions with these local copies.
