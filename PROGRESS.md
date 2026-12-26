@@ -214,3 +214,6 @@ Clean clone f7cd31e built Release and passed 36/36 tests in 8.9 s of test time. 
 
 ## 05:48 · Reopen and final delivery audit
 Reopened the sample MP4 from macOS in the packaged app. Three fresh regions. Option-Right advanced from D on frame 0 to S on 29 to A on 61. Retimed it again, compared frame 51 in the real window and quit. [Receipt and screenshots](Documentation/Verification/README.md). No new app issue. README includes the outstanding physical checks. The only changes since the clean build are this documentation and evidence. The last build, test, package and launch with the receipt included are logged beside the local app in dist/VERIFY.txt so the commit being checked stays unchanged.
+
+## 06:07 · 10WH baseline and worktrees
+On 06d0f2a, measured loading, source image assembly, comparisons, memory retention and area queries. Timings and sizes in [the win hunt](10WH.md). Separate survey agents use the unchanged source and serialize timed work. A focused agent owns the motion branch. The next checks use actual Deck commands and a production window offline. The earlier review’s missing physical hardware is still unavailable. Final PRs will target main individually. No changes to the delivered app or remote CI.
