@@ -50,7 +50,7 @@ For `edit` and `paint`, the summary takes the median of per-trial **mean main-th
 
 Run `python3 -B QA/Hunt/rank.py` to check [the measurements](samples.csv) against the [ranked PRs](../../10WH.md). It checks paired samples, redoes the arithmetic at full precision, verifies the rounded table and reads the human risk assessments. This only reads files.
 
-A denotes the original, B the revision. For window experiments each row is one metric per process. Numbered trials in columns ran within that process. Empty columns mean there were fewer than three trials. Take the median across populated values for an experiment, operation, unit and revision. For edits and commands, a trial is the mean over 150 edits or 96 commands. For playback `drawn` counts distinct frame indices observed in AppKit and `ticks` counts display callbacks. The column `revision` names the tested code, which can predate documentation on the same branch. The combined worktree was local at `412a6e0`. Recreate the same source with `combined.sh`.
+A denotes the original, B the revision. For window experiments each row is one metric per process. Numbered trials in columns ran within that process. Empty columns mean there were fewer than three trials. Take the median across populated values for an experiment, operation, unit and revision. For edits and commands, a trial is the mean over 150 edits or 96 commands. For playback `drawn` counts distinct frame indices observed in AppKit and `ticks` counts display callbacks. The column `revision` names the tested code, which can predate documentation on the same branch. The combined worktree was local at `412a6e0`. Both the scratch build and the later Git merge simulation are identified by that source revision. The merge simulation checked both tree IDs. Recreate the same source with `combined.sh`.
 
 | Experiment | Work | Process order |
 | --- | --- | --- |
@@ -63,6 +63,8 @@ A denotes the original, B the revision. For window experiments each row is one m
 | live-score | Play Kinetic takes of 4, 32, 128, 128, 32 and 4 hits | A B B A |
 | live-holds | Open seven clips per launch | A B B A B A A B |
 | combined-replay | Four retimed takes with all changes | A B B A B A A B B A A B |
+| combined-source | Original playback with all five PR tips | A B B A |
+| combined-edit | Edit benchmark on the same executable pair as combined-source | A B B A |
 | source-first-median, source-median | Earlier and default fixture runs of the original painter probe | Each value is the median of four timings per side in A B B A A B B A order |
 | take-assembly, movie-export | Uncompressed take frames and finished MP4 writes | Six and four pairs respectively, alternating order |
 | profile-writer | Independent instrumentation of the hold export | Three writes per build |
