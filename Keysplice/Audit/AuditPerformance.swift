@@ -2,8 +2,8 @@
 import AppKit
 import Darwin
 
-/// Count the frames that reach draw(), not just the frames the controller asks for.
-/// Retain a small sample of immutable images and encode only after the run ends.
+/// Count frames inside draw(). The controller can request more than the view draws.
+/// Hold a few images and wait until playback ends to encode them.
 @MainActor final class FrameProbe {
     var ticks: [Double] = []
     var draws: [(index: Int, time: Double)] = []

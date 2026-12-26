@@ -3,7 +3,7 @@ import Accelerate
 import Compression
 import CoreImage
 
-/// Owns the local URL only during the read. One worker, one decoded pixel buffer at a time.
+/// One worker reads a local movie one pixel buffer at a time. It keeps the URL only for the read.
 enum Decoder {
     static let durationLimit = 8.0
     static let payloadLimit = 192 * 1024 * 1024
@@ -20,7 +20,7 @@ enum Decoder {
             metadata.isRegularFile == true
         else { throw ClipError.cannotRead }
         guard (metadata.fileSize ?? 0) <= 800_000_000 else { throw ClipError.fileLimit }
-        // Only a local, self-contained container. Never follow network references embedded in a movie.
+        // Read only self-contained local movies. Never follow a network reference inside a movie.
         let asset = AVURLAsset(
             url: url,
             options: [
@@ -150,9 +150,9 @@ private struct Bank {
             guard vImageScale_ARGB8888(&input, &output, nil, vImage_Flags(kvImageDoNotTile)) == kvImageNoError
             else { throw ClipError.unreadable }
         } else {
-            // Track coordinates count rows from the top. Core Image counts from the bottom.
-            // Conjugate the linear part by a vertical reflection. Origin normalization below
-            // absorbs the translation, including the track's quarter-turn offset.
+            // The track counts rows from the top and Core Image counts from the bottom.
+            // Reflect vertically on both sides of the linear transform. Moving the
+            // result to the origin below also handles the offset from a quarter turn.
             let adjusted = CGAffineTransform(
                 a: transform.a, b: -transform.b, c: -transform.c,
                 d: transform.d, tx: 0, ty: 0)

@@ -1,6 +1,6 @@
 import Foundation
 
-/// All three input paths (mouse, keyboard and accessibility) commit through this value type.
+/// Mouse, keyboard and accessibility edits all change this draft. Done applies it.
 struct AreaDraft: Equatable {
     let size: PixelSize
     var boxes: [PixelBox]
@@ -33,11 +33,11 @@ struct AreaDraft: Equatable {
 
     mutating func propose(_ box: PixelBox, replacing index: Int? = nil) {
         guard box.isInside(size), box.width >= 8, box.height >= 8 else {
-            message = "Draw a larger area inside the picture."
+            message = "Boxes must fit inside the clip and be at least 8 × 8 pixels."
             return
         }
         guard !boxes.enumerated().contains(where: { i, b in i != index && b.intersects(box) }) else {
-            message = "Areas can touch, but can’t overlap."
+            message = "Boxes can touch, but they can't overlap."
             return
         }
         if let index, boxes.indices.contains(index) {
@@ -47,7 +47,7 @@ struct AreaDraft: Equatable {
             boxes.append(box)
             selected = boxes.count - 1
         } else {
-            message = "Four keys are in use. Remove one to draw another."
+            message = "All four keys are in use. Remove a box to draw another."
             return
         }
         message = nil
@@ -84,7 +84,7 @@ struct AreaDraft: Equatable {
             }
         }
         guard let region = largest else {
-            message = "Make space by resizing a nearby area."
+            message = "Shrink a nearby box to make room."
             return
         }
         let width = min(region.width, max(8, size.width / 4))

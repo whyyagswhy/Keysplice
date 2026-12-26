@@ -40,7 +40,7 @@ import Foundation
         precondition(worst < 9)
         do {
             try await MovieExport.write(state, clip: clip, to: output)
-            preconditionFailure("overwrote file")
+            preconditionFailure("The second export overwrote the first movie.")
         } catch MovieExport.Failure.exists { print("Refused to replace an existing file") }
     }
 }

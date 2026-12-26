@@ -1,9 +1,9 @@
-# Physical checks still open
+# What still needs a hands-on check
 
-The app needs no permission dialog, service, login or key. These checks require hardware or session changes I did not make on a shared Mac.
+Keysplice doesn't ask for an account or screen recording permission. I tested version 1.0.0 on an Apple silicon Mac running macOS 27.3. These checks still need a person or different hardware.
 
-* Only one display was attached. Drag the playing window between a Retina and a non-Retina screen and check the video, click targets and frame pacing there.
-* I posted sleep and wake notifications to this app only. Check a physical sleep and wake with a take in progress.
-* I checked the accessibility tree, actions, keyboard paths and app-local Reduce Motion override. Listen with VoiceOver and repeat with the system Reduce Motion switch enabled. I left the actual accessibility settings unchanged.
-* Drops used another process and a private file pasteboard. Check a physical Finder drag and trackpad scrub. The file-denial test used a new unreadable fixture. A macOS privacy prompt was neither required nor forced.
-* Builds and runs here use Apple silicon, macOS 27.3 and ad hoc signing. The deployment target is macOS 14. An older Mac, a different keyboard layout and Gatekeeper behavior on another machine remain unverified.
+* Move the window between a Retina display and a non-Retina display during playback. I had one display.
+* Put the Mac to sleep halfway through a take, then wake it up. The tests simulated the notifications.
+* Listen to the controls with VoiceOver and turn on Reduce Motion in System Settings. The tests checked labels, actions and keyboard navigation, and simulated Reduce Motion inside the app.
+* Drag a clip from Finder, scrub with a trackpad and open a file in a protected folder. The tests used a separate process, a private pasteboard and a deliberately unreadable file.
+* Try a different keyboard layout and open the download on another Mac. The app targets macOS 14 and uses ad hoc signing. The Intel build ran under Rosetta, but I haven't tried a physical Intel Mac or an older Mac.

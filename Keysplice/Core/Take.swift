@@ -4,9 +4,9 @@ enum Keys {
     static let names = ["A", "S", "D", "F"]
 }
 
-/// Anchor playback on the first scheduled display update. The main thread may
-/// receive two callbacks several milliseconds late or close together. Their
-/// presentation deadlines, unlike their arrival times, still describe the film.
+/// Measure playback from the first scheduled display update. Two callbacks can
+/// arrive together on a busy main thread. Their target times still tell us
+/// how much time should pass between frames.
 struct PlaybackCursor {
     private var origin: Double?
     private var last = 0
@@ -20,15 +20,15 @@ struct PlaybackCursor {
         // One millisecond of tolerance accounts for display clock rounding.
         let exact = min(86_400, max(0, target - origin + 0.001))
         let scheduled = max(last, Int(exact * Double(rate)))
-        // On a single missed refresh, spend one callback on the skipped
-        // picture. Never accumulate delay through sustained slowdowns.
+        // At 50 fps or above, give one missed frame a chance to draw.
+        // For a longer stall, catch up with the clock.
         if scheduled == last + 2 && rate >= 50 { last += 1 } else { last = scheduled }
         return last
     }
 }
 
-/// The position of a frame is the center of its cell, between its two edges.
-/// Scores, scrub hit testing and the handle all use this same coordinate system.
+/// Put a frame at the center of its cell. The bars, scrub target and
+/// playhead need to agree all the way to the last frame.
 struct RulerScale {
     let count: Int
     init(frames: Int) { count = max(1, frames) }
@@ -52,8 +52,8 @@ struct Hit: Equatable, Sendable, Hashable {
     let frame: Int
 }
 
-/// Move strictly past the current start. Several keys on a single frame
-/// count as one stop. Source areas are in spatial order, not time order.
+/// Skip the current start and count a chord as one stop. The original
+/// lists areas by position, so their start times can be out of order.
 enum CueDirection {
     case previous, next
 
@@ -72,7 +72,7 @@ struct Take: Equatable, Sendable {
     private(set) var hits: [Hit] = []
     var isEmpty: Bool { hits.isEmpty }
 
-    /// Quantize once against the source cadence. Simultaneous keys stay simultaneous.
+    /// Round each tap to a source frame once so chords stay together.
     mutating func strike(_ index: Int, frame: Int, rate: Int) {
         guard Keys.names.indices.contains(index), hits.count < Self.maxCount,
             frame >= 0, frame < rate * Self.timeLimit
@@ -93,7 +93,7 @@ struct Take: Equatable, Sendable {
                 last = max(last, start + region.length)
             }
         }
-        // A brief final hold makes a one-frame state change perceptible.
+        // Hold the last frame long enough to see a one-frame change.
         return isEmpty ? 0 : last + max(1, rate / 5)
     }
 
@@ -105,7 +105,7 @@ struct Take: Equatable, Sendable {
     }
 }
 
-/// Preserve the requested time when stepping between unequal source and take lengths.
+/// Remember the requested time so a trip to a shorter take and back lands on the same frame.
 struct Comparison: Equatable, Sendable {
     let requested: Int
     init(_ frame: Int) { requested = max(0, frame) }
@@ -117,7 +117,7 @@ struct Arrangement: Equatable, Sendable {
     var take = Take()
 }
 
-/// One complete take or area edit is a single undo step, independent of the number of taps.
+/// Undo a take or an area edit in one step, however many taps it took.
 struct History {
     private(set) var value: Arrangement
     private var earlier: [Arrangement] = []

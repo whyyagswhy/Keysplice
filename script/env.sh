@@ -1,5 +1,5 @@
 #!/bin/bash
-# Source from the repository root. Keep compilation products in the project.
+# Source this file from the repo root to keep build files in .work.
 set -eu
 export DEVELOPER_DIR="${DEVELOPER_DIR:-/Applications/Xcode.app/Contents/Developer}"
 export TMPDIR="$PWD/.work/tmp/"
