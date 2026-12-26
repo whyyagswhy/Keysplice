@@ -340,3 +340,5 @@ The [measurements](10WH.md) separate time in the controller, drawing and the ent
 ## 1.0.1 guide
 
 The File Copy tip described the checkmark correctly, but the row below it still listed F. File Copy uses A, S and D. I made the list follow the active boxes and added a check for the key names at each stop in the guide.
+
+The revised guide passed 48 checks across eight states. I looked at the smallest window with File Copy open, then a clip with a single box. The first showed A, S and D. The second showed only A. Esc closed the guide without changing the take or moving a box.

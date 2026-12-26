@@ -6,6 +6,8 @@ This is a release candidate for macOS 14 or later. [Build it from source](../REA
 
 Press ⌘2 for File Copy, then ⌘/ for How to Play. Close the guide and tap D. Wait for the green checkmark before you tap S to start the progress bar. Press Space to finish the take.
 
+<img src="./Screenshots/FileCopyGuide.png" width="580" alt="How to Play lists A, S and D for File Copy and suggests starting the checkmark before the progress bar.">
+
 Open the guide again. The first line now tells you how to compare your take with the original. Close the guide, step through the take with the arrow keys and press B. The checkmark switches back to an arrow if you catch it before the copy finishes.
 
 ## What changed

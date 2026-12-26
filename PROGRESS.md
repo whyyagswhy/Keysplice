@@ -457,3 +457,9 @@ I spotted a fourth key in How to Play on File Copy, where only three keys work. 
 ## 19:41 UTC · The guide and the last picture
 
 The candidate includes the partial-frame change. Its release notes now explain how to see the change in File Copy and how to compare a take at the same frame. I checked the local links in the guide and README. I'll repeat the tests, then package a clean build so I can try those instructions again outside the test app.
+
+## 19:48 UTC · Playing all six changes together
+
+On 1.0.1, all 48 tests, 48 guide checks and 535 window checks passed. The window drew 168 frames, 109 in the take I recorded during the test and 168 after ten demo changes. No display callback crossed the test's lateness threshold. The [File Copy guide](Documentation/Screenshots/FileCopyGuide.png) comes from that build at the smallest width. I left the original screenshots and 1.0.0 download in place.
+
+The next step is a clean build, followed by a check of the packaged app and the copy built with Command Line Tools.
