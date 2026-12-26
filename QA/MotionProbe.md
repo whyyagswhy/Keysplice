@@ -1,6 +1,8 @@
 # Timing a drag in Areas
 
-When the user changes a rectangle, `Deck.editor` asks `MotionField.movement(in:)` to find the first and last frames and to rebuild the energy trace. This probe times that lookup alone. It does not include decoding, mouse delivery, SwiftUI or drawing a window.
+Every time you move a box, Keysplice has to find the first and last moving frames again and update the trace on the key. On a sparse 480-frame recording, one large box used to take about 3.25 ms to look up. A small box already took only a few microseconds.
+
+This test times `MotionField.movement(in:)`, the lookup `Deck.editor` calls as you drag. Decoding, mouse events, SwiftUI and drawing all happen outside that timer.
 
 ## Repeat the measurement
 
@@ -10,7 +12,9 @@ Run from the repository root with Xcode, Git and GNU `timeout` installed. The bu
 QA/measure-motion.sh 06d0f2a
 ```
 
-The script compiles the same probe twice using Swift 6 with optimization and whole-module optimization. It reads the four baseline source files from a local Git commit and the candidate files from the checkout. It leaves the raw logs in the printed directory under `.work`. Additional local MP4 paths go after the revision. The following optional FFmpeg commands generate the stress inputs used here. They do not overwrite existing files.
+The script builds the same Swift 6 probe twice with whole-module optimization. It takes four source files from the local Git commit for the old build and uses your checkout for the new one. Look for the printed directory under `.work` to find the raw logs.
+
+You can pass local MP4 paths after the revision. To recreate the three stress clips, run these FFmpeg commands. They leave existing files alone.
 
 ```sh
 mkdir -p .work
@@ -25,19 +29,21 @@ make_motion_fixture full 'color=c=0x777777:s=1200x1200:r=60:d=8,drawbox=x=0:y=0:
 QA/measure-motion.sh 06d0f2a .work/sparse-square.mp4 .work/dense.mp4 .work/full.mp4
 ```
 
-Each build warms the decoder once per clip. Each of three subsequent decodes gets 85 measured queries after four warm-ups for each rectangle size. Rectangle widths and heights are 88%, 40% and 9% of the working frame. The position changes for every query. The probe consumes the start, end and every energy value outside the timed interval. A nonzero exit from the checksum comparison indicates disagreement. Unit tests also compare directly against scalar sums across crop edges, low amplitudes and 16-bit wrap boundaries.
+Each build decodes the movie once to warm up, then three more times for the test. On every decode it tries boxes that span 88%, 40% and 9% of the working width and height. For each size it moves the box four times to warm up, then times 85 more positions.
 
-## Memory bound
+The probe reads the start, end and every value in the trace after the timer stops. If the checksums differ, the comparison exits with a nonzero status. The unit tests also compare with direct sums at crop edges, faint changes and 16-bit wrap boundaries.
 
-The index stores no table for a frame with zero energy. For each other frame, it stores one 16-bit summed value per cell inside the smallest rectangle containing all changed cells. Even a full-frame change needs at most 120 × 120 cells. Across 480 frames the table data fits within 13,824,000 bytes, plus a descriptor and allocation overhead per frame. There is no padded row or column. The decoder temporarily holds one frame’s original grid during conversion.
+## What the index costs
 
-A prefix can wrap. The four-corner difference stays exact modulo 65,536. The actual sum of each queried band is at most 65,535 because the band height is limited by the largest row sum. If even one row exceeds the limit, the grid uses one-row pieces sized by the largest cell instead. Larger rectangles add those exact subtotals as native integers. This avoids doubling storage for dense recordings.
+A still frame needs no table. For a frame with movement, Keysplice finds the smallest rectangle that covers the changed cells and stores one 16-bit running total per cell inside it. A full frame needs at most 120 × 120 cells. Over 480 frames that caps the table data at 13,824,000 bytes, plus a descriptor and allocation overhead for each frame. There's no extra row or column for padding. During conversion the decoder also holds one original grid.
 
-`heapDelta` reports the process’s live malloc bytes just after a decode minus its pre-decode value. This includes the movie tiles and framework allocations. Resident set size and peak physical memory are separate measurements.
+A running total can wrap. Subtracting the four corners still gives the right result modulo 65,536. To keep each actual sum at or below 65,535, the code uses the largest row sum to decide how many rows it can add at once. If one row is already too large, the largest cell sets the width of the pieces. Keysplice adds those exact subtotals as native integers. This keeps dense clips from needing twice the storage.
 
-## Measurement on 26 December 2026
+`heapDelta` subtracts live malloc bytes before a decode from the reading just after it. That includes movie tiles and memory the frameworks allocated. Measure resident size and peak physical memory separately.
 
-Apple M4, macOS 27.3, Xcode 27.3, base `06d0f2a` and candidate `c2c3f7e`. The first table uses 88% of the width and height. Each entry is the median of the three runs for that statistic. Speedup divides the two median query times. All 45 paired checksums agreed.
+## Measurements on 26 December 2026
+
+I compared `06d0f2a` and `c2c3f7e` on an Apple M4 with macOS 27.3 and Xcode 27.3. The first table uses boxes covering 88% of each dimension. Each figure is the median of three runs for that statistic. I divided the old median query time by the new one for the speedup. All 45 pairs of checksums matched.
 
 | Clip | Median µs before → after | Median speedup | p95 µs before → after | Live heap MiB before → after |
 | --- | ---: | ---: | ---: | ---: |
@@ -55,10 +61,12 @@ Apple M4, macOS 27.3, Xcode 27.3, base `06d0f2a` and candidate `c2c3f7e`. The fi
 | Dense test pattern | 206.500 → 4.875 | 9.875 → 2.041 | 607.8 → 507.6 |
 | Full-frame change | 718.291 → 23.709 | 42.834 → 7.333 | 1319.5 → 1192.5 |
 
-The largest saving was about 3.25 ms per large selection update in the sparse 480-frame clip. Small selections cost microseconds even on the baseline. Full-frame changes use nearly the original heap, with an extra 0.05 MiB in this measurement. A discarded 32-bit design instead added about 15 MiB on that case.
+## Where the gain shrinks
 
-Decode CPU is the entire read, including the codec and frame storage. These samples ran on a shared machine. The demos used more decode CPU in this run, while the three generated clips used less. This benchmark supports a claim about selection lookup time only.
+The sparse 480-frame clip saved about 3.25 ms on a large selection. For small boxes even the old code took microseconds. On a full-frame change the new table used 0.05 MiB more heap. I dropped an earlier 32-bit design that added about 15 MiB on that same clip.
 
-I also checked the cost of building the index separately. In a local diagnostic I alternated which version of `MotionField.append` ran first on each identical decoded frame. Across four passes, median thread CPU time for all appends was 108.1 → 106.0 ms for File Copy and 272.9 → 275.5 ms for Kinetic. Both implementations returned exactly the same suggestions and energy arrays. This isolates the changed analysis code from the codec.
+Both demos used more CPU to decode in this run. The three generated clips used less. Those readings cover the entire read on a shared Mac, including the codec and frame storage. These runs tell me little about how long a clip will take to open.
 
-A separate stress run compared 1,200 rectangles across five synthetic sequences against the original scalar implementation. Every movement matched, including absent movements. In the extreme sequence that inverted every pixel between black and white on every frame, the median lookup improved only 1.74× and building the index cost about 4.8% more CPU. Each row then needs several separate 16-bit sums. Neither the largest observed speedup nor the timings of the sparse example should be generalized to arbitrary video.
+To measure the cost of building the index, I gave both versions of `MotionField.append` the same decoded frame and alternated which one ran first. Over four passes, median thread CPU time for all appends went from 108.1 to 106.0 ms on File Copy and from 272.9 to 275.5 ms on Kinetic. Both produced exactly the same suggestions and trace values.
+
+I tried 1,200 rectangles across five synthetic sequences against the original direct sums. Every result matched, including boxes with no movement. When every pixel alternated between black and white, each row needed several 16-bit sums. Median lookup improved only 1.74× and building the index cost about 4.8% more CPU. The pattern of motion matters as much as the size of the box.
