@@ -19,3 +19,6 @@ Completed [prior-art comparisons](UNIQUENESS.md). Extended the search to 172 web
 
 ## 02:40 · Phase 1 complete
 Ran both AppKit trials and opened the six window captures. Fixed premature motion starts and addressed a slow open with a bundled clip and watchdog. [Results](Research/Trials/Result.txt). The selected app is Keysplice. See the bottom of [UNIQUENESS.md](UNIQUENESS.md). Next, render three distinct visual directions and choose the instrument that makes this interaction immediately readable. Use two compilation jobs at most and keep focus local to our windows.
+
+## 02:43 · Private project
+The user requested a private GitHub repository and local-only CI. Verified personal ownership and private visibility for [whyyagswhy/Keysplice](https://github.com/whyyagswhy/Keysplice). Disabled GitHub Actions and verified enabled=false on the empty repository before the first push. Build, tests and temporary capture data stay local. Next, the three visual studies.
