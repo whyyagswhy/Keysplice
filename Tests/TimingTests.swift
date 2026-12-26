@@ -60,6 +60,29 @@ final class TimingTests: XCTestCase {
         }
     }
 
+    func testRulerBarsMatchNextHitRuleThroughoutRecording() {
+        let tracks = areas + [movement(5, 5, left: 24), movement(0, 52, left: 36)]
+        var take = Take()
+        XCTAssertTrue(take.segments(in: []).isEmpty)
+
+        // A four-key chord, short retriggers and a rest. One area lasts just one frame.
+        let phrase = [(2, 0), (0, 0), (3, 0), (1, 0), (1, 1), (1, 2), (3, 3), (0, 4)]
+        for i in 0..<Take.maxCount {
+            let (key, offset) = phrase[i % phrase.count]
+            let frame = i / phrase.count * 36 + offset
+            take.strike(key, frame: frame, rate: 60)
+            take.strike(key, frame: frame, rate: 60)  // Duplicate press in the same frame.
+            let bars = take.segments(in: tracks)
+            XCTAssertEqual(bars.count, i + 1)
+            for (hit, bar) in zip(take.hits, bars) {
+                let next = take.hits.first { $0.area == hit.area && $0.frame > hit.frame }
+                XCTAssertEqual(bar.0, hit.area)
+                XCTAssertEqual(bar.1, hit.frame)
+                XCTAssertEqual(bar.2, min(hit.frame + tracks[hit.area].length, next?.frame ?? Int.max))
+            }
+        }
+    }
+
     func testComparisonRetainsPositionWhenOtherSideEndsFirst() {
         let point = Comparison(149)
         XCTAssertEqual(point.frame(in: 168), 149)
