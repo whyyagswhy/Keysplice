@@ -19,7 +19,7 @@ The first command uses Xcode to build the XCTest bundle, then runs it with the s
 * The tests simulate workspace sleep and wake notifications only inside the app. A local flag exercises the same layout and animation choices as Reduce Motion. See [physical checks](../NEEDS_HUMAN.md).
 * The app caches its own views to capture UI states. macOS draws some effects and title bar material outside that cache. The window captures in [Evidence](../Documentation/Evidence) complement these images. No screen recording permission is needed to run the internal checks.
 
-To isolate one area, replace `round-local` in the second command with `round-compare`, `round-focus`, `round-editor`, `round-input`, `round-direct`, `round-tricky`, `round-stress` or `round-sizing`. Collect sheets only for a full run. A `bench-local` run skips the UI walkthrough and goes straight to the playback and memory measurements.
+To isolate one area, replace `round-local` in the second command with `round-compare`, `round-focus`, `round-editor`, `round-input`, `round-direct`, `round-tricky`, `round-stress` or `round-sizing`. Use `round-sizing-active` to explicitly activate this app and test the pointer on Discard Take. The standard run exercises AXPress on that button so first-mouse protection stays in place. Collect sheets only for a full run. A `bench-local` run skips the UI walkthrough and goes straight to the playback and memory measurements.
 
 ## Reading a performance sample
 

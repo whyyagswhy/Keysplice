@@ -111,7 +111,8 @@ private struct InstrumentKey: View {
         .accessibilityLabel("Play movement \(name)")
         .accessibilityValue(spokenCue)
         .help(
-            "Play movement \(name)  (\(name))\n\(cue == "No cue" ? "Held still in this take" : "First cue at " + cue)")
+            "Play movement \(name)  (\(name))\n\(cue == "No cue" ? "Held still in this take" : "First cue at " + cue)\nThe trace shows how much the picture changes."
+        )
     }
 }
 

@@ -47,7 +47,13 @@ import Observation
     var exported: Arrangement?
     var showGuide = false
     var banner: String?
-    var bannerIsError = false
+    enum Notice: String {
+        case success = "checkmark.circle.fill"
+        case cancelled = "xmark.circle"
+        case failure = "exclamationmark.triangle"
+    }
+    var notice = Notice.success
+    var fullScreen = false
     var quitting = false
     var draggedOver = false
     @ObservationIgnored weak var window: NSWindow?

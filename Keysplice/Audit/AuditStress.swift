@@ -159,6 +159,37 @@ extension Audit {
         try await resize(400, 300)
         try expect(window.frame.width >= 730 && window.frame.height >= 526, "tiny window constrained")
         try snapshot("54-min")
+        try await click("File Copy")
+        try await ready()
+        try expect(deck.clip?.name == "Delivery" && deck.areas.count == 3, "visible File Copy study")
+        try snapshot("54a-file-copy")
+        key("d", 2)
+        try await shot("54b-finish-hint", wait: 170)
+        space()
+        let savedTake = deck.take
+        try await click("Kinetic")
+        try expect(deck.pending != nil, "protect edits when switching examples")
+        escape()
+        try await pause(150)
+        try expect(deck.take == savedTake && deck.clip?.name == "Delivery", "switch cancelled")
+        try await click("Kinetic")
+        if root.lastPathComponent.contains("-active") {
+            window.makeKeyAndOrderFront(nil)
+            NSApp.activate()
+            for _ in 0..<24 where !NSApp.isActive || !window.isKeyWindow { try await pause(60) }
+            try await pause(220)
+            try snapshot("54c-active-choice")
+            try expect(NSApp.isActive && window.isKeyWindow, "discard window has keyboard focus")
+            try await click("Discard Take")
+            try expect(deck.pending == nil, "active mouse confirms discard")
+        } else {
+            // The destructive button should not act as a first click through
+            // an inactive window. Test its pointer path in round-sizing-active.
+            try accessiblePress("Discard Take")
+            try await pause(175)
+        }
+        try await ready()
+        try expect(deck.clip?.name == "Kinetic" && !deck.hasTake, "return to kinetic study")
         let title = try target("Keysplice")
         try expect(title.frame.height < 32, "one-line title")
         try await click("Areas")
@@ -169,10 +200,15 @@ extension Audit {
         escape()
         try await resize(1080, 710)
         try snapshot("57-light")
-        for w in [789, 790, 815, 899, 900, 939, 940] {
+        for w in [789, 790, 815, 899, 900, 939, 940, 1009, 1010] {
             try await resize(CGFloat(w), 586)
             let label = try target("Kinetic")
             try expect(label.frame.width >= 40, "demo title readable at \(w) pt")
+            let second = try target("File Copy")
+            let opener = try target("Open Clip")
+            try expect(
+                label.frame.maxX < second.frame.minX && second.frame.maxX < opener.frame.minX,
+                "study separation at \(w) pt")
             let buttons = nodes().filter { $0.role == "AXButton" && !$0.frame.isEmpty }
             let safe = CGRect(x: -1, y: -1, width: CGFloat(w) + 2, height: 588)
             try expect(buttons.allSatisfy { safe.contains($0.frame) }, "button bounds at \(w) pt")
@@ -187,6 +223,8 @@ extension Audit {
         try await pause(145)
         space()
         try await shot("59-light-take")
+        arrow(123, .option)
+        try await shot("59a-light-cue")
         try await resize(1960, 1110)
         try snapshot("60-large")
         window.appearance = NSAppearance(named: .darkAqua)

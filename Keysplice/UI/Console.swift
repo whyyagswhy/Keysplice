@@ -41,7 +41,9 @@ struct Console: View {
                         Text(status)
                             .font(.system(size: proxy.size.width < 900 ? 17 : 20, weight: .semibold)).tracking(-0.35)
                             .lineLimit(1).minimumScaleFactor(0.8)
-                        if proxy.size.width >= 940, deck.banner == nil, let hint {
+                        if proxy.size.width >= 940 || deck.comparison != nil || deck.activity == .live,
+                            deck.banner == nil, let hint
+                        {
                             Text(hint)
                                 .font(.system(size: 14))
                                 .foregroundStyle(palette.muted)
@@ -54,14 +56,20 @@ struct Console: View {
                             deck.play(.source)
                         } label: {
                             Label("Original", systemImage: deck.activity == .original ? "stop.fill" : "play.fill")
-                        }.help(deck.activity == .original ? "Stop original  (O)" : "Play original  (O)")
+                        }
+                        .accessibilityValue(
+                            deck.activity == .original ? "Playing. Press to stop." : "Play from the start."
+                        )
+                        .help(deck.activity == .original ? "Stop original  (O)" : "Play original  (O)")
                         Button {
                             if deck.activity == .live { deck.stop() } else { deck.play(.take) }
                         } label: {
                             Label(
                                 deck.activity == .live ? "Finish" : "Take",
                                 systemImage: [.live, .replay].contains(deck.activity) ? "stop.fill" : "play.fill")
-                        }.disabled(!deck.hasTake).help(
+                        }
+                        .accessibilityValue(takeAction)
+                        .disabled(!deck.hasTake).help(
                             deck.activity == .live
                                 ? "Finish take  (Space)"
                                 : deck.activity == .replay ? "Stop take  (Space)" : "Play take  (Space)")
@@ -130,8 +138,16 @@ struct Console: View {
         .ignoresSafeArea()
     }
 
+    private var takeAction: String {
+        switch deck.activity {
+        case .live: "Finish recording your taps."
+        case .replay: "Playing. Press to stop."
+        default: deck.hasTake ? "Play from the start." : "No take yet."
+        }
+    }
+
     private var signal: String {
-        if deck.banner != nil { return deck.bannerIsError ? "exclamationmark.triangle" : "checkmark.circle.fill" }
+        if deck.banner != nil { return deck.notice.rawValue }
         if deck.comparison != nil { return "arrow.left.arrow.right" }
         switch deck.activity {
         case .live: return "circle.fill"

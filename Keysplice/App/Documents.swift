@@ -134,7 +134,7 @@ extension Deck {
             exported = state
             announce("Movie exported")
         } else {
-            announce("Export cancelled")
+            announce("Export cancelled", notice: .cancelled)
         }
     }
 
@@ -151,11 +151,11 @@ extension Deck {
         let board = targetPasteboard
         board.clearContents()
         let delivered = board.setString(text, forType: .string)
-        announce(delivered ? "Timing sheet copied" : "Couldn’t copy timing", error: !delivered)
+        announce(delivered ? "Timing sheet copied" : "Couldn’t copy timing", notice: delivered ? .success : .failure)
     }
 
-    func announce(_ message: String, error: Bool = false) {
-        bannerIsError = error
+    func announce(_ message: String, notice: Notice = .success) {
+        self.notice = notice
         banner = message
         if let window {
             NSAccessibility.post(

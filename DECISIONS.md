@@ -30,3 +30,8 @@ A developer should be able to reproduce the same timing even when a millisecond 
 A timing sheet is most useful if I can go straight to the same frame on screen. Start the counter at zero everywhere. Use Option and the horizontal arrows to stop once per distinct cue on the visible timeline. No wrapping and no extra stops at uncued endpoints. During manual area editing those keys still resize the current rectangle. Name a cue beside the clock only on a stationary picture so nothing flashes at playback speed.
 
 Keep the movie clean when the guides are off, including on hover. Closing or quitting with a changed draft leaves the area editor open and explains how to finish. Esc and Cancel still discard it explicitly. During export keep Quit guarded until any cancelled intermediate is gone. A small standalone writer reproduced the system's intermittent cancellation message with an empty buffer and a successful control. Keep using AVAssetWriter's normal cancellation API.
+
+## After the fifth walkthrough
+The kinetic objects explain the keys. File Copy explains why to bother. Expose both in the title bar when looking at a demo, in the space formerly occupied by the example name. Use the same unsaved take check as File → Open. Return that space to filenames when the user loads a movie. Keep the example movie named Delivery.mp4 on disk so existing paths continue to work.
+
+Use a separate small-text ink for stopped cues, tested against both window finishes. Keep the trace inks unchanged. Retain comparison and finish instructions at small sizes, give cancelled exports their own signal and use the titlebar margin for content when full screen hides the traffic lights.

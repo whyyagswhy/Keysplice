@@ -45,7 +45,7 @@ extension KeyspliceApp: NSMenuItemValidation {
         let file = category("File")
         command(file, "Open Clip…", .open, "o")
         command(file, "Open Kinetic Demo", .demo, "1")
-        command(file, "Open Delivery Demo", .delivery, "2")
+        command(file, "Open File Copy Demo", .delivery, "2")
         file.addItem(.separator())
         command(file, "Export Take…", .export, "e")
         file.addItem(.separator())

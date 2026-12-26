@@ -30,7 +30,7 @@ I tried a printed mark, a set of decreasing bars, raised keys on ivory and keys 
 
 ## Reading the performance
 
-A trace is motion energy from the clip. Its color advances with the local age of the last strike and starts over instantly on a second strike. The number on each key is the time of its first cue on the current timeline. Source and take use separate actual timings. In light mode the score and played trace use deeper inks so the gold and green remain distinct. Narrow widths remove secondary hints before compressing the instrument. The second example copies the generated clip in an AppKit view during production. Only the picture of that interaction is in the app.
+A trace is motion energy from the clip. Its color advances with the local age of the last strike and starts over instantly on a second strike. The number on each key is the time of its first cue on the current timeline. Source and take use separate actual timings. In light mode the score and played trace use deeper inks so the gold and green remain distinct. Narrow widths remove secondary hints before compressing the instrument. The two examples share a small switch beside the title. It gives the file copy a place on the first screen and disappears in favor of the filename on a user recording. The second example copies the generated clip in an AppKit view during production. Only the picture of that interaction is in the app.
 
 ## Remember the same instant
 

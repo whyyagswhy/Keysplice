@@ -181,3 +181,12 @@ Private main verified through 0ae7110 with Actions still disabled. Checked the s
 
 ## 05:29 · Round 5 reviewed
 Inspected 96 windows, 46 sequence images, all logs and the four panel hosts. 490 checks passed. The additional native panels confirmed the exact project location for Open and Save. Verified 87 silent frames. The current three-key sample from round 5 contains 116 frames and the new table. Its independent comparison passed. A new palette test failed on three small caption combinations, then passed after the lettering change. Next, make the practical example visible on arrival, check narrow and full-screen surfaces, retest the colors and run another full pass.
+
+## 05:30 · Visibility refinements
+Added direct demo switching to the title bar, revised menu wording, separate playback values for accessibility, visual-change help and a narrower comparison hint. Added a full-screen alignment check, a four-digit coordinate check and tests for switching demos with a take in progress. Running targeted builds before the next full acceptance.
+
+## 05:31 · Narrow and full-screen retests
+Round-compare8, round-editor8, round-screen4 and round-writer10 passed. Checked the stopped time, cancellation symbol, four-digit positions, full-screen margin, and live finish hint by eye. An inactive mouse click on the destructive action in the demo switch did not activate it. Running a separate scoped confirmation with the window active. No user files involved.
+
+## 05:32 · Active-window discard verified
+The app and target window reported active and key. A pointer click on Discard Take worked and switched examples. All nine widths passed and the light cue went to frame 36. The test avoids changing macOS first-mouse behavior. Next, run the complete test bundle and sixth acceptance walkthrough from this build.

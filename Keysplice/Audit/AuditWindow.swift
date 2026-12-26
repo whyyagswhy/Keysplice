@@ -140,6 +140,8 @@ extension Audit {
         try await pause(1080)
         guard window.styleMask.contains(.fullScreen) else { throw CheckFailure("full screen refused") }
         try snapshot("65-full-screen")
+        let fullTitle = try target("Keysplice")
+        try expect(deck.fullScreen && fullTitle.frame.minX < 90, "full-screen title alignment")
         let controls = NSApp.mainMenu?.items.compactMap(\.submenu).flatMap(\.items) ?? []
         try expect(controls.contains(where: { $0.title == "Exit Full Screen" && !$0.isHidden }), "exit menu label")
         let alternate = try screenShortcut([.command, .control])
@@ -149,6 +151,8 @@ extension Audit {
         try await pause(990)
         try expect(!window.styleMask.contains(.fullScreen), "exit full screen")
         try snapshot("66-windowed")
+        let regularTitle = try target("Keysplice")
+        try expect(!deck.fullScreen && regularTitle.frame.minX > 100, "restore space for traffic lights")
         try expect(alternate, "Control-Command-F binding")
         if controls.contains(where: {
             $0.action == #selector(NSWindow.toggleFullScreen(_:)) && $0.keyEquivalentModifierMask == .function

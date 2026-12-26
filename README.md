@@ -6,7 +6,7 @@ Turn the separate movements in a flat screen recording into keys you can play to
 
 Press **D**. Only the blue plates twist. Tap **A** and **F** together, then **D** again. Press **Space** to finish while the red light is on, then **Space** to replay. If recording has already ended, Space plays your take.
 
-For the more practical trick, press **⌘2**, discard the demo take if asked, and press **D** before **S**. The success check appears before the progress bar moves. All three areas came from the same movie. Keysplice found them from the pixels when it opened.
+Choose **File Copy** in the title bar or press **⌘2**. Discard the demo take if asked, then press **D** before **S**. The success check appears before the progress bar moves. All three areas came from the same movie. Keysplice found them from the pixels when it opened.
 
 Compare the [original file copy](Keysplice/Resources/Delivery.mp4) with [a 116-frame take](Documentation/Example/Delivery-Take.mp4). In this take D starts immediately, S at 483 ms and A at 1,017 ms. The [copied timing sheet](Documentation/Example/Timing.txt) and [independent frame check](Documentation/Example/Check.txt) use that exact movie.
 
@@ -30,7 +30,7 @@ Drop **one local MOV, MP4 or M4V** on the window, choose **Open With → Keyspli
 | Clear, undo or redo | R, ⌘Z, ⇧⌘Z |
 | Copy a timing sheet | ⌘C |
 | Export a silent H.264 MP4 | ⌘E |
-| Return to the kinetic or file copy study | ⌘1 or ⌘2 |
+| Return to the Kinetic or File Copy demo | ⌘1 or ⌘2 |
 | Close the clip or window | ⇧⌘W or ⌘W |
 | How to play | ⌘/ |
 
@@ -38,7 +38,7 @@ Drop **one local MOV, MP4 or M4V** on the window, choose **Open With → Keyspli
 
 **For an exact comparison**, press ⌥→ until you land on the start you want, then press B. The frame number beneath the clock starts at zero, just as it does on the timing sheet. Simultaneous hits share one stop. A repeated key gets a fresh stop.
 
-The trace on each key measures **visual change**. The number is the first cue in milliseconds on the visible timeline. “No cue” means the movement was left out. A region you leave out stays on the very first picture. After a move it holds its final pose. Taps land on whole frames. The take ends automatically a second after the final hold, at ten seconds of input, or on the next strike past 128 taps. The last movement can finish beyond the input limit. A later performance replaces the current take and can be undone.
+The trace on each key measures **visual change**. Taller lines mean more of the picture changed. The number is the first cue in milliseconds on the visible timeline. “No cue” means the movement was left out. A region you leave out stays on the very first picture. After a move it holds its final pose. Taps land on whole frames. The take ends automatically a second after the final hold, at ten seconds of input, or on the next strike past 128 taps. The last movement can finish beyond the input limit. A later performance replaces the current take and can be undone.
 
 In **Areas**, drag to draw or move a rectangle. Pull the lower right dot to resize. A, S, D and F select regions. Arrows move them, Option and arrows resize, and Shift changes the step to ten pixels. N adds, Delete removes, Return applies and Esc cancels. The areas cannot overlap. Changing them starts a clean take. Undo restores the earlier layout and timing.
 
