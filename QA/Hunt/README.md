@@ -14,6 +14,17 @@ QA/Hunt/resilience.sh 06d0f2a "$clips"
 
 The first command renders a sparse 480-frame square clip, a slowly changing 16:9 clip, an upscaled 4K demo, a dense pattern and high-entropy input. Supply the same folder when comparing revisions. The second also verifies motion sums if the candidate has the new index.
 
+### Check all five together
+
+From `10wh/results` in a full clone with the five PR tips present, the following also runs locally. `combined.sh` uses Git 2.38 or later to compute merge trees from the fixed commit IDs without checking out or moving any branches. It creates unreferenced local commit objects. Their IDs vary with time. It returns the final ID only if the source and test trees exactly match the combined release build. No fetch or push occurs.
+
+```sh
+combined=$(QA/Hunt/combined.sh)
+QA/Hunt/pair.sh 06d0f2a "$combined" take Keysplice/Resources/Kinetic.mp4 Keysplice/Resources/Delivery.mp4 "$clips/holds.mp4"
+QA/Hunt/pair.sh 06d0f2a "$combined" snapshots
+QA/Hunt/resilience.sh "$combined" "$clips"
+```
+
 ## What the timers mean
 
 | Run | Work measured |
@@ -37,7 +48,9 @@ For `edit` and `paint`, the summary takes the median of per-trial **mean main-th
 
 ## How to read the samples
 
-Each CSV row groups one operation in one process. A denotes the release, B the candidate. Numbered trials on the same row ran within that process. Empty columns mean there were fewer than three trials. Take the median across populated trials for a given experiment, operation, unit and revision. In rows measured in microseconds, a trial is the mean over 150 edits or 96 commands. Milliseconds cover the operation once. `drawn` counts distinct frame indices observed by the stage, while `calls` counts preparations of the timeline bars.
+Run `python3 -B QA/Hunt/rank.py` to check [the measurements](samples.csv) against the [ranked PRs](../../10WH.md). It checks paired samples, redoes the arithmetic at full precision, verifies the rounded table and reads the human risk assessments. This only reads files.
+
+A denotes the original, B the revision. For window experiments each row is one metric per process. Numbered trials in columns ran within that process. Empty columns mean there were fewer than three trials. Take the median across populated values for an experiment, operation, unit and revision. For edits and commands, a trial is the mean over 150 edits or 96 commands. For playback `drawn` counts distinct frame indices observed in AppKit and `ticks` counts display callbacks. The column `revision` names the tested code, which can predate documentation on the same branch. The combined worktree was local at `412a6e0`. Recreate the same source with `combined.sh`.
 
 | Experiment | Work | Process order |
 | --- | --- | --- |
@@ -49,6 +62,15 @@ Each CSV row groups one operation in one process. A denotes the release, B the c
 | view-recording | Original playback of the screen recording alone | B A A B B A |
 | live-score | Play Kinetic takes of 4, 32, 128, 128, 32 and 4 hits | A B B A |
 | live-holds | Open seven clips per launch | A B B A B A A B |
+| combined-replay | Four retimed takes with all changes | A B B A B A A B B A A B |
+| source-first-median, source-median | Earlier and default fixture runs of the original painter probe | Each value is the median of four timings per side in A B B A A B B A order |
+| take-assembly, movie-export | Uncompressed take frames and finished MP4 writes | Six and four pairs respectively, alternating order |
+| profile-writer | Independent instrumentation of the hold export | Three writes per build |
+| ruler-getter | CPU nanoseconds per bar construction | Seven batches of 1,024 calls per build |
+| decoder | Uninstrumented import | Six pairs, alternating order |
+| sample-processing | Motion and tile stages in the decoder | Four pairs, alternating order |
+
+For the last six table rows a numbered run is one measurement or batch. `Amed` and `Bmed` are the only aggregate records. The playback probe prints medians, so individual calls within those medians are unavailable. All other values are the original reported samples. The stage p50 is a per-frame statistic, separate from the total for a whole import. Times vary with scheduling. A trial checks a specific operation, and two optimizations in a row need a separate end-to-end comparison.
 
 In the score run, strikes cycle through the four keys over three seconds. Each playback starts after 160 ms of settling and ends with a 95 ms wait. Both snapshots were instrumented in temporary source copies with a thread clock immediately inside the `Score.segments` getter and a deferred record before returning. The table counts calls and sums these intervals. Process CPU includes the playback, drawing, instrumentation and waits. The probe in the ruler PR measures just one construction of the bars in a separate loop.
 

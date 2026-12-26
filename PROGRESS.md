@@ -255,3 +255,6 @@ Opened [#4](https://github.com/whyyagswhy/Keysplice/pull/4) at de0c444 and synch
 
 ## 06:55 · Five private reviews
 Opened [#5](https://github.com/whyyagswhy/Keysplice/pull/5) at 8be10ef. Its 38 tests and 16 movie digests passed. The 480-frame sparse decoder improved 2.44× and the separate open-to-ready run improved 2.10× across eight launches. All five private PRs now carry the same table and exact first line. Verified a local merge simulation of the five code patches in both orders without changing main. Next publish sanitized measurements, include the longer replay sample and verify every final commit and Actions status.
+
+## 06:59 · Reproducible comparison
+All 48 retimed playbacks drew 11,832 of 11,832 positions. The 12-launch medians include every run. File Copy remained 4.3% higher in process CPU. Recorded the first four and extended outcomes. Packaged the signed local preview with its verification record under dist/10WH. Added the paired sample file, offline rank checker and a branch-free way to reproduce the five PR sources. The checker matched every entry of the risk and gain table to 1,664 measurement rows. The first attempt while the last window was playing correctly rejected the incomplete log. Next finish the source playback comparison from a clean assembly of the five published PRs and verify remote state.
