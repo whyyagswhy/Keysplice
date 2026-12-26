@@ -4,7 +4,7 @@ Keysplice turns separate movements in a screen recording into keys you can play 
 
 ![The green F key is down while all four parts of a single movie play on new cues](Documentation/Screenshots/Play.png)
 
-[See the screenshots](Documentation/Screenshots/README.md) · [App icon](Design/Icon/Keysplice.png) · [Latest local checks](Documentation/Reviews/round-6/Checks.txt)
+[See the screenshots](Documentation/Screenshots/README.md) · [App icon](Design/Icon/Keysplice.png) · [Release check](Documentation/Verification/README.md)
 
 ## Try it in ten seconds
 
@@ -18,7 +18,7 @@ Compare the [original file copy](Keysplice/Resources/Delivery.mp4) with [a 116-f
 | --- | --- |
 | ![An arrow and an empty progress bar](Documentation/Screenshots/BeforeCheck.png) | ![The arrow has already become a check while the bar is still empty](Documentation/Screenshots/EarlyCheck.png) |
 
-The progress bar starts on the same frame in both versions. Only the two other starts moved. Try a less surprising change next, like making the check land just as the bar fills.
+The progress bar starts on the same frame in both versions. Only the two other starts moved. Try making the check land just as the bar fills. You can even [reopen the export and play it again](Documentation/Verification/README.md).
 
 ## Use your own recording
 
@@ -74,7 +74,7 @@ The scripts use Xcode in Applications unless DEVELOPER_DIR is already set and ke
 
 On the build Mac, `dist/` contains `Keysplice.app`, `Keysplice.zip` and a 16-second silent walkthrough called `Keysplice-Preview.mp4`. These stay local.
 
-The release review covered 36 automated tests and six walkthroughs. The [last walkthrough](Documentation/Reviews/round-6/Checks.txt) passed 519 checks. [Local checks](QA/README.md) explains how to repeat the window, motion and performance tests. The project has no remote workflows.
+The release review covered 36 automated tests and six walkthroughs. The [last walkthrough](Documentation/Reviews/round-6/Checks.txt) passed 519 checks. The [local testing guide](QA/README.md) explains how to repeat the window, motion and performance tests. The project has no remote workflows.
 
 XcodeGen is optional for recreating the checked-in project from `project.yml`. FFmpeg was used to make the example movies and test fixtures. Neither tool is needed to build or run the app.
 

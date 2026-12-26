@@ -35,3 +35,9 @@ Keep the movie clean when the guides are off, including on hover. Closing or qui
 The kinetic objects explain the keys. File Copy explains why to bother. Expose both in the title bar when looking at a demo, in the space formerly occupied by the example name. Use the same unsaved take check as File → Open. Return that space to filenames when the user loads a movie. Keep the example movie named Delivery.mp4 on disk so existing paths continue to work.
 
 Use a separate small-text ink for stopped cues, tested against both window finishes. Keep the trace inks unchanged. Retain comparison and finish instructions at small sizes, give cancelled exports their own signal and use the titlebar margin for content when full screen hides the traffic lights.
+
+## Release
+
+Keep the app focused on timing. The sixth walkthrough supported keeping the two visible examples and the comparison on B. Reopening an exported take was the most useful final test. The app found the check, bar and file again on the exact frames of the timing sheet, allowing a second performance. The [recorded example](Documentation/Verification/README.md) shows why this works where the moving regions are distinct.
+
+Keep generated binaries, the extra window recording and raw local test runs off GitHub. Commit the source, small example export, original design studies, screenshots and review sheets to the private repository. Leave GitHub Actions disabled. Package a locally signed Apple silicon build and a ZIP for this machine without asking for a signing identity or publishing a release.

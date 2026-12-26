@@ -208,3 +208,9 @@ Launched the actual arm64 Release at its exact path in the clean checkout. Captu
 
 ## 05:46 · Production gallery
 Reviewed all 14 window screenshots and the 24-frame contact sheet for the silent demonstration. Both the before and after pairs have matching frame clocks. Verified the 960-frame constant-rate local preview by full decode. Quit the production process with Command-Q. Linked the gallery, export and test results from the README. Next, verify the tracked documents and build, test, package and launch again from a clean checkout.
+
+## 05:47 · Packaged release
+Clean clone f7cd31e built Release and passed 36/36 tests in 8.9 s of test time. Both builds were warning-free. Git status stayed clean. The local bundle passed strict signature verification before and after ZIP extraction. The archive test and recursive comparison passed. Checked the rendered NSWorkspace icon. Launched dist/Keysplice.app, confirmed four areas, played a chord and compared frame 22. Reset and quit. Verified 116 frames with the independent decoder. GitHub private main matched, Actions off with zero runs.
+
+## 05:48 · Reopen and final delivery audit
+Reopened the sample MP4 from macOS in the packaged app. Three fresh regions. Option-Right advanced from D on frame 0 to S on 29 to A on 61. Retimed it again, compared frame 51 in the real window and quit. [Receipt and screenshots](Documentation/Verification/README.md). No new app issue. README includes the outstanding physical checks. The only changes since the clean build are this documentation and evidence. The last build, test, package and launch with the receipt included are logged beside the local app in dist/VERIFY.txt so the commit being checked stays unchanged.
