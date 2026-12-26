@@ -49,3 +49,5 @@
 * U02. The IDE-launched runner stalled opening the test bundle in Documents. A one-second stack sample showed the wait inside opendir while loading NSBundle. Interrupted only this xcodebuild test, checked the runner exited and used xcrun xctest directly against the same bundle. That completed in 5.4 s. The project test command now uses build-for-testing plus xctest, avoiding the launch wait and an internal IDE diagnostics warning.
 
 * U01 retest. All six portrait assertions passed in the 19-test run. The four quadrants and the location of the motion now agree with the independent reference frame.
+
+* U03. In the first 26-test run the orientation of the exported file was right, but green was 150 instead of 128 and red was 231 instead of 255. ffprobe showed an untagged matrix, transfer function and primaries. Supplied explicit Rec. 709 settings to AVAssetWriter. ffprobe now reports all three tags as bt709. Reran the failing test without changing the tolerance. It passed.

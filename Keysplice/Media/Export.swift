@@ -36,6 +36,13 @@ enum MovieExport {
         let size = clip.size
         let settings: [String: Any] = [
             AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: size.width, AVVideoHeightKey: size.height,
+            // Avoid an untagged matrix. Some players otherwise switch to SD coefficients
+            // for small portrait movies although the encoder used HD coefficients.
+            AVVideoColorPropertiesKey: [
+                AVVideoColorPrimariesKey: AVVideoColorPrimaries_ITU_R_709_2,
+                AVVideoTransferFunctionKey: AVVideoTransferFunction_ITU_R_709_2,
+                AVVideoYCbCrMatrixKey: AVVideoYCbCrMatrix_ITU_R_709_2
+            ],
             AVVideoCompressionPropertiesKey: [
                 AVVideoAverageBitRateKey: max(1_200_000, min(20_000_000, size.pixels * clip.rate / 4)),
                 AVVideoExpectedSourceFrameRateKey: clip.rate,

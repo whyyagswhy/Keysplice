@@ -64,3 +64,6 @@ Drew four Dock concepts and four refinements. Compared at 340 and 64 px. Chose a
 
 ## 03:34 · Automated correctness
 Generated tiny, local fixtures with known geometry, motion and duration. The first 16 tests failed six assertions in the portrait case only. Compared the four colored corners independently. After converting the display transform and adding tile and signal coverage, 19 tests pass in 5.35 s, including the original failed assertions. Xcode's IDE test runner could not read the project bundle here. The same bundle runs directly with xcrun xctest. Next, verify compositing against pixel truth, export safety and round trips.
+
+## 03:36 · Decode, composition, export
+The full suite now has 26 tests. Added every-pixel checks for waiting, simultaneous, restarted and held regions, protection of pre-existing files, actual cancellation, bad input, silence and timing-sheet delivery. Found and fixed a color-matrix mismatch on a small rotated MP4. All 26 passed in 8.83 s. Next, test the native Mac panels and background-safe window actions before repeating them in the full acceptance runs.
