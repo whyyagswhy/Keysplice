@@ -268,3 +268,7 @@ I ran 36 tests and 519 window checks with the revised labels, help and errors. A
 ## 08:21 · Captions and test notes
 
 The screenshot gallery now tells you where to look in each pair of frames. The test guide distinguishes the file-drop checks from the tests for crowded labels and modifier keys. I kept the original illustration prompts verbatim. Next I'll go through the design and research notes, then the dated logs.
+
+## 08:24 · Design and research
+
+I checked the seven-point key press and 180 ms return against the view code. The design notes now explain why I picked Console and how the two demos differ. A comparison with the published files found the same 42 numbered ideas, 172 web searches and 11 Product Hunt lookups. All the original research links and both illustration prompts are still there. Next are the issue and progress logs.

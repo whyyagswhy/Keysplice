@@ -1,51 +1,83 @@
-# Decisions
+# Why Keysplice works this way
 
-* The project directory started empty and inherited a Git root outside the allowed folder. Use an independent Git repository in this folder. Keep work files, fixtures, build products and captures here. Build and test on this Mac.
-* No user input or approval is expected in the design process. Make each phase reviewable in Git and keep going. Never grant permissions, send input to another app or capture the desktop. Use scoped window capture or AppKit rendering. Use a per-process Xcode selection.
-* Drop the motion-to-curve idea after finding two versions. Drop the scrollable video after finding an exact click-to-time canvas. Reject the screenshot proof even though a native implementation could have been faster. An obscure part of SlimSnap already does the central comparison. Explore a different question, the timing relationships among multiple parts of one screen, without generating animation code.
-* Chose Keysplice, the keyboard timing experiment. Keep it silent and local. The source movie is a flattened recording, including the bundled example. Do not smuggle layer information into the example. Get the same result with the same analysis as an import. A take should be something another person can see and implement.
-* Cap build parallelism at two, avoid broad process termination, keep test windows self-closing and use window-local events. The Mac is shared with other active work.
-* The only approved external destination is the requested private personal GitHub repository. Keep Actions disabled. Include sources, the Xcode project, documentation, original fixtures, selected evidence and screenshots in Git. Keep caches, local runs, and the ad hoc built app in the project folder.
-* Sequence buried the movie. Folio buried the keys. Choose Console. Keep keyboard, stage and timing evidence one gesture apart. Use the Mac keyboard and normal app focus, never global event capture.
-* A move can be replayed by hitting its key again. Other areas wait. Preserve the first frame underneath. Work in short, bounded studies with a static viewpoint. A whole camera move, scrolling text and overlapping effects cannot be decomposed reliably. Allow correcting the detected areas.
-* Use Swift 6 and target macOS 14 or later. Keep the runtime free of third-party frameworks. The one-off mesh generator is a standalone C++ artist tool that writes frames through a local encoder. The app reads its output in AVFoundation. A 192 MiB ceiling on unique compressed video data, an eight-second clip limit and a working raster of at most 1.44 megapixels bound the study. Use exact 64 × 64 pixel tile reuse for fixed-background recordings.
+## What survived the prototypes
 
-* Add one everyday example beside the kinetic objects. The Delivery view copies only the generated Kinetic fixture in a separate design tool, checks the destination bytes and records the interface as it updates. The app ships the resulting movie. Replaying the file copy in Keysplice does no file work, and uses no preset zones.
-* Keep click and drag sampling in AppKit. Measure the pointer's down time, then keep actions, captions and focus in SwiftUI. Preserve the real window controls and system full-screen shortcut. Verify sizes after hosting, including the titlebar allowance.
+I wanted to change the timing of something I'd seen on screen without asking for the design file or waiting for a new build.
 
-## After the first complete walkthrough
-On the first try I could play a surprising chord but could only compare it with the original by remembering two separate playbacks. That was good for the first minute and weak for someone reviewing the same transition next week. Keep the four keys. Rework the ruler into a same-time comparison. B should freeze playback and switch pictures at that exact elapsed time. If the second movie ends sooner, hold its last frame, say so and remember the starting time for the return trip. No extra editing mode or second timeline. Make the source of each number explicit and fix the misleading red standby light.
+Two other products already turned recorded motion into curves. Another tool let you click a spot on a stitched page to jump to the right time in the video. SlimSnap even had the screenshot comparison I thought might be worth building. A faster native version would still have done the same job. The [research notes](UNIQUENESS.md) cover those near misses.
 
-## After the second walkthrough
-A creator starting with a movie should be able to go straight from Finder. Register as an alternate viewer for MOV, MP4 and M4V. Do not request default status. Share the file checks and unsaved take guard with dropping a movie. When another file arrives during area editing, an export or a pending choice, preserve that work and decline the new file with an explanation. A newer request during a load can safely supersede the earlier read.
+That left a different experiment. Take one movie, give each moving part a key and see whether you can play a better version by hand. It had to work on a clip from Finder. That ruled out giving the demos hidden layers, saved boxes or a head start on detection.
 
-## After the third walkthrough
-The guide labels now play their areas and disappear as click targets when G hides them. For a narrow clip a letter can sit in the empty margin level with the movement. Maintain a shared baseline for one row, even when a short progress bar is next to a tall icon.
+Of the [three window studies](DESIGN.md), Sequence left too little room for the movie and Folio made the keys easy to miss. Console put the keys right under the picture. I kept it.
 
-The event time of a strike and the presentation time of a recorded frame serve different purposes. Keep the incoming event's timestamp for the performance. Use the display link's target during preview, with one frame of tolerance for a missed refresh at 50–60 fps. On a longer stall return to the scheduled frame. Never change the contents of the take to hide a display delay. MP4 output uses the frame indices directly.
+## What a key does
 
-A developer should be able to reproduce the same timing even when a millisecond value has been rounded. Include zero-based frame numbers in the copied sheet. Use the original raster for area coordinates and the working rate for take indices. Provide a real exported pair as a sample.
+The first frame stays underneath the moving parts. Press a key to start one part, or press it again to start that part over. Everything else keeps its own time. The app stays silent so you can judge the timing by eye.
 
-## After the fourth walkthrough
-A timing sheet is most useful if I can go straight to the same frame on screen. Start the counter at zero everywhere. Use Option and the horizontal arrows to stop once per distinct cue on the visible timeline. No wrapping and no extra stops at uncued endpoints. During manual area editing those keys still resize the current rectangle. Name a cue beside the clock only on a stationary picture so nothing flashes at playback speed.
+A fixed background makes this possible. Scrolling text, a moving camera and objects that cross paths can all confuse the detector. You can redraw the boxes, but no rectangle can recover pixels hidden behind another object.
 
-Keep the movie clean when the guides are off, including on hover. Closing or quitting with a changed draft leaves the area editor open and explains how to finish. Esc and Cancel still discard it explicitly. During export keep Quit guarded until any cancelled intermediate is gone. A small standalone writer reproduced the system's intermittent cancellation message with an empty buffer and a successful control. Keep using AVAssetWriter's normal cancellation API.
+I used AppKit for the instant a mouse button goes down and for dragging. Waiting for a click to finish would put the movement behind your hand. SwiftUI handles the controls, labels and focus. The window keeps the usual Mac buttons and full-screen shortcut. I checked its size after AppKit installed the title bar because that changed how much room was left.
 
-## After the fifth walkthrough
-The kinetic objects explain the keys. File Copy explains why to bother. Expose both in the title bar when looking at a demo, in the space formerly occupied by the example name. Use the same unsaved take check as File → Open. Return that space to filenames when the user loads a movie. Keep the example movie named Delivery.mp4 on disk so existing paths continue to work.
+## What fits in memory
 
-Use a separate small-text ink for stopped cues, tested against both window finishes. Keep the trace inks unchanged. Retain comparison and finish instructions at small sizes, give cancelled exports their own signal and use the titlebar margin for content when full screen hides the traffic lights.
+Keysplice uses Swift 6 and the frameworks that ship with macOS 14 or later. AVFoundation reads the frames. A clip can run for eight seconds. The working image tops out at 1.44 megapixels, and the app allows 192 MiB for unique compressed video data. When a 64 × 64 tile stays exactly the same, the next frame points to the existing tile. A steady background saves a lot of space.
+
+The [C++ renderer](Design/Kinetic/Sculptures.cpp) makes the Kinetic frames and sends them to a local encoder. A separate [AppKit tool](Design/Delivery/Delivery.swift) copies that generated movie, checks the bytes at the destination and records the progress of the copy. The app ships both finished movies. Playing File Copy never copies a file.
+
+## What changed after each walkthrough
+
+### 1. Compare at the same time
+
+On the first try I could play two movements together, but I had to remember a pose from one playback while watching the other. That made it hard to judge a small change twice.
+
+B now pauses playback and swaps pictures at the same elapsed time. If one movie ends earlier, Keysplice holds its last frame and says which version ended. Pressing B again restores the time you left. One ruler is enough. I also labeled the numbers by version and reserved the red light for recording.
+
+### 2. Open a clip from Finder
+
+Someone who already has a movie shouldn't have to launch Keysplice first. It registers as an alternate viewer for MOV, MP4 and M4V without taking over as the default.
+
+Finder and drag and drop share the same file checks and warning about an unexported take. A new clip can replace a read that's still in progress. If you're editing an area, exporting or answering a dialog, the app explains what to finish before trying again.
+
+### 3. Make every letter playable
+
+People could press a letter on the keyboard, so it made sense to click the same letter in the picture. G hides both the letters and their click targets. On a tall clip the empty side margin can hold a letter level with its movement. A folder and a thin progress bar in one row still share a baseline.
+
+A tap and a display refresh tell us two different things. The event timestamp records when you played. The display link's target time tells the preview which frame to show. At 50 to 60 fps the player gives one missed frame a chance to appear. After a longer stall it catches up. A slow display never rewrites a take, and export reads the frame indices directly.
+
+Rounded milliseconds can point to the wrong frame. Copy Timing now includes frame numbers starting at zero, with coordinates in the original movie's pixels and frame indices at the working rate. There's a [movie and timing sheet](Documentation/Example) to try together.
+
+### 4. Find a cue again
+
+Option and the arrow keys now stop once per distinct cue. Two keys on the same frame count as one stop. The arrows don't wrap or stop at a blank endpoint. In Areas, the same keys still resize the selected box.
+
+The clock starts at frame 0. Cue letters appear beside it only when the picture stops because they're unreadable at playback speed. With the guides off, moving the pointer over the movie leaves the picture alone.
+
+Closing the window or quitting with a changed draft leaves Areas open and explains how to finish. Esc and Cancel explicitly discard the draft. After cancelling an export, Quit waits for the writer to remove its temporary file. I kept AVAssetWriter's normal cancellation call after a [standalone test](QA/WriterProbe.swift) reproduced the same intermittent system message with an empty buffer. The 600-frame control finished cleanly.
+
+### 5. Put File Copy beside Kinetic
+
+Kinetic taught me which finger to use. File Copy let me decide whether a checkmark was early. Hiding the latter in a menu meant people could miss the more useful example.
+
+Both demos now appear in the title bar. Switching checks for an unsaved take just as File → Open Clip does. Open your own movie and the filename takes that space. The bundled file is still called `Delivery.mp4` so existing paths work.
+
+The small cue letters needed more contrast than the wider bars in both appearances. I gave them a separate color and left the bars alone. I also kept the finish and compare hints visible at small sizes, gave cancelled exports a distinct symbol and reclaimed the title bar margin when full screen hides the window buttons.
+
+### 6. Play an export again
+
+The most useful test was [opening a finished take](Documentation/Verification/README.md). Keysplice found the checkmark, bar and file on the exact frames listed on the timing sheet, so I could play the same clip a second time. The gaps between those three parts matter. I wouldn't count on the same result with overlapping movements.
+
+## Working on a shared Mac
+
+The empty project folder sat inside a larger Git checkout. I gave Keysplice its own repository and kept the builds, fixtures and captures inside it. I recorded decisions and checkpoints in Git as I went. The Mac had other work running, so I selected Xcode per process, limited builds to two jobs and closed only the test apps I launched.
+
+The tests target their own windows. They use AppKit rendering or capture one window at a time. They don't take over the desktop, grant permissions or send keystrokes to unrelated apps. Keysplice itself handles keys only while it has focus.
 
 ## Release
 
-Keep the app focused on timing. The sixth walkthrough supported keeping the two visible examples and the comparison on B. Reopening an exported take was the most useful final test. The app found the check, bar and file again on the exact frames of the timing sheet, allowing a second performance. The [recorded example](Documentation/Verification/README.md) shows why this works where the moving regions are distinct.
+The first delivery was private. The repository held the source, Xcode project, demo files, design studies and selected screenshots and test reports. The locally signed Apple silicon app, ZIP, walkthrough and raw test output stayed in the project folder.
 
-Keep generated binaries, the extra window recording and raw local test runs off GitHub. Commit the source, small example export, original design studies, screenshots and review sheets to the private repository. Leave GitHub Actions disabled. Package a locally signed Apple silicon build and a ZIP for this machine without asking for a signing identity or publishing a release.
+When the project went public, I reviewed the history for private information and published a universal build from main. The five performance proposals stayed open. Their [measurements](https://github.com/whyyagswhy/Keysplice/blob/10wh/results/10WH.md) apply to those branches. GitHub Actions stayed off.
 
-## Public release
+I borrowed the order of the [T3 Code README](https://github.com/pingdotgg/t3code#readme) so visitors could find the download and see the app before reading build instructions. The artwork is Keysplice's own. I left the choice of license to the owner.
 
-The request to publish Keysplice supersedes the initial private-only plan for this repository. Keep Actions off. Ship the stable source on main. Keep the five independent performance proposals open and keep the measurement branch available for review. Preserve the history after checking it for accidental disclosures. Do not upload local working directories, private captures or test logs.
-
-Use [T3 Code](https://github.com/pingdotgg/t3code#readme) as a reference for a compact identity, a short description, immediate download and documentation links, a product image, and separate usage and contributor material. Use our own assets throughout. Leave licensing decisions to the owner. Publishing the repository and choosing a license are separate decisions.
-
-Package a universal app with a local ad hoc signature. There is no Developer ID Application identity here. Clearly describe the distribution limits, offer a verified build from source, and avoid changing security settings.
+This Mac had no Developer ID Application identity. The download has an ad hoc signature and Apple hasn't notarized it. I tested the [local build](README.md#build-from-source) so people can run it without changing security settings.
