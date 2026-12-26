@@ -13,10 +13,12 @@ The four strokes start a little earlier as you move to the right. Their angle an
 | Symbol | [Color](Mark.svg) · [Ink](Mark-Ink.svg) · [Ivory](Mark-Ivory.svg) |
 | Mac icon | [1024 px PNG](../Icon/Keysplice.png) · [ICNS](../../Keysplice/Resources/Keysplice.icns) |
 | Illustrations | [Day](Four-Keys-Light.webp) · [Night](Four-Keys-Dark.webp) |
-| Product images | [Running app](../../Documentation/Screenshots/README.md) |
+| Product images | [Running app](../../Documentation/Screenshots/README.md) · [Link preview](Link-Preview.png) · [Installer](../../Documentation/Install.webp) |
 
 ![Four miniature objects from the Kinetic demo suspended above four cream keys](Four-Keys-Light.webp)
 ![The same set in graphite](Four-Keys-Dark.webp)
+
+[Download the artwork kit](https://github.com/whyyagswhy/Keysplice/releases/download/v1.0.0/Keysplice-Artwork.zip) for the vector originals, transparent PNGs, app icon, illustrations, screenshots and preview card.
 
 ## Production
 

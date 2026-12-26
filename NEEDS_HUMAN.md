@@ -1,9 +1,9 @@
 # Physical checks still open
 
-The app needs no permission dialog, service, login or key. These checks require hardware or session changes I did not make on a shared Mac.
+Keysplice runs without an account or a system permission prompt. The following checks still need a person or another Mac.
 
-* Only one display was attached. Drag the playing window between a Retina and a non-Retina screen and check the video, click targets and frame pacing there.
-* I posted sleep and wake notifications to this app only. Check a physical sleep and wake with a take in progress.
-* I checked the accessibility tree, actions, keyboard paths and app-local Reduce Motion override. Listen with VoiceOver and repeat with the system Reduce Motion switch enabled. I left the actual accessibility settings unchanged.
-* Drops used another process and a private file pasteboard. Check a physical Finder drag and trackpad scrub. The file-denial test used a new unreadable fixture. A macOS privacy prompt was neither required nor forced.
-* Builds and runs here use Apple silicon, macOS 27.3 and ad hoc signing. The deployment target is macOS 14. An older Mac, a different keyboard layout and Gatekeeper behavior on another machine remain unverified.
+* Move a playing window between Retina and non-Retina displays. Only one display was attached.
+* Sleep and wake the Mac during a take. The tests sent the app sleep and wake notifications.
+* Listen with VoiceOver and try system-wide Reduce Motion. The tests checked the accessibility tree, actions, keyboard paths and an app-local motion override.
+* Drag a clip from Finder, scrub with a trackpad and try a protected folder. The tests used another process, a private file pasteboard and an unreadable fixture.
+* Check an older Mac, a physical Intel Mac, another keyboard layout and first launch on a different machine. Release testing used macOS 27.3 on Apple silicon. The app targets macOS 14 and uses ad hoc signing.

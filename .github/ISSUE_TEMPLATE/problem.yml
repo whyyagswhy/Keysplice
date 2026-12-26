@@ -1,0 +1,41 @@
+name: Report a problem
+description: Describe a reproducible problem in the Mac app.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report will be public. If possible, reproduce the issue with Kinetic or File Copy.
+        Omit personal recordings, customer screens, full paths and unfiltered logs.
+  - type: input
+    id: version
+    attributes:
+      label: App and Mac
+      description: Include the Keysplice version, macOS version, and Intel or Apple silicon.
+      placeholder: Keysplice 1.0.0, macOS 27.3, Apple silicon
+    validations:
+      required: true
+  - type: dropdown
+    id: input
+    attributes:
+      label: Where did it happen?
+      options:
+        - First launch or installation
+        - Kinetic demo
+        - File Copy demo
+        - My own recording
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: Include the keys and controls in order. For your own clip, include file type, duration and size if you know them.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect and what happened?
+    validations:
+      required: true
