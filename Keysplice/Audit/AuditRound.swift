@@ -137,27 +137,29 @@ extension Audit {
     }
 
     private func helpStudy() async throws {
-        func check(_ words: String, _ name: String) async throws {
+        func check(_ words: String, _ name: String, keys: String) async throws {
             let prior = deck.state
             try menuCommand(.help)
             try await shot(name)
-            let text = nodes().first { $0.role == "AXStaticText" && $0.value.contains(words) }
+            let labels = nodes().filter { $0.role == "AXStaticText" }
+            let text = labels.first { $0.value.contains(words) }
             try expect(text != nil, "guide for " + name)
+            try expect(labels.contains { $0.value == keys }, "guide shows keys " + keys)
             let button = try target("Got It")
             try expect(window.frame.height > button.frame.maxY && button.frame.minY > 0, "dismiss button fits")
             escape()
             try await pause(150)
             try expect(!deck.showGuide && deck.state == prior, "closing help preserves the take and areas")
         }
-        try await check("twist the plates", "guide-kinetic")
+        try await check("twist the plates", "guide-kinetic", keys: "A  S  D  F")
         try await resize(730, 526)
-        try await check("twist the plates", "guide-small")
+        try await check("twist the plates", "guide-small", keys: "A  S  D  F")
         try menuCommand(.delivery)
         try await ready()
-        try await check("checkmark appears", "guide-file-copy")
+        try await check("checkmark appears", "guide-file-copy", keys: "A  S  D")
         deck.strike(2)
         deck.stop()
-        try await check("compare both versions", "guide-take")
+        try await check("compare both versions", "guide-take", keys: "A  S  D")
         deck.reset()
 
         // Reassign the three areas. The demo's old key order would now be wrong.
@@ -169,15 +171,15 @@ extension Audit {
         }
         deck.endEditing(apply: true)
         try expect(deck.areas.map(\.box) == Array(boxes.reversed()), "changed demo keys")
-        try await check("Each key plays", "guide-custom")
+        try await check("Each key plays", "guide-custom", keys: "A  S  D")
         deck.open(fixture("Portrait"))
         try await ready()
-        try await check("Tap A to play", "guide-one")
+        try await check("Tap A to play", "guide-one", keys: "A")
         deck.open(fixture("Still"))
         try await ready()
-        try await check("draw a box", "guide-still")
+        try await check("draw a box", "guide-still", keys: "A  S  D  F")
         deck.closeClip()
-        try await check("try the Kinetic demo", "guide-empty")
+        try await check("try the Kinetic demo", "guide-empty", keys: "A  S  D  F")
     }
 
     func performanceStudy() async throws {

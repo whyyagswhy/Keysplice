@@ -81,7 +81,7 @@ private struct Guide: View {
         if deck.hasTake {
             return "Use the arrows to pick a frame. Press B to compare both versions."
         }
-        guard !deck.areas.isEmpty else { return "Press ⌘R and draw a box around the part that moves." }
+        guard !deck.areas.isEmpty else { return "Press ⌘R to draw a box, or ⌘O to open a clip with more motion." }
         // A custom layout can give the demo keys completely different jobs.
         if clip.url.deletingLastPathComponent().path == Bundle.main.resourceURL?.path,
             deck.areas == clip.suggestions {
@@ -92,7 +92,7 @@ private struct Guide: View {
                 return "Tap D. When the checkmark appears, tap S to start the progress bar."
             }
         }
-        if deck.areas.count == 1 { return "Tap A to play the movement. Tap A again to restart it." }
+        if deck.areas.count == 1 { return "Tap A to play this area. Press Space to finish your take." }
         return "Each key plays one part of the clip. Press two together to start both at once."
     }
 
@@ -102,8 +102,12 @@ private struct Guide: View {
             Text(firstStep)
                 .foregroundStyle(.white.opacity(0.86))
             Grid(alignment: .leading, horizontalSpacing: 24, verticalSpacing: 5) {
-                row("A  S  D  F", "Tap a key again to restart just that part.")
-                row("Space", "Finish, stop or replay. Esc cancels while recording.")
+                if deck.areas.isEmpty {
+                    row(Keys.names.joined(separator: "  "), "Each box gets a key, starting with A.")
+                } else {
+                    row(Keys.names.prefix(deck.areas.count).joined(separator: "  "), "Tap a key again to restart just that part.")
+                }
+                row("Space", "Play, stop or finish a take. Esc cancels a recording.")
                 row("B", "Switch between your take and the original at this frame.")
                 row("O   ←   →", "O plays the original. Arrows step one frame at a time.")
                 row("⌥←   ⌥→", "Jump to the previous or next cue.")

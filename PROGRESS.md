@@ -433,3 +433,9 @@ All nine sets of window tests finished. The two apps produced the same 15 images
 ## 19:15 UTC · Preparing 1.0.1
 
 The candidate uses version 1.0.1 and build 2 in Xcode and the standalone build script. I kept the public 1.0.0 download link in the README. How to Play opens with a short example for the current demo. The new `round-help` test also checks the wording after a take, after reassigning the keys and with the smallest window.
+
+## 19:29 UTC · Checking the guide on each clip
+
+The first 1.0.1 run passed 47 tests, 40 guide checks and 535 window checks. The window run saved 103 images, 23 playback samples and 23 views of a key in motion. The three playbacks drew 168, 110 and 168 frames with no late callbacks. The stage let go of the clip's tiles when I closed it.
+
+I spotted a fourth key in How to Play on File Copy, where only three keys work. The guide now lists the keys assigned to the open clip. Without a box, it explains how the keys get assigned. I'll run the guide check again on the smallest window, a custom layout and both demos.
