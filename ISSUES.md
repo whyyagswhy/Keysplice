@@ -310,3 +310,19 @@ I found no new bug or visual detail I'd change in this round. The [hands-on chec
 
 * E01. While revising R2.17, I noticed that my draft said “Your take is still exporting”. It could already be finished by the time someone read the alert. It now says “Couldn’t open the clip during export”. The window test waits for the export to finish before checking and dismissing the alert. In round-copy-retry I checked the message, the completed take and the reopened file.
 * E02. I named a run round-copy-alert. The runner treats any name containing `-alert` as a request to wait for an external click. That run timed out at “sheet dismissed”. I documented the special names in the [test guide](QA/README.md). Under round-copy-retry all 519 checks passed unattended.
+
+## Performance checks against 06d0f2a
+
+The [measurements](10WH.md) separate time in the controller, drawing and the entire operation. I put each fix on its own branch and kept the original release and main out of the experiment.
+
+| What went wrong | What I tried and how I checked it |
+| --- | --- |
+| The original picture kept getting unpacked on long holds and repeated comparisons. | I kept one extra source image per painter and compared full buffers during forward play, backward seeks and jumps over changes. The tradeoffs are memory and a possible CPU cost on moving footage. |
+| Each edit rescanned every cell under the box on every frame. | A 32-bit index added about 15 MiB on a dense clip. I switched to 16-bit sums for just the changed rectangle. They matched direct sums for 153,600 rectangles. |
+| Early import code scanned the image twice when only its bottom edge changed. | With 64 samples the whole-image comparison slowed from 75.1 to 88.3 ms. I tried comparing bands of rows and skipping bands that matched. In the second series the original took 58.4 ms and the new version 41.0 ms. |
+| The playhead rebuilt the bars on every tick even when the bars stayed put. | I gave the moving parts separate views. A new tap now trims just the previous bar on that key. All 15 window captures matched across four launches, including a 128-hit take. |
+| The painter copied unchanged areas as the take played. | I checked just the tiles touching each box. The image bytes and output durations matched. The encoder can still account for most of the wait. |
+| The first background script tried to use an empty Bash array with nounset on. | I used an explicit command in each path, repeated the comparisons and checked the exit status and checksums. |
+| Under Rosetta, the thread CPU reading disagreed with elapsed time by about 42×. | I left the translated counters out, ran the original binary logs through the revised summary and checked native results separately. |
+| The first low-priority ruler test stopped before reporting a time. | I excluded that run and added messages for setup failures. On the rerun, checksums matched for every hit count. I still don't know why the first attempt stopped. |
+| I passed the launcher an absolute path and used an invalid grep pattern when checking the release. | I kept the relative path check, read both success markers with the corrected pattern and launched the packaged app three times. All six demo switches worked. |

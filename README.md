@@ -89,4 +89,6 @@ Keysplice doesn't ask for an account or screen recording permission. I tested ve
 
 Keysplice reads the two demos just as it reads your clips. AVFoundation reads the frames. Keysplice looks for pixels that change together and draws a box around each movement. When you tap a key, AppKit plays just that part of the picture in time with your display.
 
+Screen recordings often sit still between clicks. The latest source reuses those pictures and keeps track of what moved, so dragging a box takes less work. The [performance report](10WH.md) includes the timings, the cases that got slower and [how to repeat the tests](QA/Hunt/README.md).
+
 [Design](DESIGN.md) · [Screenshots](Documentation/Screenshots/README.md) · [Logos and artwork](Design/Brand/README.md) · [Report a problem](https://github.com/whyyagswhy/Keysplice/issues/new/choose)

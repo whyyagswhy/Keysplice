@@ -411,3 +411,7 @@ The rendered README fit at 390, 820 and 990 pixels with the expected light, dark
 ## 08:54 · Reading it signed out
 
 I opened the public README, guide, release notes and performance report signed out. Thirteen files from GitHub matched the copies I edited across all seven branches. The five PRs still start with the requested 10WH line, and GitHub's proposed merges matched the local trees. I checked the release tag and the IDs and digests of all four downloads. They hadn't changed. Actions stayed disabled with zero runs. The release still has the signing and hardware limits in the README. I keep the last public clone and launch check beside the local app so that recording it doesn't change the checkout under test.
+
+## 19:02 UTC · Five changes in the same window
+
+I merged the five performance branches into a checkout of `e630809`. All 46 tests passed together. The original 1,728 rows still give the same [ranking](10WH.md). Both the original and the combined app handled interrupted reads, the memory limit, slow reads and cancelled writes with IP access blocked. All three exports on each side reopened at 116 frames. The next checks cover the individual branches, the window and the packaged app.

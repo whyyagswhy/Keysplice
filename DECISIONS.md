@@ -87,3 +87,11 @@ This Mac had no Developer ID Application identity. The download has an ad hoc si
 I revised the instructions, the words in the app and the timing sheet on main. The example still uses the original File Copy export. I replayed the same taps at frames 0, 29 and 61 to get its new sheet and checked every number against the old one.
 
 The 1.0.0 download and tag stay as tested. Some labels in that build and in the screenshots use the earlier wording. I kept the original test output, research queries, artwork prompts and measurements so readers can check what actually ran.
+
+## How I compared the performance changes
+
+I kept each change on its own branch so I could compare it with the same original app. I ranked each PR on the operation it changed and labeled the clock and units. A faster area lookup tells me little about the time to write a movie. In the import test, one short stage crossed 10× only when I divided the medians. I chose the whole sparse decode for the ranking. Playback still has to take the recorded amount of time.
+
+There are no accounts, database or remote downloads in Keysplice. I tested large local files, interruptions and offline use. I also tried background priority and an Intel build under Rosetta without changing system settings. I kept the 4.3% increase in File Copy replay CPU, the mixed results with moving footage and the failed first low-priority run in [the report](10WH.md). We need those results to judge the tradeoffs.
+
+I brought the five branches up to date with the in-app text on `e630809` and combined them for a second round of checks. Each branch still shows just its own change against that commit. The [test scripts](QA/Hunt/README.md) can also rebuild the exact combination used in the original report. I kept 1.0.0 intact so a download and its checksum still refer to the same build.
