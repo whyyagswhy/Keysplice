@@ -66,10 +66,11 @@ struct Score: View {
                     }
                     .contentShape(Rectangle())
                     .overlay {
-                        PointerSurface(cursor: .resizeLeftRight) { value in
-                        guard deck.activity != .live else { return }
-                        let frac = max(0, min(1, (value.location.x - 4) / max(1, proxy.size.width-8)))
-                        deck.seek(Int((frac * Double(total-1)).rounded()))
+                        if deck.activity != .live {
+                            PointerSurface(cursor: .resizeLeftRight) { value in
+                                let frac = max(0, min(1, (value.location.x - 4) / max(1, proxy.size.width-8)))
+                                deck.seek(Int((frac * Double(total-1)).rounded()))
+                            }
                         }
                     }
                 }
@@ -85,7 +86,7 @@ struct Score: View {
                     .accessibilityValue("Frame \(frame+1) of \(total)")
                     .disabled(deck.activity == .live)
                 }
-                .help("Drag to scrub. Use ← or → to step one frame.")
+                .help(deck.activity == .live ? "Finish this take to scrub it." : "Drag to scrub. Use ← or → to step one frame.")
                 HStack(spacing: 8) {
                     Text(timeLabel(frame, rate: deck.rate))
                         .font(.system(size: 16, weight: .semibold, design: .monospaced))
@@ -118,10 +119,10 @@ private struct ScoreLegend: View {
                         Text(name).tracking(0.8)
                         Image(systemName: "arrow.left.arrow.right")
                     }
-                    .padding(.vertical, 4)
+                    .frame(minWidth: 96, minHeight: 28, alignment: .leading)
                     .contentShape(Rectangle())
                 }
-                .padding(.vertical, -4)
+                .padding(.vertical, -5)
                 .buttonStyle(.plain)
                 .accessibilityLabel("Compare at current time")
                 .accessibilityValue(deck.channelLabel)

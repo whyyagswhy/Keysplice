@@ -13,6 +13,7 @@ struct Finish {
     var shell: Color { Color(hex: dark ? 0x303134 : 0xE9E7DF) }
     var ink: Color { Color(hex: dark ? 0xF4F3EB : 0x212322) }
     var muted: Color { Color(hex: dark ? 0xB3B4B4 : 0x5C5C56) }
+    var cue: Color { Color(hex: dark ? 0xCACBCA : 0x555550) }
     var key: Color { Color(hex: dark ? 0x46474A : 0xF7F6EF) }
     var side: Color { Color(hex: dark ? 0x1E1E20 : 0xAAA79D) }
     var slot: Color { Color(hex: dark ? 0x101112 : 0x41423F) }

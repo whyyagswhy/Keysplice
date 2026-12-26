@@ -115,3 +115,9 @@ The 27-test suite, including the new comparison test, passed in 39.48 s during a
 
 ## 04:38 · Round 2 observed and reviewed
 Reviewed all 116 captures plus the four panel host windows. Both native equivalents worked, the independent service export contained 87 video frames, and no measured frame was missing. One late display callback while the Mac was busy. The 10-part critique and independent first-use walkthrough are in ISSUES.md. Next, reproduce two suspected bugs, improve contrast and accessibility, and support starting from a Finder movie.
+
+## 04:40 · Stacked regions and keyboard regression
+Reproduced both suspected bugs in the running app. Captured the missing A tag and the S key still pressed 290 ms after release. Added position, edge and dense-layout tests, revised spoken descriptions, protected smaller cue text, fixed modifier handling and disabled the scrub cursor while recording. Rechecking those exact cases. Also changed the audit pasteboard writer to remain available during consumption.
+
+## 04:44 · Crowded layout verified
+The two failing cases now pass. Checked both release modifiers, the four visible tags, spoken movie and key labels, idle and recording symbols, ruler, and comparison direction. All 30 tests passed in 11.39 s. File inputs passed through the second process with no errors for ordinary files. Next, add the direct movie opening path and test blocked and cold launch behavior.

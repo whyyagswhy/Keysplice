@@ -71,3 +71,62 @@ struct PixelSize: Hashable, Sendable {
         return CGRect(x: rect.midX - w / 2, y: rect.midY - h / 2, width: w, height: h)
     }
 }
+
+extension PixelBox {
+    func position(in size: PixelSize) -> String {
+        let horizontal = midX * 3 / max(1, size.width)
+        let vertical = midY * 3 / max(1, size.height)
+        let rows = [["top left", "top center", "top right"],
+                    ["left", "center", "right"],
+                    ["bottom left", "bottom center", "bottom right"]]
+        return rows[min(2,max(0,vertical))][min(2,max(0,horizontal))]
+    }
+}
+
+/// Align the labels under a row when there is room. An area spanning two rows
+/// must never pull both of their labels into the same spot.
+enum GuidePlacement {
+    static func centers(_ rects: [CGRect], in stage: CGSize) -> [CGPoint] {
+        var reserved: [CGRect] = []
+        return rects.map { rect in
+            let row = rects.filter {
+                abs(rect.midY - $0.midY) <= min(rect.height, $0.height) * 0.42
+            }
+            let baseline = row.map(\.maxY).max() ?? rect.maxY
+            var choices = [
+                CGPoint(x:rect.midX,y:baseline+19),
+                CGPoint(x:rect.midX,y:rect.maxY+19),
+                CGPoint(x:rect.midX,y:rect.minY-19),
+                CGPoint(x:rect.maxX+22,y:rect.midY),
+                CGPoint(x:rect.minX-22,y:rect.midY)
+            ]
+            // Dense groups of very small marks can be narrower than a label.
+            for step in 1...4 {
+                for sign: CGFloat in [-1,1] {
+                    choices.append(CGPoint(x:rect.midX+sign*36*CGFloat(step),y:rect.maxY+19))
+                    choices.append(CGPoint(x:rect.midX,y:rect.maxY+19+sign*30*CGFloat(step)))
+                }
+            }
+            var best = CGRect.null
+            var bestCover = CGFloat.infinity
+            for point in choices {
+                let x = min(max(21,point.x),stage.width-21)
+                let y = min(max(18,point.y),stage.height-18)
+                let zone = CGRect(x:x-17,y:y-14,width:34,height:28)
+                if reserved.contains(where: { $0.intersects(zone) }) { continue }
+                let obscured = rects.reduce(CGFloat.zero) { sum,other in
+                    let part = zone.intersection(other)
+                    return sum + (part.isNull ? 0 : part.width * part.height)
+                }
+                if obscured < bestCover {
+                    best = zone
+                    bestCover = obscured
+                    if obscured == 0 { break }
+                }
+            }
+            guard !best.isNull else { return CGPoint(x:rect.midX, y:rect.midY) }
+            reserved.append(best)
+            return CGPoint(x:best.midX, y:best.midY)
+        }
+    }
+}

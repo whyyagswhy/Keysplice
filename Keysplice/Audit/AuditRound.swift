@@ -12,6 +12,7 @@ extension Audit {
         try expect(deck.clip?.name == "Kinetic" && deck.areas.count == 4 && !deck.hasTake,"fresh launch")
         try snapshot("01-first")
         let mode = root.lastPathComponent
+        if mode.contains("-tricky") { try await trickyStudy();return }
         if mode.contains("-native") {
             try await closeStudy()
             deck.reset()
@@ -57,6 +58,7 @@ extension Audit {
         try await closeStudy()
         try await exportStudy()
         try await inputStudy()
+        try await trickyStudy()
         try await stressStudy()
         try await layoutRound()
         try await keyTravelStudy()
@@ -76,6 +78,8 @@ extension Audit {
                    "4 accessible keys")
         try expect(elements.contains { $0.role == "AXSlider" && $0.label == "Original playhead" }, "adjustable time")
         try expect(!elements.contains { $0.role == "AXUnknown" }, "no unnamed roles")
+        try expect(elements.contains { $0.role == "AXImage" && $0.label == "Screen recording" }, "named movie")
+        try expect(elements.contains { $0.label == "Play movement A" && $0.value.contains("Left") }, "position described")
         for action in Command.allCases {
             let item = try menuItem(action)
             try expect(app.validateMenuItem(item) == deck.permits(action),"validation \(action)")

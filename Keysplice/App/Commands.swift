@@ -169,13 +169,19 @@ extension Deck {
     }
 
     func handle(_ e: NSEvent) -> Bool {
-        guard (e.type == .keyDown || e.type == .keyUp), e.modifierFlags.intersection([.command, .control]).isEmpty else { return false }
         let flags = e.modifierFlags
+        let modified = !flags.intersection([.command, .control]).isEmpty
+        if e.type == .flagsChanged && modified { releaseAll() }
+        guard e.type == .keyDown || e.type == .keyUp else { return false }
         let name = e.charactersIgnoringModifiers?.uppercased() ?? ""
         if e.type == .keyUp {
-            if let i = Keys.names.firstIndex(of: name) { keyUp(i); return true }
+            if let i = Keys.names.firstIndex(of: name), pressed.contains(i) {
+                keyUp(i)
+                return true
+            }
             return false
         }
+        guard !modified else { return false }
         if e.keyCode == 53 { escape(); return true }
         if (123...126).contains(e.keyCode), editor != nil || (ready && e.keyCode < 125) {
             arrow(e.keyCode, flags: flags)

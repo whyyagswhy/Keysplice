@@ -87,18 +87,31 @@ extension Audit {
         let board = NSPasteboard(name: .init(args[2]))
         board.clearContents()
         let objects = args.dropFirst(3).map { URL(fileURLWithPath:$0) as NSURL }
-        exit(board.writeObjects(objects) ? 0 : 1)
+        guard board.writeObjects(objects) else { exit(1) }
+        FileHandle.standardOutput.write(Data([1]))
+        _ = FileHandle.standardInput.readData(ofLength: 1)
+        exit(0)
     }
 
-    func board(_ urls: [URL]) throws -> NSPasteboard {
+    /// Keep the provider alive until the consumer has read its drop, just as
+    /// the Finder stays alive during a drag. The provider has its own watchdog.
+    func withBoard(_ urls: [URL], receive: @MainActor (NSPasteboard) async throws -> Void) async throws {
         let board = deck.targetPasteboard
         let writer = Process()
         writer.executableURL = Bundle.main.executableURL
         writer.arguments = ["--provide-drop",board.name.rawValue] + urls.map { $0.path }
+        let gate = Pipe()
+        let handshake = Pipe()
+        writer.standardInput = gate
+        writer.standardOutput = handshake
         try writer.run()
-        writer.waitUntilExit()
-        try expect(writer.terminationStatus == 0,"file URLs on isolated board")
-        return board
+        defer {
+            gate.fileHandleForWriting.closeFile()
+            writer.waitUntilExit()
+        }
+        let token = handshake.fileHandleForReading.readData(ofLength: 1)
+        try expect(token == Data([1]) && writer.isRunning,"file URLs on isolated board")
+        try await receive(board)
     }
 
     func host() throws -> DropHost {
@@ -108,9 +121,10 @@ extension Audit {
 
     func drop(_ url: URL) async throws {
         let appView = try host()
-        let file = try board([url])
-        try expect(appView.accepts(file) == .copy,"accepts drop")
-        try expect(appView.receive(file),"dropped \(url.lastPathComponent)")
+        try await withBoard([url]) { file in
+            try expect(appView.accepts(file) == .copy,"accepts drop")
+            try expect(appView.receive(file),"dropped \(url.lastPathComponent)")
+        }
         try await waitLoaded()
     }
 

@@ -144,10 +144,11 @@ extension Audit {
         try await pause(130)
         let host = try host()
         let input = fixture("Steps")
-        let pb = try board([input])
-        try expect(host.accepts(pb) == .copy && deck.draggedOver,"show drop target")
-        try await shot("31-drop-zone")
-        try expect(host.receive(pb),"accept a file board")
+        try await withBoard([input]) { pb in
+            try expect(host.accepts(pb) == .copy && deck.draggedOver,"show drop target")
+            try await shot("31-drop-zone")
+            try expect(host.receive(pb),"accept a file board")
+        }
         try await ready()
         try expect(deck.clip?.name=="Steps" && deck.areas.count==4,"independent 2 by 2 recording")
         try snapshot("32-grid")
@@ -155,8 +156,9 @@ extension Audit {
         try await shot("33-grid-hit",wait:150)
         space()
         key("r",15)
-        let many = try board([input,fixture("Still")])
-        try expect(!host.receive(many) && deck.problem != nil,"reject multi-file drop")
+        try await withBoard([input,fixture("Still")]) { many in
+            try expect(!host.receive(many) && deck.problem != nil,"reject multi-file drop")
+        }
         try await shot("34-many")
         enter()
         try expect(deck.clip?.name=="Steps" && deck.ready,"multi-drop leaves current clip")

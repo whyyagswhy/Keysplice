@@ -27,9 +27,44 @@ private struct InstrumentKey: View {
 
     private var cue: String {
         let value = deck.channel == .source ? area.first : deck.take.hits.first { $0.area == index }?.frame
-        guard let value else { return "Held" }
+        guard let value else { return "No cue" }
         let ms = Int((1_000 * Double(value) / Double(deck.rate)).rounded())
         return "\(ms) ms"
+    }
+
+    private var spokenCue: String {
+        let location = deck.clip.map { area.box.position(in: $0.size).capitalized + ". " } ?? ""
+        let duration = String(format: "%.2f seconds. ", Double(area.length) / Double(deck.rate))
+        return location + duration + (cue == "No cue" ? "Held still" : "First cue at \(cue)")
+    }
+
+    private func face(width: CGFloat, capHeight: CGFloat, down: Bool) -> some View {
+        let narrow = width < 202
+        let columns = max(16, min(120, Int(width / 4.6)))
+        let data = area.trace(columns: columns)
+        return VStack(spacing: 5) {
+            HStack(alignment: .center, spacing: 10) {
+                Text(Keys.names[index])
+                    .font(.system(size: min(39, capHeight * 0.39), weight: .semibold))
+                Spacer(minLength: 0)
+                Text(cue)
+                    .font(.system(size: narrow ? 11 : 12, weight: .medium, design: .monospaced))
+                    .foregroundStyle(down ? palette.ink : palette.cue)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.85)
+                    .contentTransition(.identity)
+                    .transaction { $0.animation = nil }
+                Capsule()
+                    .fill(Finish.accents[index])
+                    .overlay(Capsule().strokeBorder(.black.opacity(0.18), lineWidth: 0.8))
+                    .frame(width: narrow ? 19 : 30, height: 8)
+            }
+            Spacer(minLength: 0)
+            Trace(deck: deck, area: area, index: index,
+                  data: data,
+                  palette: palette, reduced: reduced)
+                .frame(height: min(30, capHeight * 0.32))
+        }
     }
 
     var body: some View {
@@ -41,35 +76,12 @@ private struct InstrumentKey: View {
             GeometryReader { proxy in
                 let capHeight = max(30, proxy.size.height - 10)
                 let shoulder = RoundedRectangle(cornerRadius: 11, style: .continuous)
-                let narrow = proxy.size.width < 202
                 ZStack(alignment: .top) {
                     shoulder.fill(palette.side.gradient)
                     shoulder.strokeBorder(Color.black.opacity(0.25), lineWidth: 1)
-                    VStack(spacing: 5) {
-                        HStack(alignment: .center, spacing: 10) {
-                            Text(name)
-                                .font(.system(size: min(39, capHeight * 0.39), weight: .semibold))
-                            Spacer(minLength: 0)
-                            Text(cue)
-                                .font(.system(size: narrow ? 11 : 12, weight: .medium, design: .monospaced))
-                                .foregroundStyle(palette.muted)
-                                .lineLimit(1)
-                                .minimumScaleFactor(0.85)
-                                .contentTransition(.identity)
-                                .transaction { $0.animation = nil }
-                            Capsule()
-                                .fill(accent)
-                                .overlay(Capsule().strokeBorder(.black.opacity(0.18), lineWidth: 0.8))
-                                .frame(width: narrow ? 19 : 30, height: 8)
-                        }
-                        Spacer(minLength: 0)
-                        Trace(deck: deck, area: area, index: index,
-                              data: area.trace(columns: max(16, min(120, Int(proxy.size.width / 4.6)))),
-                              palette: palette, reduced: reduced)
-                            .frame(height: min(30, capHeight * 0.32))
-                    }
+                    face(width: proxy.size.width, capHeight: capHeight, down: down)
                     .foregroundStyle(palette.ink)
-                    .padding(.horizontal, narrow ? 14 : 19)
+                    .padding(.horizontal, proxy.size.width < 202 ? 14 : 19)
                     .padding(.vertical, min(15, capHeight * 0.12))
                     .frame(height: capHeight)
                     .background(shoulder.fill(LinearGradient(
@@ -92,9 +104,8 @@ private struct InstrumentKey: View {
             if over && deck.window?.isKeyWindow == true { deck.hover = index } else if deck.hover == index { deck.hover = nil }
         }
         .accessibilityLabel("Play movement \(name)")
-        .accessibilityValue(String(format: "%.2f seconds. ", Double(area.length) / Double(deck.rate)) +
-            (cue == "Held" ? "Held still" : "First cue at \(cue)"))
-        .help("Play movement \(name)  (\(name))\n\(cue == "Held" ? "Held still in this take" : "First cue at " + cue)")
+        .accessibilityValue(spokenCue)
+        .help("Play movement \(name)  (\(name))\n\(cue == "No cue" ? "Held still in this take" : "First cue at " + cue)")
     }
 }
 

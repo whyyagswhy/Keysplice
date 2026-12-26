@@ -44,6 +44,7 @@ import Observation
     var exported: Arrangement?
     var showGuide = false
     var banner: String?
+    var bannerIsError = false
     var quitting = false
     var draggedOver = false
     @ObservationIgnored weak var window: NSWindow?

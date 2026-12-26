@@ -143,3 +143,9 @@ Reviewed 70 windows, 23 key positions, 23 movement frames and the second process
 ### First opening from a file
 
 The demo teaches the keys. The first useful thing I want to do with my own file is open it directly from Finder. In the app, the stronger tags make a portrait change easy to find. At first I read “Held” as a hint to keep a key down. I can match the two pictures now, though the two-way arrow deserves a larger target and a more specific hint.
+
+* R2.1 and R2.10 confirmed. In round-tricky2, placing two regions over the fan and a third tall one over the spring hid A directly beneath S. Holding Command when releasing S left the cap down 290 ms later and failed the new assertion. Added Control to the same check. The new layout searches beside a region when space below it is occupied and reserves space around every letter. Release now runs before modifier filtering.
+* R2.11. The first Swift 6 build with a live pasteboard provider stopped on a nonisolated callback risk. Isolate both the owning board and its reader closure on the main actor. The second build passed and reached the suspected input failure.
+
+* R2.12. Splitting the button face to address a compiler type-check timeout left a reference to its local width test on the outer view. The follow-up build stopped on that expression. Read the outer geometry directly. Release built without warnings.
+* R2.1–8, 10–12 retest. All 30 tests passed. The crowded layout now shows A above the fan, S below it, D under the spring and F separate. Both modifier cases released. The running comparison reported an AXImage named “Screen recording” and a left-hand position for A. The status and ruler switch together. Reviewed 05 and 07b from round-compare2. The file regression passed. Only two file URL error pairs remained, coincident with the unreadable and missing files. Give the unsupported file an actual inode and exercise the unreadable one as a direct Open as well.

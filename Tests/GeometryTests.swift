@@ -5,6 +5,48 @@ final class GeometryTests: XCTestCase {
     let first = PixelBox(x: 10,y: 10,width: 30,height: 40)
     let second = PixelBox(x: 40,y: 10,width: 30,height: 40)
 
+    func testLabelsUseCommonBaselineWithoutLosingStackedAreas() {
+        let size = CGSize(width: 725, height: 254)
+        let regular = [CGRect(x:53,y:35,width:90,height:100), CGRect(x:190,y:26,width:84,height:120)]
+        let row = GuidePlacement.centers(regular, in:size)
+        XCTAssertEqual(row, [CGPoint(x:98,y:165), CGPoint(x:232,y:165)])
+        let tricky = [CGRect(x:3,y:4,width:119,height:81), CGRect(x:3,y:122,width:119,height:84),
+                      CGRect(x:200,y:1,width:100,height:236),CGRect(x:457,y:3,width:87,height:76)]
+        let labels = GuidePlacement.centers(tricky, in:size)
+        XCTAssertEqual(labels.count, 4)
+        XCTAssertNotEqual(labels[0],labels[1])
+        for point in labels {
+            let footprint = CGRect(x:point.x-15,y:point.y-12,width:30,height:24)
+            XCTAssertTrue(CGRect(origin:.zero,size:size).contains(footprint))
+            XCTAssertFalse(tricky.contains(where:{ $0.intersects(footprint) }))
+        }
+    }
+
+    func testConcentratedLabelsDoNotCollideEvenAtCorners() {
+        let bounds = CGRect(x:0,y:0,width:660,height:216)
+        for top in [0,100,200] {
+            for left in [0,305,627] {
+                let marks = (0..<4).map { i in CGRect(x:left+i*8,y:top,width:7,height:8) }
+                let points = GuidePlacement.centers(marks,in:bounds.size)
+                XCTAssertEqual(points.count,4)
+                var accepted:[CGRect] = []
+                for point in points {
+                    let tag = CGRect(x:point.x-15,y:point.y-12,width:30,height:24)
+                    XCTAssertTrue(bounds.contains(tag))
+                    XCTAssertFalse(accepted.contains(where:{ $0.intersects(tag) }))
+                    accepted.append(tag)
+                }
+            }
+        }
+    }
+
+    func testSpokenLocationsFollowDisplayOrientation() {
+        let size = PixelSize(width: 960, height: 540)
+        XCTAssertEqual(PixelBox(x:500,y:40,width:63,height:70).position(in:size),"top center")
+        XCTAssertEqual(PixelBox(x:760,y:420,width:120,height:50).position(in:size),"bottom right")
+        XCTAssertEqual(PixelBox(x:460,y:200,width:130,height:100).position(in:size),"center")
+    }
+
     func testHalfOpenIntersectionAndClipping() {
         XCTAssertFalse(first.intersects(second))
         XCTAssertTrue(first.expanded(by:1,in:size).intersects(second))

@@ -139,10 +139,12 @@ extension Deck {
         let text = TimingSheet.text(for: state, clip: clip)
         let board = targetPasteboard
         board.clearContents()
-        announce(board.setString(text, forType: .string) ? "Timing sheet copied" : "Couldn’t copy timing")
+        let delivered = board.setString(text, forType: .string)
+        announce(delivered ? "Timing sheet copied" : "Couldn’t copy timing", error: !delivered)
     }
 
-    func announce(_ message: String) {
+    func announce(_ message: String, error: Bool = false) {
+        bannerIsError = error
         banner = message
         if let window {
             NSAccessibility.post(element: window, notification: .announcementRequested, userInfo: [

@@ -120,19 +120,19 @@ struct Console: View {
     }
 
     private var signal: String {
-        if deck.banner != nil { return "checkmark.circle.fill" }
+        if deck.banner != nil { return deck.bannerIsError ? "exclamationmark.triangle" : "checkmark.circle.fill" }
         if deck.comparison != nil { return "arrow.left.arrow.right" }
         switch deck.activity {
         case .live: return "circle.fill"
         case .original, .replay: return "play.fill"
-        case .idle: return deck.hasTake ? "space" : "keyboard"
+        case .idle: return deck.hasTake ? "play.circle" : "keyboard"
         }
     }
 
     private var hint: String? {
         if let point = deck.comparison {
             return deck.showingEnd ? "B to return to " + timeLabel(point.requested, rate: deck.rate)
-                : "B to switch back"
+                : (deck.channel == .source ? "B to see your take" : "B to see the original")
         }
         switch deck.activity {
         case .idle: return deck.hasTake ? "B to compare this frame" : "Or drop a screen recording up to 8s"
@@ -145,7 +145,7 @@ struct Console: View {
         if let banner = deck.banner { return banner }
         if deck.comparison != nil {
             if deck.showingEnd { return "End of " + deck.channelLabel.lowercased() }
-            return "Comparing " + deck.channelLabel.lowercased()
+            return deck.channel == .source ? "Original frame" : "Your take"
         }
         switch deck.activity {
         case .live: return "Recording your taps"
@@ -162,21 +162,15 @@ private struct Screen: View {
     let deck: Deck
     let clip: Clip
 
-    private func guideBase(_ key: Int, canvas: CGRect) -> CGFloat {
-        let target = deck.areas[key].box
-        let row = deck.areas.filter {
-            max($0.box.y, target.y) < min($0.box.bottom, target.bottom)
-        }
-        return row.map { $0.box.displayed(in: canvas, canvas: clip.size).maxY }.max() ?? canvas.maxY
-    }
-
     var body: some View {
         GeometryReader { proxy in
             let canvas = clip.size.fit(in: CGRect(origin: .zero, size: proxy.size))
+            let boxes = deck.areas.map { $0.box.displayed(in: canvas, canvas: clip.size) }
+            let tags = GuidePlacement.centers(boxes, in: proxy.size)
             ZStack(alignment: .topLeading) {
                 Stage(deck: deck, clip: clip)
                 ForEach(deck.areas.indices, id: \.self) { key in
-                    let rect = deck.areas[key].box.displayed(in: canvas, canvas: clip.size)
+                    let rect = boxes[key]
                     let hover = deck.hover == key
                     let tint = Finish.accents[key]
                     Button { deck.strike(key) } label: {
@@ -193,14 +187,17 @@ private struct Screen: View {
                     }
                     if deck.showGuides {
                         GuideTag(deck: deck, key: key, area: deck.areas[key])
-                            .position(x: min(max(16, rect.midX), proxy.size.width-16),
-                                      y: min(guideBase(key, canvas: canvas) + 19, proxy.size.height-16))
+                            .position(tags[key])
                             .allowsHitTesting(false)
                             .accessibilityHidden(true)
                     }
                 }
             }
         }
+        .accessibilityElement(children: .ignore)
+        .accessibilityAddTraits(.isImage)
+        .accessibilityLabel("Screen recording")
+        .accessibilityValue("\(clip.name), \(deck.channelLabel). \(deck.areas.count) playable \(deck.areas.count == 1 ? "area" : "areas").")
     }
 }
 

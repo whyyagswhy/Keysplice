@@ -2,12 +2,42 @@
 import AppKit
 
 extension Audit {
-    func simulateKey(_ name: String, code: UInt16, pressed: Bool, repeating: Bool = false) {
+    func simulateKey(_ name: String, code: UInt16, pressed: Bool, repeating: Bool = false, modifiers: NSEvent.ModifierFlags = []) {
         let kind: NSEvent.EventType = pressed ? .keyDown : .keyUp
-        let native = NSEvent.keyEvent(with:kind,location:.zero,modifierFlags:[],
+        let native = NSEvent.keyEvent(with:kind,location:.zero,modifierFlags:modifiers,
                 timestamp:ProcessInfo.processInfo.systemUptime,windowNumber:window.windowNumber,
                 context:nil,characters:name,charactersIgnoringModifiers:name,isARepeat:repeating,keyCode:code)!
         window.sendEvent(native)
+    }
+
+    func trickyStudy() async throws {
+        trace("crowded guides and modifier release")
+        guard let size = deck.clip?.size else { throw CheckFailure("no clip") }
+        func fraction(_ x: Double, _ y: Double, _ w: Double, _ h: Double) -> PixelBox {
+            PixelBox(x:Int(Double(size.width)*x),y:Int(Double(size.height)*y),
+                     width:Int(Double(size.width)*w),height:Int(Double(size.height)*h))
+        }
+        deck.beginEditing()
+        deck.editor = AreaDraft(size:size,boxes:[
+            fraction(0.02,0.10,0.21,0.34),fraction(0.02,0.53,0.21,0.32),
+            fraction(0.28,0.03,0.17,0.90),fraction(0.55,0.45,0.13,0.33)])
+        deck.endEditing(apply:true)
+        try expect(deck.ready && deck.areas.count==4,"four staggered blocks")
+        try await shot("20a-packed")
+        deck.undo()
+        try await pause(150)
+        simulateKey("s",code:1,pressed:true)
+        try await pause(190)
+        simulateKey("s",code:1,pressed:false,modifiers:.command)
+        try await shot("20b-key-up",wait:290)
+        try expect(deck.pressed.isEmpty,"Command held at letter release")
+        simulateKey("f",code:3,pressed:true)
+        try await pause(140)
+        simulateKey("f",code:3,pressed:false,modifiers:.control)
+        try expect(deck.pressed.isEmpty,"Control held at letter release")
+        escape()
+        try expect(!deck.hasTake,"interrupted take abandoned")
+        try await pause(190)
     }
 
     func stressStudy() async throws {
