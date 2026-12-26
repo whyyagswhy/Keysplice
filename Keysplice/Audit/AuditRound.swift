@@ -24,6 +24,10 @@ extension Audit {
         try await ready()
         try expect(deck.clip?.name == "Kinetic" && deck.areas.count == 4 && !deck.hasTake, "fresh launch")
         try snapshot("01-first")
+        if mode.contains("-help") {
+            try await helpStudy()
+            return
+        }
         if mode.contains("-tags") {
             try await guideStudy()
             return
@@ -130,6 +134,50 @@ extension Audit {
         try await keyTravelStudy()
         try await systemStudy()
         try await benchmark()
+    }
+
+    private func helpStudy() async throws {
+        func check(_ words: String, _ name: String) async throws {
+            let prior = deck.state
+            try menuCommand(.help)
+            try await shot(name)
+            let text = nodes().first { $0.role == "AXStaticText" && $0.value.contains(words) }
+            try expect(text != nil, "guide for " + name)
+            let button = try target("Got It")
+            try expect(window.frame.height > button.frame.maxY && button.frame.minY > 0, "dismiss button fits")
+            escape()
+            try await pause(150)
+            try expect(!deck.showGuide && deck.state == prior, "closing help preserves the take and areas")
+        }
+        try await check("twist the plates", "guide-kinetic")
+        try await resize(730, 526)
+        try await check("twist the plates", "guide-small")
+        try menuCommand(.delivery)
+        try await ready()
+        try await check("checkmark appears", "guide-file-copy")
+        deck.strike(2)
+        deck.stop()
+        try await check("compare both versions", "guide-take")
+        deck.reset()
+
+        // Reassign the three areas. The demo's old key order would now be wrong.
+        let boxes = deck.areas.map(\.box)
+        deck.beginEditing()
+        deck.clearAreas()
+        for (index, box) in boxes.reversed().enumerated() {
+            deck.editor?.propose(box, replacing: index)
+        }
+        deck.endEditing(apply: true)
+        try expect(deck.areas.map(\.box) == Array(boxes.reversed()), "changed demo keys")
+        try await check("Each key plays", "guide-custom")
+        deck.open(fixture("Portrait"))
+        try await ready()
+        try await check("Tap A to play", "guide-one")
+        deck.open(fixture("Still"))
+        try await ready()
+        try await check("draw a box", "guide-still")
+        deck.closeClip()
+        try await check("try the Kinetic demo", "guide-empty")
     }
 
     func performanceStudy() async throws {

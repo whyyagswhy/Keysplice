@@ -39,6 +39,7 @@ For a shorter test, replace `round-local` in the second command with one of thes
 | Run | What to look at |
 | --- | --- |
 | `round-compare` | Switching between the original and a take |
+| `round-help` | The first tip in How to Play for both demos, a recorded take, redrawn areas, a single movement, a still and an empty window |
 | `round-focus` | Keyboard focus |
 | `round-editor` | Drawing and moving areas |
 | `round-input` | File drops, unusual formats and unreadable clips |

@@ -47,6 +47,8 @@ Press <kbd>⌘</kbd><kbd>2</kbd> for File Copy. If you don't need the practice t
 
 The app has an ad hoc signature and Apple hasn't notarized it. macOS may prevent it from opening. You can [build it on your Mac](#build-from-source) without changing any security settings. [How macOS checks downloaded apps](https://support.apple.com/en-us/102445)
 
+The [1.0.1 release candidate](Documentation/Changes-1.0.1.md) is available from source. It includes the performance changes and revised in-app help. The download above is still 1.0.0.
+
 ## Choosing a clip
 
 Try a MOV, MP4 or M4V up to eight seconds long. A spinner next to a button works well. If the whole page scrolls, Keysplice may see one big movement. Open Areas with <kbd>⌘</kbd><kbd>R</kbd> to draw the boxes yourself.
