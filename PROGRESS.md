@@ -439,3 +439,7 @@ All 48 tests passed. The [frame test](QA/SourceDeltaProbe.md) compared 5,316 fra
 ## 19:41 UTC · Closing the clip
 
 Twelve passes through four movies finished with the stage and the last tile gone within 360 ms. After 2.5 seconds the process still used a median of 153 MiB with the first five changes and 162 MiB with the sixth. The readings varied a lot. I added a longer test that also samples the bytes in use across malloc zones. I'll compare the two readings and run the demos a few more times.
+
+## 19:45 UTC · Checking the size of the playback gain
+
+I reran both demos six more times per build. With eight runs on each side the whole-app CPU difference for playing File Copy fell from 42% to 3%. Replaying the take used 9% more. I kept all [210 rows](QA/Hunt/partial-windows.csv) and will check the take compositor separately. I also checked that the ranking rejects missing, repeated, zero, negative and nonnumeric samples as well as a mistyped ratio.
