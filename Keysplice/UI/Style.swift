@@ -27,9 +27,9 @@ struct Finish {
 struct Mark: View {
     var body: some View {
         HStack(spacing: 2) {
-            ForEach(0..<3) { i in
-                RoundedRectangle(cornerRadius: 1.5).frame(width: 5.5, height: 18)
-                    .offset(y: CGFloat(1-i) * 2.5)
+            ForEach(0..<4) { i in
+                RoundedRectangle(cornerRadius: 1.5).frame(width: 4.7, height: 17.5)
+                    .offset(y: (1.5-CGFloat(i)) * 2.8)
             }
         }
         .rotationEffect(.degrees(16))

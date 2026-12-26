@@ -31,6 +31,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: studio.keysplice.mac
         INFOPLIST_KEY_CFBundleDisplayName: Keysplice
+        INFOPLIST_FILE: Keysplice/Info.plist
         INFOPLIST_KEY_LSApplicationCategoryType: public.app-category.video
         INFOPLIST_KEY_NSHumanReadableCopyright: "Keysplice • 2026"
         ENABLE_HARDENED_RUNTIME: YES

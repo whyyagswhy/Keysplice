@@ -40,3 +40,5 @@
 
 * C10. Confirmed the hosted window minimum had become zero despite the launch setting. Moving that assignment later didn't fix it. Specified minimum sizes on the root SwiftUI content and used NSHostingSizingOptions.minSize. Two repeated runs report an effective minimum window of 730 × 578, including AppKit's titlebar. Both captured successfully. C05 retested by clicking Take during Original. C07 retested on inactive windows.
 * C11. Minimum width wrapped the product name. Use a one-line title, shorter Open label and omit the redundant mark in narrow windows. The Delivery bar's key guide was higher than its neighbors. Align the guides for vertically intersecting areas. Rechecked both at 730, 1080 and 1498 points in the running app.
+
+* C12. A successful build copied the ICNS but the generated Info.plist omitted CFBundleIconFile. NSWorkspace returned the macOS generic icon. An explicit input plist fixed metadata. The previous location still returned its cached generic grid. Verified the standard icon lookup at a fresh project-local path and opened the resulting 256 pixel image. The four keys are visible. Did not disturb the system icon cache.

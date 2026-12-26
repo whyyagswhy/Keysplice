@@ -21,3 +21,13 @@ Let key travel follow the finger. Start the picture on key down, interrupt a pre
 Take Console further. Use a charcoal screen inside a warm bone or graphite chassis, its bevels and tiny seams catching light. Give each recorded movement a matching letter and a spectral trace derived from how much it changes, with no invented sound. Carry Sequence's information into a compact playhead and a precise timing handoff. Keep the transient hint where the user's eye travels between instrument and picture. Areas, playback and export should operate on one window. Hide unneeded controls during import and repair.
 
 The demonstration will be an actual silent movie of four original kinetic objects on a stationary background. Each object's silhouette should still be legible with color removed. Push the illustrative study toward physical objects, lighting, bevels, smooth shadows, acceleration and spring recovery. No inherited motion data, specially named layers or pre-cut video channels.
+
+## Dock
+
+[First set](Design/Icon/Studies.png) · [Refinements](Design/Icon/Refinements.png) · [Final master](Design/Icon/Keysplice.png)
+
+I tried a printed mark, a set of decreasing bars, raised keys on ivory and keys in a recessed dark well. At 64 pixels the last was the clearest. Move the outside keys away from the rim. Keep the colored caps, a black interior, a light-catching front edge and a cream shell that separates the shape from a dark Dock. The same diagonal four-key mark appears beside the app name. [The vector source](Design/Icon/Draw.swift) draws at double resolution before building ten representations. Keysplice uses a normal ICNS file.
+
+## Reading the performance
+
+A trace is motion energy from the clip. Its color advances with the local age of the last strike and starts over instantly on a second strike. The number on each key is the time of its first cue on the current timeline. Source and take use separate actual timings. In light mode the score and played trace use deeper inks so the gold and green remain distinct. Narrow widths remove secondary hints before compressing the instrument. The second example copies the generated clip in an AppKit view during production. Only the picture of that interaction is in the app.

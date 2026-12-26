@@ -58,3 +58,6 @@ The copy study generated and verified a real local file copy from the project's 
 
 ## 03:26 · Layout study complete
 Replayed the interface in order D S A and watched the green check before any progress. Switched from original to replay with two clicks. Opened all ten captures including light, dark, minimum, large, help and editing. Fixed a wrapping name and guide alignment and verified the retest. Next, draw and package the Dock icon, then build the automated correctness suite and scripted acceptance passes.
+
+## 03:29 · Icon and build
+Drew four Dock concepts and four refinements. Compared at 340 and 64 px. Chose a dark recess in an ivory key. Generated the 1024 master and ten ICNS representations. Fixed missing icon metadata found by a real NSWorkspace probe. The clean path draws the correct icon. Ad hoc signature checked. Release build succeeded, no warnings. Next, automate the geometry, signal, decode, timing, media and export invariants. CPU usage and all user-facing interactions still need full-round checks.
