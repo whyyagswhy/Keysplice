@@ -5,6 +5,7 @@ extension Audit {
     /// All inputs and captures belong to this process. No screen or keyboard API is required.
     func round() async throws {
         trace("run \(root.lastPathComponent) pid \(getpid())")
+        try offlineStudy()
         window.appearance = NSAppearance(named:.darkAqua)
         if deck.loading { try await shot("00-first-read",wait:50) }
         try await ready()
@@ -22,6 +23,7 @@ extension Audit {
             try expect(deck.clip == nil,"driver discard")
             return
         }
+        if mode.contains("-travel") { try await keyTravelStudy(); return }
         if mode.contains("-window") { try await systemStudy(); return }
         if mode.contains("-stress") { try await stressStudy(); try await layoutRound(); return }
         if mode.contains("-input") { try await inputStudy(); return }
@@ -44,6 +46,7 @@ extension Audit {
         try await inputStudy()
         try await stressStudy()
         try await layoutRound()
+        try await keyTravelStudy()
         try await systemStudy()
         try await benchmark()
     }

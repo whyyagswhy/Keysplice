@@ -1,0 +1,7 @@
+;; Restrict the lifetime of one local test process and its children.
+;; AppKit's local XPC connections, file panels and the pasteboard remain available.
+(version 1)
+(allow default)
+(deny network-outbound (remote ip "*:*"))
+(deny network-inbound (local ip "*:*"))
+(deny network-bind (local ip "*:*"))

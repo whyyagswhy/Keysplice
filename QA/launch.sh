@@ -9,7 +9,12 @@ if test -d "$out"; then
 fi
 mkdir -p "$out"
 result=0
-NSUnbufferedIO=YES timeout -k 5s 175s "$app/Contents/MacOS/Keysplice" -ApplePersistenceIgnoreState YES \
+isolation=()
+if [[ "$pass" == round-* && -x /usr/bin/sandbox-exec ]]; then
+  isolation=(/usr/bin/sandbox-exec -f "$PWD/QA/no-internet.sb")
+  echo "Process-only network restrictions" > "$out/isolation.txt"
+fi
+NSUnbufferedIO=YES timeout -k 5s 225s ${isolation[@]+"${isolation[@]}"} "$app/Contents/MacOS/Keysplice" -ApplePersistenceIgnoreState YES \
   --audit "$out" > "$out/stdout.log" 2> "$out/stderr.log" || result=$?
 cat "$out/stdout.log"
 cat "$out/stderr.log"
