@@ -1,73 +1,73 @@
-# The long list
+# 42 ideas for a Mac app
 
-Written before searching for competitors. The question I kept returning to was what a Mac user could pull out of something they already own.
+I wrote these down before looking for competitors. Most start with something you already have on your Mac and can't quite get at.
 
-## The obvious shelf
+## The first ten
 
-1. Preview your next app icon in a procedurally crowded Dock.
-2. Turn a folder of screenshots into a stitched development timeline.
-3. Learn shortcuts through a rhythm game using actual menu chords.
-4. Record a product walkthrough with an automatic loupe over each click.
-5. Zip up the smallest set of files that reproduces a project.
-6. Show a print at actual physical size using a display's density.
-7. Play a sound when a long local build finishes.
-8. Compare two displays' colors using an image that straddles them.
-9. Rehearse a demo against a receding battery and simulated slow network.
-10. Find the locally installed typeface closest to a crop of text.
+1. Preview a new app icon in a crowded Dock.
+2. Stitch a folder of screenshots into a timeline of how an app changed.
+3. Practice an app's menu shortcuts by playing them in rhythm.
+4. Record a walkthrough that zooms in on each click.
+5. Make the smallest ZIP someone else can use to reproduce a project.
+6. Use the display's pixel density to show a print at its actual size.
+7. Play a sound when a long build finishes.
+8. Drag a picture across two displays to compare their colors.
+9. Rehearse a demo with a draining battery and a simulated slow connection.
+10. Find the closest font on this Mac to a piece of text in a screenshot.
 
-## Hidden information
+## Things the Mac already knows
 
-11. Lay two generations of a Finder folder over one another and bend the mouse wheel to show renames as trajectories.
-12. Open a .app package as a multilingual machine and make a flipbook of the same interface string at its worldwide widths.
-13. Read a screen recording through a slit. Drag a line along a moving edge and pull its actual motion out of the pixels as a reusable curve.
-14. Take an icon's antialiasing apart. Tell the designer which fractional x and y origin will give its defining strokes the most contrast at both Mac densities.
-15. Extract demo clips from a silent terminal capture by looking for changes in the text cursor's shape and position.
-16. Recover a living text selection from a screen recording. Scrub to select a span and drag out the paragraph that only existed between frames.
-17. Simulate an app icon being learned peripherally. Flash a target in a Dock for 80 ms, track where people confuse it, then reveal the troublesome neighbor.
-18. Make an interactive map of which lines in a pasted document are rendered by which fallback fonts. Isolate a character to find a matching local replacement.
-19. Fold a scrolling screencast back into one tall page whose y coordinate takes you to the moment it was read.
+11. Overlay two versions of a Finder folder. Turn the scroll wheel to follow files as their names change.
+12. Open an app bundle and flip through the same label in every language it ships. See which translation runs out of room.
+13. Draw a line across a moving edge in a screen recording and extract a reusable animation curve.
+14. Find the fraction of a pixel you could shift an icon by to sharpen its strokes on standard and Retina displays.
+15. Cut demos out of a silent terminal recording by watching where the text cursor moves and how it changes shape.
+16. Scrub through a recording, select some text that was only on screen for a moment and drag it out as a paragraph.
+17. Flash an icon in the Dock for 80 ms. See which neighbor people mistake it for.
+18. Paste a document and see where the Mac fell back to a different font. Click a character to find a local substitute.
+19. Turn a scrolling recording into one tall page. Click a sentence to jump back to the moment it appeared.
 
-## Unused senses
+## Touch, sound and light
 
-20. Translate the gutters in a screenshot into haptic ridges you can feel with a finger, then play the same rhythm against another layout.
-21. Make a crossfader that sweeps a notched silence over an audio recording so the offending frequency disappears exactly when the cursor hits it.
-22. Let two engineers hear a latency discrepancy between screen recordings as clicks in their left and right ears.
-23. Convert a drag on a Force Touch pad to a brush-pressure model and show which digital pencil makes your hand least tired.
-24. Use a webcam and a sheet of black paper to locate reflections on your Mac display at its current angle.
-25. Place a MacBook on a desk and turn the desk into a percussion controller by learning the resonances of taps on its corners.
-26. Use an AirPods head turn to look behind frozen layers of a 2D render.
+20. Feel the gaps in a screenshot as bumps on a trackpad. Compare the spacing with another layout by touch.
+21. Slide a narrow filter across an audio recording. Stop when the irritating frequency disappears.
+22. Play a click in each ear as two recordings respond to the same action. Hear how far apart the responses are.
+23. Use Force Touch to try different pressure curves for a digital pencil and see which one tires your hand the least.
+24. Use the camera and a sheet of black paper to find reflections on a Mac display at its current angle.
+25. Turn a desk into a percussion controller. Let the MacBook learn the sound of tapping each corner.
+26. Turn your head while wearing AirPods to look behind the layers of a frozen 2D scene.
 
-## Physical analogies
+## Borrowing from physical tools
 
-27. A contact printer for motion. Turn any region of a video into a small translucent loop on a full-size tracing sheet for comparing against a live build.
-28. A jeweler's loupe for glass. Put actual macOS materials over a moving test chart. Measure which spatial frequencies, text and colors survive through them.
-29. A tailor's pattern for a UI. Drop two sizes of a window and tease apart the fixed seams, springs and breakpoints by resizing between them.
-30. Rub two versions of an exported PDF together like carbon paper. Transfer just the moved strokes back to a proof.
-31. Freeze an entire screen recording except the patch under your finger. Paint back the different moments when separate parts of a process mattered.
-32. A spectrograph for gesture friction. Give it one natural trackpad flick and see the physical deceleration drawn against your app's recorded scroll.
-33. A paper engineering press that prints a pocket flipbook of a Mac animation with timing marks, automatically repeating pages to preserve a hold.
-34. Pull a spatial diagram out of a recording of a multistep installer. Repeated views become one room with several doors.
+27. Loop a small patch of video on a translucent tracing sheet over the running app. Compare the two at full size.
+28. Slide a test chart under a macOS sidebar or glass control. Measure which lines, text and colors you can still make out.
+29. Give the app screenshots of one window at two sizes. Drag between them to see which edges stay put, which stretch and where the layout changes.
+30. Lay one PDF over an earlier export like carbon paper. Transfer just the strokes that moved to a proof.
+31. Freeze a screen recording everywhere except under your finger. Paint in the moments when different parts of the picture mattered.
+32. Flick the trackpad once and plot how your finger slows down alongside the scroll in a recording.
+33. Print a pocket flipbook of an animation. Add timing marks and repeat pages where the picture holds.
+34. Map the routes through an installer from a screen recording. If the same screen comes up twice, show both exits on one diagram.
 
-## Human situations
+## Demos, reviews and work in progress
 
-35. The sting of a botched live demo. Feed it yesterday's screencast and practice only the hesitations, with real shortcuts switching the next clip at the right instant.
-36. The moment before you give an agent a screenshot. Produce a proof sheet of just how much of the text survives a fixed image budget, then fold the important regions into one legible image.
-37. The uncertainty of trying to explain a changed interaction to a teammate. Pin the same visual event in two builds and play the time distance between them back as one expanding ribbon.
-38. The first time a friend sees a new app. Record a keyboard-only attempt in a disposable practice window and extrude every mistaken chord into a 3D obstacle.
-39. The intuition that an agent has gone in circles. Drop a local tool trace on a turntable to isolate sequences of repeated file reads and edits, with an audio detent as it passes each cycle.
-40. The satisfaction of seeing an idea become an interface. Align a paper sketch photo to the final screenshot using a few landmarks and peel it off.
-41. When a code review argues over whether an icon is a pixel too high. Balance the shape against its optical center of mass across weights, with an exportable alignment guide.
-42. The awkwardness of sending a reproduction video with a real person's information in it. Replace only the changing regions with anonymous density-matched marks while preserving timing and geometry.
+35. Yesterday's demo went badly. Find the hesitations in the screencast and rehearse just those moments, using the real shortcuts to advance.
+36. Before sending a screenshot to a model, see which words survive its image size limit. Pack the important areas into one legible image.
+37. Pin the same event in two builds. Show a teammate how far apart they happen with a strip that grows as the delay increases.
+38. Let a friend try the app using only the keyboard in a practice window. Turn each wrong shortcut into a 3D obstacle on the route they took.
+39. Scrub through a local agent log like a record. Hear a click whenever the same sequence of file reads and edits comes around again.
+40. Line up a photo of a paper sketch with a finished screenshot using a few landmarks. Peel the sketch away.
+41. Settle a review comment about an icon sitting a pixel too high. Compare its visual center at several weights and export an alignment guide.
+42. Share a bug recording without the personal information on screen. Replace changing details with anonymous marks of similar density while keeping their size, position and timing.
 
-## Six tests of originality
+## The shortlist
 
-| ID | Candidate | The essential test | Return visit |
-|---|---|---|---|
-| A 13 | Motion pickup | A line on a recording becomes a measured space-time print, a replayable edge, and a native motion recipe. | Every unfamiliar bit of UI timing |
-| B 28 | Material bench | A live AppKit material is an optical specimen. A moving calibrated card reveals what survives through it. | Picking a sidebar or custom control treatment |
-| C 19 | Scroll fossil | A moving Mac viewport becomes a still long page. Selecting a sentence seeks the source recording. | Finding something an agent or presenter scrolled past |
-| D 29 | Seam ripper | Two sizes of the same window become an inferred, stretchable layout, without the source. | Reverse engineering, testing or documenting resize rules |
-| E 36 | Vision proof | Find the screenshot words that vanish under a vision model's pixel budget and retile the survivors manually. | Each time one sends a dense Mac UI to a model |
-| F 17 | Peripheral Dock | A randomized, very short recognition test for your own icon, against sampled distractors in a replica Dock. | Each icon iteration, team design tests |
+I treated the first ten as a warm-up. For the shortlist, I wanted something you could see happen right away and would have a reason to try again. Each idea had to work without special access. I ruled out ideas if the app would have to guess too much or another tool already did the job.
 
-The six have a visible transformation, a credible second use and a path without privileged input. Reject on an equivalent workflow, an implausible inference, weak repeat use or a poor cold start. The first ten are deliberately expendable.
+| Search and idea | Name | What to try | When to come back |
+| --- | --- | --- | --- |
+| A · 13 | Motion pickup | Follow an edge across time, replay it and export the motion as code. | A transition catches your eye. |
+| B · 28 | Material bench | Move a calibrated chart behind a live AppKit material. | You're deciding how much blur a sidebar can tolerate. |
+| C · 19 | Scroll fossil | Click a sentence on a stitched page to find it in the original recording. | A presenter or an agent scrolled past something you need. |
+| D · 29 | Seam ripper | Resize a window inferred from two screenshots. | You need to explain or test how a layout resizes without the source. |
+| E · 36 | Vision proof | See which words disappear at a model's image limit and rearrange the crops by hand. | You're about to send a dense Mac screenshot to a model. |
+| F · 17 | Peripheral Dock | Pick your icon out of a briefly visible Dock full of other icons in random order. | A new icon is ready for the team to try. |

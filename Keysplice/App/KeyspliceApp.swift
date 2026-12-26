@@ -20,8 +20,8 @@ final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        // Supply the bundled artwork even when LaunchServices still has a generic icon
-        // cached for a development build at the same path.
+        // LaunchServices may have cached a generic icon for an older build at this path.
+        // Give About the icon from this bundle.
         if let url = Bundle.main.url(forResource: "Keysplice", withExtension: "icns"),
             let art = NSImage(contentsOf: url)
         {
@@ -88,16 +88,16 @@ final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
             let alert = NSAlert()
             if deck.editor != nil {
                 alert.messageText = "Finish editing areas first"
-                alert.informativeText = "Choose Done or Cancel in Areas, then open the new movie again."
+                alert.informativeText = "Choose Done or Cancel in Areas, then try opening the clip again."
             } else if deck.exporting {
-                alert.messageText = "Couldn’t open during export"
-                alert.informativeText = "Try opening the movie again once the export is complete."
+                alert.messageText = "Couldn’t open the clip during export"
+                alert.informativeText = "Try opening the clip again after the export finishes."
             } else if deck.pending != nil {
-                alert.messageText = "Choose what to do with this take"
-                alert.informativeText = "Keep or discard your current take, then open the movie again."
+                alert.messageText = "You have an unsaved take"
+                alert.informativeText = "Choose Keep Take or Discard Take, then open the new clip again."
             } else {
                 alert.messageText = "A file dialog was open"
-                alert.informativeText = "Please open the movie again."
+                alert.informativeText = "Try opening the clip again once the dialog closes."
             }
             alert.addButton(withTitle: "OK")
             busyAlert = alert
@@ -116,14 +116,13 @@ final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
         deck.output?.displayFrame()
     }
 
-    /// A click on the red window button or a system quit must never commit or
-    /// discard edited regions implicitly. Only Done, Cancel and Esc resolve them.
+    /// Keep edits through Close and Quit. Let the user choose Done, Cancel or Esc.
     private func keepChangedDraft() -> Bool {
         guard let window, let draft = deck.editor, draft.boxes != deck.areas.map(\.box) else { return false }
         let message =
             draft.boxes.isEmpty
-            ? "Add an area, or choose Cancel to discard these changes."
-            : "Choose Done to apply your changes or Cancel to discard them."
+            ? "Add an area or choose Cancel to discard your changes."
+            : "Choose Done to keep your changes or Cancel to discard them."
         deck.editor?.message = message
         if window.isMiniaturized { window.deminiaturize(nil) }
         window.makeKeyAndOrderFront(nil)

@@ -1,99 +1,92 @@
-# Keysplice
+<h1 align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./Design/Brand/Keysplice-Ivory.svg">
+    <img src="./Design/Brand/Keysplice-Ink.svg" width="285" alt="Keysplice">
+  </picture>
+</h1>
 
-Keysplice turns separate movements in a screen recording into keys you can play to change their timing.
+<p align="center">Play a screen recording like an instrument.</p>
 
-![The green F key is down while all four parts of a single movie play on new cues](Documentation/Screenshots/Play.png)
+<p align="center">
+  <a href="https://github.com/whyyagswhy/Keysplice/releases/latest"><strong>Get Keysplice for Mac</strong></a> ·
+  <a href="#build-from-source">Build from source</a> ·
+  <a href="./Documentation/Guide.md">Guide</a> ·
+  <a href="https://github.com/whyyagswhy/Keysplice/releases/download/v1.0.0/Keysplice-Preview.mp4">16-second demo</a>
+</p>
 
-[See the screenshots](Documentation/Screenshots/README.md) · [App icon](Design/Icon/Keysplice.png) · [Release check](Documentation/Verification/README.md)
+<p align="center">
+  <a href="./Documentation/Screenshots/README.md">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="./Documentation/Screenshots/Play.png">
+      <img src="./Documentation/Preview.webp" width="100%" alt="In Keysplice, A folds the orange fan, S squeezes the spring, D twists the blue plates and F turns the green gear.">
+    </picture>
+  </a>
+</p>
+
+In File Copy, tap **D** and wait a beat before you press **S**. The green checkmark appears before the progress bar moves. The folder, bar and checkmark are all part of [one MP4](Keysplice/Resources/Delivery.mp4).
+
+Drop in your own screen recording and Keysplice maps up to four moving parts to A, S, D and F. Tap the keys in any order, or press two together to make both parts move at once. Save a silent MP4 or copy the frame numbers into a bug report.
 
 ## Try it in ten seconds
 
-Press **D**. Only the blue plates twist. Tap **A** and **F** together, then **D** again. Press **Space** to finish while the red light is on, then **Space** to replay. If recording has already ended, Space plays your take.
+Keysplice opens on Kinetic. Tap <kbd>D</kbd> to twist the blue plates. While they're still turning, hit <kbd>A</kbd> and <kbd>F</kbd> together. <kbd>Space</kbd> finishes the take. Press it again to watch.
 
-Choose **File Copy** in the title bar or press **⌘2**. Discard the demo take if asked, then press **D** before **S**. The success check appears before the progress bar moves. All three areas came from the same movie. Keysplice found them from the pixels when it opened.
+Press <kbd>⌘</kbd><kbd>2</kbd> for File Copy. If you don't need the practice take, choose Discard Take. Tap <kbd>D</kbd>, wait half a second, then tap <kbd>S</kbd>. When recording stops, press <kbd>⌥</kbd><kbd>←</kbd> to jump back to the start of the bar. Press <kbd>B</kbd> to see that frame in the original.
 
-Compare the [original file copy](Keysplice/Resources/Delivery.mp4) with [a 116-frame take](Documentation/Example/Delivery-Take.mp4). In this take D starts immediately, S at 483 ms and A at 1,017 ms. The [copied timing sheet](Documentation/Example/Timing.txt) and [independent frame check](Documentation/Example/Check.txt) use that exact movie.
-
-| Original at 483 ms | Your take at 483 ms |
+| Original at 483 ms | Take at 483 ms |
 | --- | --- |
-| ![An arrow and an empty progress bar](Documentation/Screenshots/BeforeCheck.png) | ![The arrow has already become a check while the bar is still empty](Documentation/Screenshots/EarlyCheck.png) |
+| ![The progress bar is empty. The arrow still points down.](Documentation/Screenshots/BeforeCheck.png) | ![The bar is still empty, but the arrow has turned into a green checkmark.](Documentation/Screenshots/EarlyCheck.png) |
 
-The progress bar starts on the same frame in both versions. Only the two other starts moved. Try making the check land just as the bar fills. You can even [reopen the export and play it again](Documentation/Verification/README.md).
+[Watch the take](Documentation/Example/Delivery-Take.mp4) · [See the exact timing](Documentation/Example/Timing.txt) · [Keyboard guide](Documentation/Guide.md)
 
-## Use your own recording
+## Install
 
-Drop **one local MOV, MP4 or M4V** on the window, choose **Open With → Keysplice** in Finder, or use **⌘O**. Pick a steady view, eight seconds or less. A switch, a spinner and a badge with space between them are a good test. A scrolling page, moving pointer crossing several controls or camera pan can turn into one large area.
+**macOS 14 or later · Apple silicon and Intel**
 
-| Action | Control |
-| --- | --- |
-| Start any of the four regions | A, S, D, F, or click a movement, its letter or its key |
-| Restart just one region | Strike that key again |
-| End a performance or play it back | Space |
-| Abandon the current live attempt | Esc |
-| Play the original from the start | O |
-| Compare original and take at the same instant | B, or click the timeline name with ⇄ |
-| Step the visible timeline | ← or →, with Shift for ten frames |
-| Jump to the previous or next cue | ⌥← or ⌥→ |
-| Move to a particular frame | Drag the colored ruler |
-| Show or hide guides over the picture | G |
-| Correct the detected areas | ⌘R |
-| Clear, undo or redo | R, ⌘Z, ⇧⌘Z |
-| Copy a timing sheet | ⌘C |
-| Export a silent H.264 MP4 | ⌘E |
-| Return to the Kinetic or File Copy demo | ⌘1 or ⌘2 |
-| Close the clip or window | ⇧⌘W or ⌘W |
-| How to play | ⌘/ |
+[Download Keysplice 1.0.0 for Mac](https://github.com/whyyagswhy/Keysplice/releases/download/v1.0.0/Keysplice-1.0.0-universal.dmg), open the disk image and drag Keysplice into Applications. The [release page](https://github.com/whyyagswhy/Keysplice/releases/tag/v1.0.0) has the checksum.
 
-**Compare** freezes the current picture and shows the other version at that same time. If it ends earlier, Keysplice shows its last frame. Press B again to return to your exact position. Scrubbing, stepping or jumping to a cue sets a new position.
+The app has an ad hoc signature and Apple hasn't notarized it. macOS may prevent it from opening. You can [build it on your Mac](#build-from-source) without changing any security settings. [How macOS checks downloaded apps](https://support.apple.com/en-us/102445)
 
-**For an exact comparison**, press ⌥→ until you land on the start you want, then press B. The frame number beneath the clock starts at zero, just as it does on the timing sheet. Simultaneous hits share one stop. A repeated key gets a fresh stop.
+## Choosing a clip
 
-The trace on each key measures **visual change**. Taller lines mean more of the picture changed. The number is the first cue in milliseconds on the visible timeline. “No cue” means the movement was left out. A region you leave out stays on the very first picture. After a move it holds its final pose. Taps land on whole frames. The take ends automatically a second after the final hold, at ten seconds of input, or on the next strike past 128 taps. The last movement can finish beyond the input limit. A later performance replaces the current take and can be undone.
+Try a MOV, MP4 or M4V up to eight seconds long. A spinner next to a button works well. If the whole page scrolls, Keysplice may see one big movement. Open Areas with <kbd>⌘</kbd><kbd>R</kbd> to draw the boxes yourself.
 
-In **Areas**, drag to draw or move a rectangle. Pull the lower right dot to resize. A, S, D and F select regions. Arrows move them, Option and arrows resize, and Shift changes the step to ten pixels. N adds, Delete removes, Return applies and Esc cancels. The areas cannot overlap. Changing them starts a clean take. Undo restores the earlier layout and timing.
+Keysplice works offline with a movie you choose. It doesn't record your screen or change the original. It scales down large clips for playback and export. [File limits and privacy](Documentation/Guide.md#limits-and-privacy)
 
-Use **Copy Timing** to give someone the source coordinates, cue order, exact frame numbers, repeated starts and timing differences. It works well as context for a developer or a coding assistant. Export creates a new silent movie at the displayed working size and rate. Pick a fresh filename. Your source file is never edited.
+**Export before you close the clip.** Your take and undo history live in memory.
 
-## How the Mac plays a recording
+## Build from source
 
-AVFoundation decodes the movie. Keysplice compares the pixels over time to find up to four separate areas of motion. AppKit delivers key presses and keeps the picture in step with the window's display. Each strike restarts one area inside the original frame. The SwiftUI controls show which movements are playing and when each one started. A clip dropped from Finder goes through the same analysis as the two demos.
-
-## Build locally
-
-Use Xcode with Swift 6, the macOS SDK and macOS 14 or later. This checkout includes the Xcode project, shared Keysplice scheme, example movies and icon. Open `Keysplice.xcodeproj` and run the Keysplice scheme on My Mac. No Swift packages or signing account are required.
-
-From the project directory you can also run
+You'll need Swift 6 and either Xcode or Apple's Command Line Tools. There are no package dependencies. Run this in the project folder.
 
 ```sh
-./script/build_and_run.sh --build
-./script/test.sh
-./script/build_and_run.sh
+app=$(./script/build-local.sh) && open "$app"
 ```
 
-The scripts use Xcode in Applications unless DEVELOPER_DIR is already set and keep build products in `.work`. The Release product is `.work/Build/Build/Products/Release/Keysplice.app`. Signing is local and ad hoc. There is no notarized installer.
+The script builds a locally signed copy in `.work`. The `open` command launches it. If you prefer Xcode, open `Keysplice.xcodeproj`, select the Keysplice scheme and run it on My Mac. The [contributor guide](CONTRIBUTING.md) covers tests and universal builds.
 
-On the build Mac, `dist/` contains `Keysplice.app`, `Keysplice.zip` and a 16-second silent walkthrough called `Keysplice-Preview.mp4`. These stay local.
+<details>
+<summary>What the 1.0.0 tests covered</summary>
 
-The release review covered 36 automated tests and six walkthroughs. The [last walkthrough](Documentation/Reviews/round-6/Checks.txt) passed 519 checks. The [local testing guide](QA/README.md) explains how to repeat the window, motion and performance tests. The project has no remote workflows.
+Version 1.0.0 passed 36 automated tests and 519 checks in a running window. The [release guide](Documentation/Release.md) explains how to check the disk image.
 
-XcodeGen is optional for recreating the checked-in project from `project.yml`. FFmpeg was used to make the example movies and test fixtures. Neither tool is needed to build or run the app.
+Keysplice doesn't ask for an account or screen recording permission. I tested version 1.0.0 on an Apple silicon Mac running macOS 27.3. These checks still need a person or different hardware.
 
-## What works well and what breaks down
+* Move the window between a Retina display and a non-Retina display during playback. I had one display.
+* Put the Mac to sleep halfway through a take, then wake it up. The tests simulated the notifications.
+* Listen to the controls with VoiceOver and turn on Reduce Motion in System Settings. The tests checked labels, actions and keyboard navigation, and simulated Reduce Motion inside the app.
+* Drag a clip from Finder, scrub with a trackpad and open a file in a protected folder. The tests used a separate process, a private pasteboard and a deliberately unreadable file.
+* Try a different keyboard layout and open the download on another Mac. The app targets macOS 14 and uses ad hoc signing. The Intel build ran under Rosetta, but I haven't tried a physical Intel Mac or an older Mac.
 
-A timing decision that usually needs the original design file or another build can be tried by feel. Keysplice works from a flattened movie, including for both examples. Everything runs locally. It has no model download, analytics, account, key, microphone, camera, display monitoring or global key hook. It does not record your screen.
+</details>
 
-The hardest constraint is spatial separation. Keysplice detects changes in fixed rectangles. It cannot reconstruct hidden layers or separate things moving across each other. Very small or faint changes may disappear. The manual editor can often rescue a poor grouping. A still image cannot provide a movement.
+## Behind the keys
 
-The app accepts up to 800 MB on disk and dimensions from 32 through 5,120 pixels per axis. It decodes one video track, works at up to 60 fps and fits to at most 1,800 pixels on the long side and 1.44 megapixels. Very dense changes can exhaust the 192 MiB compressed tile budget earlier. Audio is ignored. Export uses the working raster, so keep the source for full-resolution finishing. Takes and undo history are in memory only.
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="./Design/Brand/Four-Keys-Dark.webp">
+  <img src="./Design/Brand/Four-Keys-Light.webp" width="100%" alt="A fan, a spring, a stack of plates and a gear hover over four keycaps.">
+</picture>
 
-[How the idea was chosen](UNIQUENESS.md) · [Design brief](DESIGN.md) · [Decisions](DECISIONS.md) · [Testing and fixes](ISSUES.md) · [Work log](PROGRESS.md)
+Keysplice reads the two demos just as it reads your clips. AVFoundation reads the frames. Keysplice looks for pixels that change together and draws a box around each movement. When you tap a key, AppKit plays just that part of the picture in time with your display.
 
-## Physical checks still open
-
-The app needs no permission dialog, service, login or key. These checks require hardware or session changes I did not make on a shared Mac.
-
-* Only one display was attached. Drag the playing window between a Retina and a non-Retina screen and check the video, click targets and frame pacing there.
-* I posted sleep and wake notifications to this app only. Check a physical sleep and wake with a take in progress.
-* I checked the accessibility tree, actions, keyboard paths and app-local Reduce Motion override. Listen with VoiceOver and repeat with the system Reduce Motion switch enabled. I left the actual accessibility settings unchanged.
-* Drops used another process and a private file pasteboard. Check a physical Finder drag and trackpad scrub. The file-denial test used a new unreadable fixture. A macOS privacy prompt was neither required nor forced.
-* Builds and runs here use Apple silicon, macOS 27.3 and ad hoc signing. The deployment target is macOS 14. An older Mac, a different keyboard layout and Gatekeeper behavior on another machine remain unverified.
+[Design](DESIGN.md) · [Screenshots](Documentation/Screenshots/README.md) · [Logos and artwork](Design/Brand/README.md) · [Report a problem](https://github.com/whyyagswhy/Keysplice/issues/new/choose)

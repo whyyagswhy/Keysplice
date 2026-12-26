@@ -1,6 +1,6 @@
 import Foundation
 
-/// Integer pixels, upper left origin. Half-open intervals keep adjacent crops unambiguous.
+/// Count whole pixels from the top left. Exclude the far edges so adjacent crops never share a pixel.
 struct PixelBox: Hashable, Sendable {
     var x: Int
     var y: Int
@@ -89,13 +89,13 @@ extension PixelBox {
     }
 }
 
-/// Align the labels under a row when there is room. An area spanning two rows
-/// must never pull both of their labels into the same spot.
+/// Line up the letters under each row when they fit. A tall box beside two
+/// stacked boxes can otherwise put both letters in the same place.
 enum GuidePlacement {
     static func centers(_ rects: [CGRect], in stage: CGSize, image: CGRect? = nil) -> [CGPoint] {
-        // A progress bar can share a row with a folder many times its height.
-        // Only use this more permissive test when the whole row shares a band
-        // and the regions have no horizontal overlap.
+        // File Copy's progress bar is much shorter than the folder beside it.
+        // Treat the boxes as a row if one horizontal line crosses them all
+        // and their x ranges don't overlap.
         let line = rects.sorted { $0.minX < $1.minX }
         let top = line.map(\.minY).max() ?? 0
         let bottom = line.map(\.maxY).min() ?? 0
@@ -113,8 +113,8 @@ enum GuidePlacement {
                 CGPoint(x: rect.maxX + 22, y: rect.midY),
                 CGPoint(x: rect.minX - 22, y: rect.midY),
             ]
-            // Use the empty margin beside a tall recording in preference to
-            // placing a letter over unrelated pixels above its region.
+            // On a tall clip, use the side margin so the letter can sit
+            // level with the movement it plays.
             if let image, image.width < stage.width * 0.65,
                 rect.maxY + 35 > stage.height, image.minX >= 47
             {

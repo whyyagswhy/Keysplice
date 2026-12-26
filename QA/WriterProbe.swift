@@ -1,8 +1,8 @@
 import AVFoundation
 import OSLog
 
-/// Isolate AVAssetWriter cancellation. There is no player, task cancellation,
-/// input movie or compositor here. All frames come from one cleared buffer.
+/// Feed one cleared buffer to AVAssetWriter for every frame. This lets us
+/// test cancellation without a player, input movie, compositor or Swift task cancellation.
 @main enum WriterProbe {
     static func main() async throws {
         let logger = Logger(subsystem: "studio.keysplice.probe", category: "writer")

@@ -2,7 +2,7 @@
 import AppKit
 
 extension Audit {
-    /// All inputs and captures belong to this process. No screen or keyboard API is required.
+    /// Keep input and window captures in this process. The tests need no global screen or keyboard access.
     func round() async throws {
         trace("run \(root.lastPathComponent) pid \(getpid())")
         try offlineStudy()
@@ -228,7 +228,7 @@ extension Audit {
         try await click("Copy timing sheet")
         let sheet = deck.targetPasteboard.string(forType: .string) ?? ""
         try expect(
-            sheet.contains("hold first frame") && sheet.contains("0 ms    D") && sheet.contains("Cue order"),
+            sheet.contains("Unplayed. Stays on the first frame.") && sheet.contains("0 ms    D") && sheet.contains("Cue order"),
             "copied actual timing")
         try snapshot("09-copied")
         try menuCommand(.copy)

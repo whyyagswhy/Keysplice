@@ -183,8 +183,8 @@ extension Audit {
             try await click("Discard Take")
             try expect(deck.pending == nil, "active mouse confirms discard")
         } else {
-            // The destructive button should not act as a first click through
-            // an inactive window. Test its pointer path in round-sizing-active.
+            // A first click in an inactive window shouldn't discard a take.
+            // Use round-sizing-active to click Discard in the active window.
             try accessiblePress("Discard Take")
             try await pause(175)
         }

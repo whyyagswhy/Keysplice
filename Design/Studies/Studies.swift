@@ -1,6 +1,6 @@
 import AppKit
 
-// Three alternative compositions rendered with AppKit, in points.
+// Draw the three early layouts in AppKit. All measurements are in points.
 @MainActor enum Study {
     static let paper = 0xE8E6DF, black = 0x242525, ink = 0x181918
     static let tints = [0xFF643C,0xF7C045,0x71BFFF,0xBADA73]

@@ -2,7 +2,7 @@ import AppKit
 import CoreText
 import ImageIO
 
-/// Use ImageIO thumbnails to review the app's own PNGs without loading a whole round into memory.
+/// Read thumbnails with ImageIO so a whole round of PNGs doesn't have to fit in memory.
 @main @MainActor enum Sheet {
     static func main() throws {
         let args = CommandLine.arguments

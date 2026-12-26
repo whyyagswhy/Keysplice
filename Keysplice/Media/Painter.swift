@@ -1,7 +1,7 @@
 import CoreGraphics
 import Foundation
 
-/// A single consumer per instance. Preview and export use the same compositing operation.
+/// Preview and export draw the same way. Give each consumer its own painter.
 final class Painter {
     private let clip: Clip
     private let still: Data
