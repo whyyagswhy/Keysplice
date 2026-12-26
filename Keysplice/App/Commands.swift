@@ -2,7 +2,7 @@ import AppKit
 
 enum Command: Int, CaseIterable {
     case about, open, demo, delivery, export, closeClip, undo, redo, copy, edit, source, play, reset
-    case keyA, keyS, keyD, keyF, guides, help
+    case keyA, keyS, keyD, keyF, guides, compare, help
 
     var key: Int? {
         switch self {
@@ -60,6 +60,7 @@ extension KeyspliceApp: NSMenuItemValidation {
         let play = category("Performance")
         command(play, "Play Original", .source, "o", [])
         command(play, "Play or Stop", .play, " ", [])
+        command(play, "Compare at Current Time", .compare, "b", [])
         command(play, "Reset Take", .reset, "r", [])
         play.addItem(.separator())
         for pair in [Command.keyA, .keyS, .keyD, .keyF] {
@@ -72,6 +73,7 @@ extension KeyspliceApp: NSMenuItemValidation {
         command(view, "Show Key Guides", .guides, "g", [])
         view.addItem(.separator())
         let fullScreen = view.addItem(withTitle: "Enter Full Screen", action: #selector(NSWindow.toggleFullScreen(_:)), keyEquivalent: "f")
+        fullScreen.identifier = NSUserInterfaceItemIdentifier("KeyspliceFullScreen")
         fullScreen.keyEquivalentModifierMask = [.control, .command]
         let windows = category("Window")
         windows.addItem(withTitle: "Minimize", action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "m")
@@ -109,6 +111,7 @@ extension Deck {
         case .about: true
         case .open, .demo, .delivery: available
         case .export, .copy, .reset: ready && hasTake
+        case .compare: ready && hasTake && activity != .live
         case .closeClip, .edit, .source, .play: ready
         case .keyA, .keyS, .keyD, .keyF: ready && areas.indices.contains(command.key ?? -1)
         case .undo: ready && (activity == .live || history.canUndo)
@@ -134,6 +137,7 @@ extension Deck {
         case .redo: redo()
         case .source: play(.source)
         case .play: space()
+        case .compare: compare()
         case .reset: reset()
         case .keyA, .keyS, .keyD, .keyF: if let key = command.key { strike(key) }
         case .guides: showGuides.toggle()
@@ -195,6 +199,7 @@ extension Deck {
         if ready {
             switch name {
             case " ": if !e.isARepeat { space() }; return true
+            case "B": if !e.isARepeat { perform(.compare) }; return true
             case "G": if !e.isARepeat { perform(.guides) }; return true
             case "O": if !e.isARepeat { play(.source) }; return true
             case "R": if !e.isARepeat { perform(.reset) }; return true

@@ -17,6 +17,9 @@ import Observation
     private(set) var history = History(areas: [])
     private(set) var activity = Activity.idle
     private(set) var channel = Channel.source
+    private(set) var comparison: Comparison?
+    var showingEnd: Bool { comparison.map { $0.requested >= total } ?? false }
+    var channelLabel: String { channel == .source ? "Original" : "Take" }
     private(set) var loading = false
     private(set) var progress = 0.0
     private(set) var liveTake = Take()
@@ -236,11 +239,24 @@ import Observation
         output?.playbackChanged()
     }
 
+    /// Compare at a common elapsed time. Play starts from the top as usual.
+    func compare() {
+        guard permits(.compare) else { return }
+        let position = comparison ?? Comparison(head.frame)
+        if activity != .idle { stop() }
+        banner = nil
+        comparison = position
+        channel = channel == .take ? .source : .take
+        head.frame = position.frame(in: total)
+        output?.displayFrame()
+    }
+
     func space() {
         if activity != .idle { stop() } else { play(hasTake ? .take : .source) }
     }
 
     func stop(discard: Bool = false) {
+        comparison = nil
         if activity == .live {
             if !discard { history.replace(state) }
             channel = history.value.take.isEmpty ? .source : .take
@@ -279,6 +295,7 @@ import Observation
     func seek(_ frame: Int) {
         guard ready || editor != nil else { return }
         if activity != .idle { stop() }
+        comparison = nil
         head.frame = min(max(0, frame), max(0, total - 1))
         output?.displayFrame()
     }

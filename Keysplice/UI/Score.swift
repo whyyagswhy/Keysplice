@@ -26,14 +26,7 @@ struct Score: View {
     var body: some View {
         if let clip = deck.clip {
             HStack(spacing: 21) {
-                ViewThatFits(in: .horizontal) {
-                    Text("\(clip.size.label)  /  \(clip.rate) FPS")
-                    Text("\(clip.rate) FPS")
-                }
-                .font(.system(size: 12, weight: .medium, design: .monospaced))
-                .foregroundStyle(palette.muted)
-                .lineLimit(1)
-                .fixedSize()
+                ScoreLegend(deck: deck, clip: clip, palette: palette)
                 let total = max(1, deck.total)
                 let frame = deck.head.frame
                 let bars = segments
@@ -107,5 +100,42 @@ struct Score: View {
             .disabled(!deck.ready && deck.editor == nil)
             .padding(.horizontal, 8)
         }
+    }
+}
+
+private struct ScoreLegend: View {
+    let deck: Deck
+    let clip: Clip
+    let palette: Finish
+
+    var body: some View {
+        let scaled = clip.original != clip.size
+        VStack(alignment: .leading, spacing: 3) {
+            let name = deck.channelLabel.uppercased()
+            if deck.permits(.compare) {
+                Button { deck.compare() } label: {
+                    HStack(spacing: 6) {
+                        Text(name).tracking(0.8)
+                        Image(systemName: "arrow.left.arrow.right")
+                    }
+                    .padding(.vertical, 4)
+                    .contentShape(Rectangle())
+                }
+                .padding(.vertical, -4)
+                .buttonStyle(.plain)
+                .accessibilityLabel("Compare at current time")
+                .accessibilityValue(deck.channelLabel)
+                .help("Switch between the original and take at this time  (B)")
+            } else {
+                Text(name).tracking(0.8)
+            }
+            Text((scaled ? "Scaled  " : "") + clip.size.label + "  /  \(clip.rate) FPS")
+                .font(.system(size: 12, weight: .medium, design: .monospaced))
+                .foregroundStyle(palette.muted)
+                .help("Original \(clip.original.label) pixels. Preview and export \(clip.size.label) pixels.")
+        }
+        .font(.system(size: 12, weight: .bold))
+        .lineLimit(1)
+        .fixedSize()
     }
 }

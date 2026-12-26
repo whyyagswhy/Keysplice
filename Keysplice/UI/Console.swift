@@ -33,16 +33,21 @@ struct Console: View {
                     AreaControls(deck: deck, palette: palette, draft: draft)
                 } else if deck.ready && !deck.areas.isEmpty {
                 HStack(spacing: 8) {
-                    Circle().fill(deck.activity == .live ? Color.red : Finish.accents[0]).frame(width: 11, height: 11)
+                    Image(systemName: signal)
+                        .font(.system(size: deck.activity == .live ? 12 : 16, weight: .semibold))
+                        .foregroundStyle(deck.activity == .live ? palette.transient(0) : palette.muted)
+                        .frame(width: 23)
+                        .accessibilityHidden(true)
                     Text(status)
                         .font(.system(size: proxy.size.width < 900 ? 17 : 20, weight: .semibold)).tracking(-0.35)
                         .lineLimit(1).minimumScaleFactor(0.8)
-                    if proxy.size.width >= 940, deck.activity == .idle && deck.banner == nil {
-                        Text(deck.hasTake ? "Tap a key for a new take" : "Or drop a screen recording")
+                    if proxy.size.width >= 940, deck.banner == nil, let hint {
+                        Text(hint)
                             .font(.system(size: 14))
                             .foregroundStyle(palette.muted)
                             .padding(.leading, 8)
                             .lineLimit(1)
+                            .minimumScaleFactor(0.9)
                     }
                     Spacer(minLength: 2)
                     Button { deck.play(.source) } label: {
@@ -69,7 +74,11 @@ struct Console: View {
 
                 } else if deck.ready {
                     HStack(spacing: 18) {
-                        Text("No distinct motion found").font(.headline)
+                        VStack(alignment: .leading, spacing: 3) {
+                            Text("No distinct motion found").font(.headline)
+                            Text("Draw around a change or try a steadier clip.")
+                                .font(.system(size: 13)).foregroundStyle(palette.muted)
+                        }
                         Spacer()
                         Button("Draw Areas") { deck.beginEditing() }
                         Button("Open Another Clip…") { deck.chooseClip() }
@@ -89,27 +98,62 @@ struct Console: View {
         .background(palette.shell)
         .overlay {
             if deck.draggedOver {
-                RoundedRectangle(cornerRadius: 13)
-                    .fill(.black.opacity(0.78))
-                    .overlay(RoundedRectangle(cornerRadius: 13).strokeBorder(Finish.accents[1], style: StrokeStyle(lineWidth: 3, dash: [8,6])))
-                    .overlay(Label("Drop one short recording", systemImage: "film")
-                        .font(.title2.weight(.semibold)).foregroundStyle(.white))
-                    .padding(12)
+                RoundedRectangle(cornerRadius: 14)
+                    .fill(palette.screen)
+                    .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Finish.accents[1], style: StrokeStyle(lineWidth: 2, dash: [8,6])))
+                    .overlay {
+                        VStack(spacing: 12) {
+                            Image(systemName: "film").font(.system(size: 34)).foregroundStyle(Finish.accents[1])
+                            Text("Drop a screen recording").font(.system(size: 24, weight: .semibold))
+                            Text("One MOV, MP4 or M4V  ·  Up to 8 seconds")
+                                .font(.system(size: 15)).foregroundStyle(.white.opacity(0.85))
+                        }
+                        .foregroundStyle(.white)
+                    }
+                    .padding(.horizontal,20)
+                    .padding(.top,64)
+                    .padding(.bottom,20)
                     .allowsHitTesting(false)
             }
         }
         .ignoresSafeArea()
     }
 
+    private var signal: String {
+        if deck.banner != nil { return "checkmark.circle.fill" }
+        if deck.comparison != nil { return "arrow.left.arrow.right" }
+        switch deck.activity {
+        case .live: return "circle.fill"
+        case .original, .replay: return "play.fill"
+        case .idle: return deck.hasTake ? "space" : "keyboard"
+        }
+    }
+
+    private var hint: String? {
+        if let point = deck.comparison {
+            return deck.showingEnd ? "B to return to " + timeLabel(point.requested, rate: deck.rate)
+                : "B to switch back"
+        }
+        switch deck.activity {
+        case .idle: return deck.hasTake ? "B to compare this frame" : "Or drop a screen recording up to 8s"
+        case .live: return "Space to finish"
+        case .original, .replay: return deck.hasTake ? "B to compare this frame" : nil
+        }
+    }
+
     var status: String {
         if let banner = deck.banner { return banner }
-        if deck.loading { return "Reading clip" }
-        if deck.clip == nil { return "Your stage is empty" }
+        if deck.comparison != nil {
+            if deck.showingEnd { return "End of " + deck.channelLabel.lowercased() }
+            return "Comparing " + deck.channelLabel.lowercased()
+        }
         switch deck.activity {
         case .live: return "Recording your taps"
         case .original: return "Playing the original"
         case .replay: return "Playing your take"
-        case .idle: return deck.hasTake ? "Space to replay your take" : "Tap the keys in any order"
+        case .idle:
+            if deck.hasTake { return "Space to replay your take" }
+            return deck.areas.count == 1 ? "Tap A to play this movement" : "Tap a key to play one movement"
         }
     }
 }

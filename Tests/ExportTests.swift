@@ -32,7 +32,7 @@ extension MediaTests {
         await reject(work.appendingPathComponent("missing.mp4"),.cannotRead)
         await reject(work.appendingPathComponent("wrong.png"),.unsupported)
         await reject(URL(string:"https://example.invalid/video.mp4")!,.unsupported)
-        await reject(large,.tooLarge)
+        await reject(large,.fileLimit)
         await reject(try movie("Wide"),.unusableSize)
         await reject(try movie("Long"),.tooLong)
         await reject(try movie("Single"),.tooShort)

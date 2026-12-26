@@ -21,8 +21,13 @@ import AppKit
                 try await audit.scenario()
                 app.deck.targetPasteboard.releaseGlobally()
                 print("PASS")
-                app.deck.quitting = true
-                NSApp.terminate(nil)
+                if app.deck.available && !app.deck.hasUnsavedTake {
+                    try audit.standard(#selector(NSApplication.terminate(_:)),window:false)
+                } else {
+                    // Only diagnostic subroutines can finish with a throwaway take.
+                    app.deck.quitting = true
+                    NSApp.terminate(nil)
+                }
             } catch {
                 try? Data("FAILED \(error)".utf8).write(to:audit.root.appendingPathComponent("failure.txt"),options:.withoutOverwriting)
                 print("FAILED",error)

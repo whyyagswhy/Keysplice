@@ -12,6 +12,13 @@ extension Audit {
         try expect(deck.clip?.name == "Kinetic" && deck.areas.count == 4 && !deck.hasTake,"fresh launch")
         try snapshot("01-first")
         let mode = root.lastPathComponent
+        if mode.contains("-native") {
+            try await closeStudy()
+            deck.reset()
+            try await keyTravelStudy()
+            try await systemStudy()
+            return
+        }
         if mode.contains("-confirm") {
             key("d",2)
             try await pause(340)
@@ -23,7 +30,13 @@ extension Audit {
             try expect(deck.clip == nil,"driver discard")
             return
         }
+        if mode.contains("-compare") {
+            try await performanceStudy()
+            try await keyTravelStudy()
+            return
+        }
         if mode.contains("-travel") { try await keyTravelStudy(); return }
+        if mode.contains("-screen") { try await fullScreenStudy(); return }
         if mode.contains("-window") { try await systemStudy(); return }
         if mode.contains("-stress") { try await stressStudy(); try await layoutRound(); return }
         if mode.contains("-input") { try await inputStudy(); return }
@@ -110,6 +123,7 @@ extension Audit {
         try expect(deck.activity == .idle,"take pauses")
         try await scrub("Take playhead",fraction:0.42)
         try expect(abs(deck.head.frame-Int(Double(deck.total)*0.42))<2,"scrub take")
+        try await comparisonStudy()
         try await click("Original")
         try await click("Take")
         try expect(deck.activity == .replay,"source to replay switch")
@@ -162,6 +176,38 @@ extension Audit {
         try expect(shortcut("z",6),"undo live")
         try expect(!deck.hasTake,"live undo discards only current")
         try await shot("11-reset")
+    }
+
+    func comparisonStudy() async throws {
+        trace("compare")
+        let take = deck.take
+        let moment = deck.head.frame
+        key("b",11)
+        try expect(deck.activity == .idle && deck.channel == .source && deck.head.frame == moment,"matched original")
+        try await shot("07a-before")
+        try await click("Compare at current time")
+        try expect(deck.channel == .take && deck.head.frame == moment,"matched take")
+        try snapshot("07b-after")
+        try menuCommand(.compare)
+        try await pause(160)
+        try await scrub(fraction:0.97)
+        let original = deck.head.frame
+        try expect(deck.comparison == nil,"scrub sets a new time")
+        key("b",11)
+        try await shot("07c-ended")
+        try expect(deck.showingEnd && deck.head.frame == deck.total-1,"shorter side holds its last picture")
+        key("b",11)
+        try expect(deck.channel == .source && deck.head.frame==original,"restored long clock")
+        arrow(123)
+        try expect(deck.comparison == nil && deck.head.frame == original-1,"arrow releases comparison")
+        space()
+        try await pause(240)
+        let replay = deck.head.frame
+        key("b",11)
+        try expect(deck.activity == .idle && deck.head.frame == replay && deck.channel == .source,"freeze during replay")
+        key("b",11)
+        try expect(deck.take == take && deck.channel == .take && deck.head.frame == replay,"identical aligned take")
+        try await pause(160)
     }
 
     func editorStudy() async throws {

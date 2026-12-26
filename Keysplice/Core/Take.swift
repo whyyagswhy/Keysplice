@@ -47,6 +47,13 @@ struct Take: Equatable, Sendable {
     }
 }
 
+/// Preserve the requested time when stepping between unequal source and take lengths.
+struct Comparison: Equatable, Sendable {
+    let requested: Int
+    init(_ frame: Int) { requested = max(0, frame) }
+    func frame(in count: Int) -> Int { min(requested, max(0, count - 1)) }
+}
+
 struct Arrangement: Equatable, Sendable {
     var areas: [Movement]
     var take = Take()

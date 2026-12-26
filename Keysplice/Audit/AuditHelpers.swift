@@ -135,6 +135,26 @@ extension Audit {
         throw CheckFailure("No system menu for \(selector)")
     }
 
+    /// The inactive test app cannot count on a system first responder. Match
+    /// the installed item in an NSMenu with the exact native receiver set.
+    func standardShortcut(_ selector: Selector, code: UInt16,
+                          flags: NSEvent.ModifierFlags = .command, window isWindow: Bool = true) throws {
+        let actions = NSApp.mainMenu?.items.compactMap(\.submenu).flatMap(\.items) ?? []
+        guard let action = actions.first(where:{ $0.action == selector && !$0.isHidden }),
+              let button = action.copy() as? NSMenuItem,
+              let cg = CGEvent(keyboardEventSource:nil,virtualKey:code,keyDown:true) else {
+            throw CheckFailure("standard keyboard shortcut \(selector)")
+        }
+        cg.flags = CGEventFlags(rawValue:UInt64(flags.rawValue))
+        let relay = NSMenu()
+        relay.autoenablesItems = false
+        button.target = isWindow ? self.window : NSApp
+        button.isEnabled = true
+        relay.addItem(button)
+        guard let event = NSEvent(cgEvent:cg) else { throw CheckFailure("key equivalent \(selector)") }
+        try expect(relay.performKeyEquivalent(with:event),"keyboard \(button.title)")
+    }
+
     func escape() { key("\u{1b}",53) }
     func enter() { key("\r",36) }
     func space() { key(" ",49) }

@@ -55,6 +55,8 @@ private struct InstrumentKey: View {
                                 .foregroundStyle(palette.muted)
                                 .lineLimit(1)
                                 .minimumScaleFactor(0.85)
+                                .contentTransition(.identity)
+                                .transaction { $0.animation = nil }
                             Capsule()
                                 .fill(accent)
                                 .overlay(Capsule().strokeBorder(.black.opacity(0.18), lineWidth: 0.8))
@@ -79,7 +81,7 @@ private struct InstrumentKey: View {
                     .padding(.horizontal, 3)
                     .padding(.top, 1)
                     .offset(y: down && !reduced ? 7 : 0)
-                    .animation(reduced ? nil : .spring(duration: down ? 0.08 : 0.19, bounce: down ? 0 : 0.28), value: down)
+                    .animation(reduced || down ? nil : .spring(duration: 0.18, bounce: 0.24), value: down)
                 }
                 .contentShape(Rectangle())
             }
@@ -146,11 +148,12 @@ struct GuideTag: View {
         let active = deck.pressed.contains(key) || (0..<area.length).contains(deck.age(of: key, movement: area))
         let tint = Finish.accents[key]
         Text(Keys.names[key])
-            .font(.system(size: 14, weight: .semibold, design: .monospaced))
-            .foregroundStyle(active ? Color.black : tint)
-            .frame(width: 28, height: 23)
-            .background(active ? tint : Color(hex: 0x181A1C), in: RoundedRectangle(cornerRadius: 6))
-            .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(tint.opacity(0.5)))
+            .font(.system(size: 15, weight: .bold, design: .monospaced))
+            .foregroundStyle(active ? Color.black : (key == 0 ? Color(hex: 0xFF8367) : tint))
+            .frame(width: 30, height: 24)
+            .background(active ? tint : Color(hex: 0x151719), in: RoundedRectangle(cornerRadius: 6))
+            .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(tint.opacity(active ? 1 : 0.76)))
+            .shadow(color: Color.black.opacity(0.18), radius: 1.5, y: 1)
             .allowsHitTesting(false)
             .accessibilityHidden(true)
     }

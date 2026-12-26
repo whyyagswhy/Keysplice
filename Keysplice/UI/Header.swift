@@ -31,7 +31,10 @@ struct Header: View {
                 Button { deck.beginEditing() } label: { Label("Areas", systemImage: "viewfinder") }
                     .help("Adjust playable areas  (⌘R)")
                     .disabled(!deck.ready)
-                Button { deck.copyTiming() } label: { Image(systemName: "doc.on.doc") }
+                Button { deck.copyTiming() } label: {
+                    if compact { Image(systemName: "doc.on.doc") }
+                    else { Label("Copy Timing", systemImage: "doc.on.doc") }
+                }
                     .accessibilityLabel("Copy timing sheet")
                     .help("Copy area bounds, start times and changes  (⌘C)")
                     .disabled(!deck.hasTake)

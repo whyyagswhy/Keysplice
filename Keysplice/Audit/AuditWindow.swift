@@ -34,9 +34,10 @@ extension Audit {
         var frames: [(Int,NSBitmapImageRep)] = []
         let clock = ProcessInfo.processInfo
         let start = clock.systemUptime
-        for instant in [0,16,32,48,64,80,96,112,130,148,175,200,220,238,258,278,305,330,360,408,470] {
+        for instant in [0,16,32,48,64,80,96,112,130,148,175,200,220,238,258,278,305,330,360,408,470,590,740] {
             let rest = instant - Int((clock.systemUptime - start)*1000)
-            if rest > 0 { try await pause(rest) }
+            // Even a late capture must give the animation and actual key-up handler a turn.
+            if instant > 0 { try await pause(max(8, rest)) }
             if instant == 16 || instant == 220 { simulateKey("d",code:2,pressed:true) }
             if instant == 112 || instant == 258 { simulateKey("d",code:2,pressed:false) }
             guard let rep = surface.bitmapImageRepForCachingDisplay(in:rect) else { throw CheckFailure("travel bitmap") }
@@ -44,6 +45,7 @@ extension Audit {
             frames.append((Int((clock.systemUptime-start)*1000),rep))
         }
         try expect(deck.take.hits.map(\.area)==[2,2],"interrupt and retrigger")
+        try expect(deck.pressed.isEmpty, "spring released on its own")
         escape()
         try expect(!deck.hasTake && deck.pressed.isEmpty,"clean release")
         for (i,item) in frames.enumerated() {
@@ -74,13 +76,13 @@ extension Audit {
         try standard(#selector(NSWindow.performZoom(_:)))
         try await pause(520)
         try expect(abs(window.frame.width-start.width)<2,"zoom back")
-        try standard(#selector(NSWindow.performMiniaturize(_:)))
+        try standardShortcut(#selector(NSWindow.performMiniaturize(_:)),code:46)
         try await pause(690)
         try expect(window.isMiniaturized,"minimize")
         window.deminiaturize(nil)
         try await pause(740)
         try expect(!window.isMiniaturized && window.isVisible,"restore")
-        try standard(#selector(NSApplication.hide(_:)),window:false)
+        try standardShortcut(#selector(NSApplication.hide(_:)),code:4,window:false)
         try await pause(480)
         try expect(NSApp.isHidden,"hide")
         NSApp.unhideWithoutActivation()
@@ -90,19 +92,49 @@ extension Audit {
         try await resize(1080,710)
     }
 
+    /// AppKit replaces the Full Screen shortcut with Globe-F and a hidden
+    /// equivalent on some hosts. Only system-provided items can use Globe.
+    func screenShortcut(_ required: NSEvent.ModifierFlags) throws -> Bool {
+        let action = #selector(NSWindow.toggleFullScreen(_:))
+        let groups = NSApp.mainMenu?.items.compactMap(\.submenu) ?? []
+        guard let menu = groups.first(where:{ $0.items.contains(where:{ $0.action==action }) }),
+              let event = CGEvent(keyboardEventSource:nil,virtualKey:3,keyDown:true) else {
+            throw CheckFailure("full screen command")
+        }
+        let controls = menu.items.filter { $0.action == action }
+        print("system key bindings", controls.map { [$0.keyEquivalentModifierMask.rawValue, $0.isHidden ? 1 : 0] })
+        guard controls.contains(where:{ $0.keyEquivalentModifierMask==required }) else { return false }
+        let previous = controls.map(\.target)
+        defer { for (item,original) in zip(controls,previous) { item.target = original } }
+        for item in controls { item.target = window }
+        event.flags = CGEventFlags(rawValue:UInt64(required.rawValue))
+        guard let key = NSEvent(cgEvent:event) else { throw CheckFailure("full screen key") }
+        return menu.performKeyEquivalent(with:key)
+    }
+
     func fullScreenStudy() async throws {
         trace("native full screen")
         guard !window.styleMask.contains(.fullScreen) else { throw CheckFailure("starts windowed") }
-        try standard(#selector(NSWindow.toggleFullScreen(_:)))
+        let globe = try screenShortcut(.function)
+        if !globe { try standard(#selector(NSWindow.toggleFullScreen(_:))) }
+        print("globe entered",globe)
         for _ in 0..<50 where !window.styleMask.contains(.fullScreen) { try await pause(70) }
         try await pause(1080)
         guard window.styleMask.contains(.fullScreen) else { throw CheckFailure("full screen refused") }
         try snapshot("65-full-screen")
-        try standard(#selector(NSWindow.toggleFullScreen(_:)))
+        let controls = NSApp.mainMenu?.items.compactMap(\.submenu).flatMap(\.items) ?? []
+        try expect(controls.contains(where: { $0.title=="Exit Full Screen" && !$0.isHidden }),"exit menu label")
+        let alternate = try screenShortcut([.command,.control])
+        if !alternate { try standard(#selector(NSWindow.toggleFullScreen(_:))) }
+        print("alternate exited",alternate)
         for _ in 0..<50 where window.styleMask.contains(.fullScreen) { try await pause(70) }
         try await pause(990)
         try expect(!window.styleMask.contains(.fullScreen),"exit full screen")
         try snapshot("66-windowed")
+        try expect(alternate,"Control-Command-F binding")
+        if controls.contains(where:{ $0.action == #selector(NSWindow.toggleFullScreen(_:)) && $0.keyEquivalentModifierMask == .function }) {
+            try expect(globe,"Globe-F binding")
+        }
     }
 }
 #endif

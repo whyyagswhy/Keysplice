@@ -3,7 +3,7 @@ import CoreGraphics
 import Foundation
 
 enum ClipError: LocalizedError {
-    case unsupported, tooLong, unusableSize, tooLarge, tooShort, unreadable, noVideo, timeout
+    case unsupported, tooLong, unusableSize, fileLimit, tooLarge, tooShort, unreadable, noVideo, timeout
     case writing, missingExample, noMotion, cannotRead
 
     var errorDescription: String? {
@@ -11,6 +11,7 @@ enum ClipError: LocalizedError {
         case .unsupported: "Choose a local MOV, MP4 or M4V file."
         case .tooLong: "Trim this recording to 8 seconds or less."
         case .unusableSize: "Choose a video between 32 and 5,120 pixels on each side."
+        case .fileLimit: "Choose a file of 800 MB or less. Trimming the recording can help."
         case .tooLarge: "This clip needs too much memory. Try a shorter or smaller selection."
         case .tooShort: "Choose a video with at least two distinct frame times."
         case .unreadable: "This video couldn’t be decoded. Try exporting a new H.264 copy."

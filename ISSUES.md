@@ -108,3 +108,11 @@ Reviewed the 67 instrument windows, 23 played frames, 21 key samples and four ho
 ### First opening, without the guide
 
 D is the first thing I want to press. The stack moves as expected. I hit A and F and get a rhythm. Space stops and a second Space plays. I want to hold the picture and see the original at this moment. Original starts over. This is the main gap. I would also hesitate to drop a full-length recording when the length rule is hidden. The controls need to explain the sample, eight-second limit, and what can be shared by text.
+
+### Follow-up between rounds
+
+* R1.1–2. Same-time comparisons through B, the ruler and Performance menu matched the two clocks, including freezing replay and a jump back to 2.700 s from a shorter take. The new 21-frame strip showed a clean cue change. Under load the button tint showed too late. Apply key-down immediately, and keep a spring on the way up. Rechecked on Delivery, where the very next sample was down.
+* R1.11. During a busy capture, rasterizing a key took longer than the target interval. The sampling loop no longer suspended and starved main-thread animation until nearly the final image. Always yield between samples and include two later images as a check on the return spring. Playback measurements remain separate.
+* R1.12. Testing the installed Exit Full Screen item with Control-Command-F in a detached NSMenu failed even though the menu action worked and its title switched correctly. AppKit had installed a visible Globe-F item and a hidden Control-Command-F item. A small probe showed a function key modifier is only supported on a system-provided menu item. Test both with the original menu and a bound window.
+
+* R1.12 resolved. Using the installed View menu with the test window as receiver, the visible Globe-F equivalent entered a 1512 × 949 full-screen Space. The hidden Control-Command-F equivalent left it and restored 1080 × 710. The Exit title was visible between the two actions.

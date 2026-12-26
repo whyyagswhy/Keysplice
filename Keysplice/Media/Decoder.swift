@@ -17,7 +17,7 @@ enum Decoder {
         guard FileManager.default.isReadableFile(atPath: url.path),
               let metadata = try? url.resourceValues(forKeys: [.isRegularFileKey, .fileSizeKey]),
               metadata.isRegularFile == true else { throw ClipError.cannotRead }
-        guard (metadata.fileSize ?? 0) <= 800_000_000 else { throw ClipError.tooLarge }
+        guard (metadata.fileSize ?? 0) <= 800_000_000 else { throw ClipError.fileLimit }
         // Only a local, self-contained container. Never follow network references embedded in a movie.
         let asset = AVURLAsset(url: url, options: [AVURLAssetReferenceRestrictionsKey:
             AVAssetReferenceRestrictions.forbidAll.rawValue])

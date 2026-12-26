@@ -72,6 +72,7 @@ private struct Guide: View {
             Grid(alignment: .leading, horizontalSpacing: 24, verticalSpacing: 5) {
                 row("A  S  D  F", "Tap in any order. Repeating a key restarts it.")
                 row("Space", "Finish a take or play it back.")
+                row("B", "Compare original and take at the same time.")
                 row("O   ←   →", "Play the source or step through frames.")
                 row("⌘1  ⌘2", "Try the kinetic objects or the file copy demo.")
                 row("⌘R", "Draw up to four separate areas.")

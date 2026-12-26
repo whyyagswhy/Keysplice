@@ -32,12 +32,12 @@ extension Audit {
         try await pause(120)
         escape()
         try expect(deck.state==state && deck.ready,"cancel replacement")
-        window.performClose(nil)
+        try standardShortcut(#selector(NSWindow.performClose(_:)),code:13)
         try await pause(140)
         try expect(deck.pending != nil && window.isVisible,"guard window close")
         escape()
-        let reply = app.applicationShouldTerminate(NSApp)
-        try expect(reply == .terminateCancel && deck.pending != nil, "guard app quit")
+        try standardShortcut(#selector(NSApplication.terminate(_:)),code:12,window:false)
+        try expect(deck.pending != nil && !deck.quitting, "guard app quit")
         escape()
         try await pause(160)
         try menuCommand(.delivery)
@@ -214,7 +214,7 @@ extension Audit {
             (fixture("Silence"),.noVideo,"42-no-video"),
             (fixture("Wide"),.unusableSize,"43-too-wide"),
             (bad,.unreadable,"44-corrupt"),
-            (huge,.tooLarge,"45-oversized"),
+            (huge,.fileLimit,"45-oversized"),
             (denied,.cannotRead,"46-read-denied"),
             (root.appendingPathComponent("unsupported.jpg"),.unsupported,"47-wrong-format")
         ]

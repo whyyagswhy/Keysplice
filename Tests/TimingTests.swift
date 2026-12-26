@@ -8,6 +8,17 @@ final class TimingTests: XCTestCase {
     }
     private var areas: [Movement] { [movement(4,12,left:0), movement(24,43,left:12)] }
 
+    func testComparisonRetainsPositionWhenOtherSideEndsFirst() {
+        let point = Comparison(149)
+        XCTAssertEqual(point.frame(in: 168), 149)
+        XCTAssertEqual(point.frame(in: 83), 82)
+        XCTAssertEqual(point.frame(in: 1), 0)
+        XCTAssertEqual(point.frame(in: 0), 0)
+        XCTAssertEqual(point.frame(in: 168), 149)
+        XCTAssertEqual(Comparison(-4).frame(in: 23), 0)
+        XCTAssertEqual(Comparison(17).frame(in: 18), 17)
+    }
+
     func testQuantizationChordAndRepeat() {
         var take = Take()
         take.strike(1, frame: 2, rate: 60)
@@ -99,4 +110,3 @@ final class TimingTests: XCTestCase {
         XCTAssertEqual(areas[0].frame(at:-1),0)
     }
 }
-

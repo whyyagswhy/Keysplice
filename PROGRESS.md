@@ -98,5 +98,14 @@ Saved and pushed c9b81f7 after verifying the private repo still had Actions disa
 ## 04:19 · Acceptance 1 started
 All 26 core tests passed in 18.68 seconds. The fresh running app also verified the process-only bind restriction. File panels and all the bad-input recovery paths have passed so far. Collecting first-run, editor, file, stress, transport, draw and physical key samples as separate contact sheets for review. Known issue is the moving cue label.
 
-## 04:25 · Round 1 observed and reviewed
+## 04:24 · Round 1 observed and reviewed
 The app logged 366 checks. The next launch opened and exported the independent copy through real macOS file panels. Verified 87 video frames and silence. Inspected every capture, recorded ten design issues and the no-instructions walk in ISSUES.md. The live gesture is fun but comparing exact timing was too hard. Redesign the ruler and retest, including time differences between two unequal-length movies. [First review](Documentation/Reviews/round-1).
+
+## 04:26 · First redesign
+The ruler now identifies what it is measuring and can flip between a take and its source. Wrote a boundary test and a running interaction that freezes a replay, crosses to the short end and restores the initial time. Also separated the cue type from the spring, added a recording-only red indicator, strengthened guide tags, named Copy Timing and improved the drop, scale, no-motion and over-limit messages. Checking the rendered changes.
+
+## 04:31 · Gesture and native shortcuts
+The comparison study and its boundary and replay checks passed. The new immediate press is visible in the next key crop. The menu-item checks for Command-W, Command-Q with an unsaved take, Command-M and Command-H succeeded. The full-screen shortcut probe identified a system-modified menu item; checking the actual menu with the audit window as receiver. Improved key capture scheduling under load. Prepared the first README and physical verification list.
+
+## 04:31 · Native screen retest
+Using the real View menu confirmed Globe-F entered full screen and Control-Command-F exited. Title and geometry matched both states. The next run repeats the full walkthrough including the new comparison and key-release checks.

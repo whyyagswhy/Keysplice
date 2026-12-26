@@ -91,6 +91,14 @@ final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
         return .terminateNow
     }
 
+    func windowDidEnterFullScreen(_ notification: Notification) { setFullScreenTitle("Exit Full Screen") }
+    func windowDidExitFullScreen(_ notification: Notification) { setFullScreenTitle("Enter Full Screen") }
+
+    private func setFullScreenTitle(_ title: String) {
+        let actions = NSApp.mainMenu?.items.compactMap(\.submenu).flatMap(\.items) ?? []
+        actions.first { $0.identifier?.rawValue == "KeyspliceFullScreen" }?.title = title
+    }
+
     func applicationWillResignActive(_ notification: Notification) { deck.releaseAll() }
     func applicationDidHide(_ notification: Notification) { deck.stop() }
     func windowDidResignKey(_ notification: Notification) {

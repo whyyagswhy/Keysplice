@@ -45,7 +45,7 @@ extension Audit {
         open.cancel(nil)
         try await waitForDismissal()
         try expect(deck.clip?.name == "Kinetic", "cancel leaves previous clip")
-        try await mouse(752,32)
+        try await click("Open Clip")
         guard let open = try await sheet() as? NSOpenPanel, projectOnly(open.directoryURL) else {
             deck.auditPanel?.cancel(nil)
             throw CheckFailure("open directory")
@@ -65,7 +65,7 @@ extension Audit {
         save.cancel(nil)
         try await waitForDismissal()
         try expect(deck.hasUnsavedTake && !deck.exporting, "save cancel keeps take")
-        try await mouse(1002,32)
+        try await click("Export")
         let panel = try await sheet()
         guard !(panel is NSOpenPanel) else { throw CheckFailure("Expected save panel") }
         if !projectOnly(panel.directoryURL) || !projectOnly(panel.url?.deletingLastPathComponent()) {
