@@ -27,17 +27,41 @@ final class Painter {
         guard clip.frames.indices.contains(frame) else { return nil }
         if frame == sourceFrame { return sourceImage }
 
-        // Tile objects are immutable. Compare with the actual cached picture, even when
-        // scrubbing backwards or skipping a change. A zero byte count only describes
-        // the delta from a picture's predecessor in the file.
-        if frame == 0 {
-            sourceImage = firstImage
-        } else if !clip.frames[frame].tiles.elementsEqual(clip.frames[sourceFrame].tiles, by: ===) {
-            guard let image = clip.frames[frame].makeImage(clip.size) else { return nil }
-            sourceImage = image
-        }
+        guard let image = frame == 0 ? firstImage : updatedSource(clip.frames[frame]) else { return nil }
         sourceFrame = frame
-        return sourceImage
+        sourceImage = image
+        return image
+    }
+
+    /// Start with the picture actually on hand. Seeks may skip or reverse changes.
+    private func updatedSource(_ next: Picture) -> CGImage? {
+        let size = clip.size
+        let prior = clip.frames[sourceFrame].tiles
+        let side = Picture.side
+        let columns = (size.width + side - 1) / side
+        let rows = (size.height + side - 1) / side
+        guard let cached = sourceImage, next.tiles.count == prior.count, prior.count == columns * rows
+        else { return next.makeImage(size) }
+        var changed: [Int] = []
+        for i in prior.indices where prior[i] !== next.tiles[i] {
+            changed.append(i)
+            // Rebuild dense changes directly instead of copying a whole picture first.
+            if changed.count > prior.count / 2 { return next.makeImage(size) }
+        }
+        if changed.isEmpty { return cached }
+
+        // Keep any images still used by the stage or by a take immutable.
+        let length = size.pixels * 4
+        guard let data = cached.dataProvider?.data, CFDataGetLength(data) == length,
+            let copy = CFDataCreateMutableCopy(nil, length, data), let dest = CFDataGetMutableBytePtr(copy)
+        else { return next.makeImage(size) }
+        for index in changed {
+            let x = index % columns * side
+            let y = index / columns * side
+            let box = PixelBox(x: x, y: y, width: min(side, size.width - x), height: min(side, size.height - y))
+            guard overlay(next, box: box, onto: dest) else { return nil }
+        }
+        return image(from: copy)
     }
 
     func composite(_ state: Arrangement, at frame: Int) -> CGImage? {
@@ -60,15 +84,20 @@ final class Painter {
             }
             return true
         }
-        guard ok, let provider = CGDataProvider(data: output as CFData) else { return nil }
-        let image = CGImage(
-            width: size.width, height: size.height, bitsPerComponent: 8, bitsPerPixel: 32,
-            bytesPerRow: size.width * 4, space: FrameFormat.colorSpace, bitmapInfo: FrameFormat.info,
-            provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
+        guard ok, let image = image(from: output as CFData) else { return nil }
         previous = times
         lastAreas = boxes
         lastImage = image
         return image
+    }
+
+    private func image(from pixels: CFData) -> CGImage? {
+        guard let provider = CGDataProvider(data: pixels) else { return nil }
+        let size = clip.size
+        return CGImage(
+            width: size.width, height: size.height, bitsPerComponent: 8, bitsPerPixel: 32,
+            bytesPerRow: size.width * 4, space: FrameFormat.colorSpace, bitmapInfo: FrameFormat.info,
+            provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
     }
 
     /// Times can advance while all the pixels in the played areas hold still.

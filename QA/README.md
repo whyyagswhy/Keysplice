@@ -54,6 +54,8 @@ The full run uses `AXPress` on Discard Take. The app still ignores a first click
 
 ## Read a performance sample
 
+Start with the [running rankings](../10WH.md). To compare memory, playback or editing across builds, use the [window tests](Hunt/README.md). The [frame test](SourceDeltaProbe.md) also checks the pixels on every seek against a fresh decode.
+
 A frame counts when it reaches AppKit's draw method. The test records the time between callbacks and between draws. A tick counts as late if it takes more than 1.5 frame periods. These numbers can't tell you which frames the display physically showed.
 
 Idle CPU is the process's CPU time divided by elapsed time, as a percentage of one core. The report lists physical footprint and resident memory separately. Captures, framework caches and encoders all contribute. The repeated swap test measures growth after the first pair of clips and checks that the stage and clip data go away when you close the clip.
