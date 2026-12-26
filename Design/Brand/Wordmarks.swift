@@ -1,6 +1,5 @@
 // Run from the repository root with swift Design/Brand/Wordmarks.swift.
-// The letter outlines, including the rounded square on the i, are drawn here.
-// They need no installed fonts or external files.
+// This file draws every letter, down to the rounded dot on the i. It needs no fonts or assets.
 import AppKit
 
 let folder = URL(fileURLWithPath: "Design/Brand")

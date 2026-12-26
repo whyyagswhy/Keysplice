@@ -139,7 +139,7 @@ extension Deck {
     }
 
     func cancelExport() {
-        // Wait for the writer to clean up. The export still counts if the move finished first.
+        // Wait for cleanup. If the writer already moved the movie, the export succeeded.
         exportTask?.cancel()
     }
 

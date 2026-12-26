@@ -116,8 +116,8 @@ private struct InstrumentKey: View {
     }
 }
 
-/// The bars measure pixel changes in this area. Fill them as the movement plays,
-/// starting over each time the user presses the key.
+/// Each bar shows how much the pixels changed in this area. The fill follows
+/// playback and starts over on each tap.
 private struct Trace: View {
     let deck: Deck
     let area: Movement

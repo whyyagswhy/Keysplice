@@ -1,4 +1,4 @@
-"""Set and verify the clean Finder layout of the mounted Keysplice distribution."""
+"""Set up the installer window and check it on the mounted disk image."""
 from pathlib import Path
 import argparse
 import os
@@ -13,7 +13,7 @@ ART = ".background/Install.tiff"
 
 
 def configure(volume):
-    # The disk is mounted within the build tree, but Finder needs the destination path.
+    # Point Finder to the volume name it will see on the reader's Mac.
     target = Alias.for_file(str(volume / ART))
     target.volume.posix_path = b"/Volumes/Keysplice"
     with DSStore.open(str(volume / ".DS_Store"), "w+") as store:
@@ -43,21 +43,21 @@ def verify(volume):
     raw = metadata.read_bytes()
     for marker in (b"/Users/", b"/private/var/", b"/home/"):
         if marker in raw or marker.decode().encode("utf-16-be") in raw:
-            raise ValueError("The Finder metadata still has a staging path")
+            raise ValueError("Finder still points to a folder on the build Mac.")
     with DSStore.open(str(metadata), "r") as store:
         if store["."]["bwsp"]["WindowBounds"] != BOUNDS:
-            raise ValueError("Wrong Finder size")
+            raise ValueError("The Finder window position or size differs from the installer layout.")
         target = Alias.from_bytes(store["."]["icvp"]["backgroundImageAlias"])
         if target.target.posix_path != "/" + ART or target.volume.posix_path != "/Volumes/Keysplice":
-            raise ValueError("Wrong background alias")
+            raise ValueError("The alias doesn't point to the installer background on the Keysplice volume.")
         for name, position in POSITIONS.items():
             if tuple(store[name]["Iloc"]) != position:
-                raise ValueError("Misplaced icon")
+                raise ValueError(f"The {name} icon moved from its expected position.")
     if os.readlink(volume / "Applications") != "/Applications":
-        raise ValueError("Invalid Applications link")
+        raise ValueError("The Applications link must point to /Applications.")
     if not (volume / ART).is_file() or not (volume / "Keysplice.app/Contents/MacOS/Keysplice").is_file():
-        raise ValueError("Missing disk contents")
-    print("Verified both icons, window geometry, background and Applications link.")
+        raise ValueError("The disk image is missing the installer background or the Keysplice executable.")
+    print("Checked the Finder window, both icon positions, the background and the Applications link.")
 
 
 if __name__ == "__main__":
@@ -67,7 +67,7 @@ if __name__ == "__main__":
     options = parser.parse_args()
     root = options.mount.resolve(strict=True)
     if not root.is_mount() or root.name != "Keysplice" or ".work" not in root.parts:
-        sys.exit("Expected a Keysplice volume mounted under .work")
+        sys.exit("Mount the Keysplice volume inside the project’s .work folder first.")
     if not options.check:
         configure(root)
     verify(root)

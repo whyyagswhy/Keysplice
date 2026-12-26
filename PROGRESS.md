@@ -391,3 +391,7 @@ I checked the seven-point key press and 180 ms return against the view code. The
 ## 08:34 · What the old bug reports caught
 
 I rewrote the six walkthroughs and the build log, keeping the timestamps, evidence links and issue numbers. R2.17 caught a regression in my draft. An alert could say an export was still running after it finished. I changed the words and had the test leave that alert open until the movie finished writing. I also hit a test name that waits for a manual click. I documented it and used an unattended name. All 36 tests and 519 window checks passed, and I read the revised alerts in the captures. Next I'll check the command-line messages and the public performance notes.
+
+## 08:37 · Messages for people building Keysplice
+
+The command-line errors now name the missing setting, expected file or allowed test name. I exercised invalid test names, an unknown build option, a file containing a local build path and a folder that wasn't a mounted installer. The published app passed the path check. I also rewrote the source comments where they could explain a design choice. The scripts parsed and local trial merges found no conflicts with the five performance branches. I still need to check the benchmark notes, public descriptions and a clean build.

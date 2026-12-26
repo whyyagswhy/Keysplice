@@ -23,7 +23,7 @@ struct Movement: Equatable, Sendable {
     }
 }
 
-/// Decode once. A small grid of local change energies can be queried again for any hand-drawn area.
+/// Keep a grid of pixel changes so drawing a new box never means decoding the movie again.
 struct MotionField: Sendable {
     let size: PixelSize
     let columns: Int
@@ -84,7 +84,7 @@ struct MotionField: Sendable {
         var count: Int
     }
 
-    /// Link nearby cells, then combine interlocking footprints. Rectangles may never overlap.
+    /// Group nearby cells, then merge groups whose bounding boxes overlap.
     func suggestions(maximum: Int = 4) -> [Movement] {
         guard !changes.isEmpty else { return [] }
         var visited = peaks.map { $0 < 32 }
@@ -132,7 +132,7 @@ struct MotionField: Sendable {
             groups.append(group)
         }
         let candidates = groups.sorted { $0.count > $1.count }.compactMap { movement(in: $0.box) }
-        // Assign by rows, so a few extra motion pixels above a neighbor never reorder the keys.
+        // Assign keys by row. A few moving pixels above a neighbor shouldn't change the order.
         var remaining = Array(candidates.prefix(maximum))
         var ordered: [Movement] = []
         while let top = remaining.min(by: { $0.box.midY < $1.box.midY }) {
@@ -160,7 +160,7 @@ struct MotionField: Sendable {
             return total
         }
         guard let peak = series.max(), peak >= 55 else { return nil }
-        // Ignore isolated encoding noise but retain tails below the main attack.
+        // Ignore isolated compression noise and keep small movements as the action slows.
         let floor = max(28, min(peak / 65, (x1 - x0) * (y1 - y0) * 2))
         guard let onset = series.firstIndex(where: { $0 >= floor }),
             let release = series.lastIndex(where: { $0 >= floor })

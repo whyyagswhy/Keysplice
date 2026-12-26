@@ -16,11 +16,11 @@ case "$mode" in
       "DEPLOYMENT_POSTPROCESSING=YES" "STRIP_INSTALLED_PRODUCT=YES" "STRIP_STYLE=all")
     ;;
   --debug) output=Debug;config=Debug ;;
-  *) echo "Usage: $0 [--build|--universal|--verify|--test-ui|--build-audit|--debug]" >&2; exit 2 ;;
+  *) echo "Usage: $0 [--build|--universal|--verify|--test-ui [name]|--build-audit|--debug]" >&2; exit 2 ;;
 esac
 derived="$PWD/.work/$output"
 app="$derived/Build/Products/$config/Keysplice.app"
-# On systems without coreutils, the developer's normal build can use xcodebuild directly.
+# Use xcodebuild directly when GNU timeout isn't installed.
 limit() {
   if command -v timeout >/dev/null; then timeout 300s "$@"; else "$@"; fi
 }

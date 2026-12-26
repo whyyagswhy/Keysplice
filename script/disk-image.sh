@@ -1,10 +1,10 @@
 #!/bin/bash
-# Package and read back a universal build. Run ./script/build_and_run.sh --universal first.
+# Run ./script/build_and_run.sh --universal first. This script builds the disk image and checks the copy inside.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source script/env.sh
 python="${PYTHON:-python3}"
-command -v timeout >/dev/null || { echo "Install GNU timeout to run release checks." >&2; exit 1; }
+command -v timeout >/dev/null || { echo "The release checks need the timeout command from GNU coreutils." >&2; exit 1; }
 "$python" -B -c "import ds_store, mac_alias"
 
 app="$PWD/.work/Universal/Build/Products/Release/Keysplice.app"
@@ -26,7 +26,7 @@ detach() {
   if [[ $mounted == yes ]]; then
     local point
     point=$(timeout 8s diskutil info -plist "$volume" | plutil -extract MountPoint raw -o - -)
-    [[ "$point" == "$volume" ]] || { echo "Unexpected mount, leaving it untouched." >&2; return 1; }
+    [[ "$point" == "$volume" ]] || { echo "Could not confirm the mount point. The script skipped ejecting the volume." >&2; return 1; }
     timeout 25s diskutil eject "$volume" || return 1
     mounted=no
   fi

@@ -20,8 +20,8 @@ final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        // Supply the bundled artwork even when LaunchServices still has a generic icon
-        // cached for a development build at the same path.
+        // LaunchServices may have cached a generic icon for an older build at this path.
+        // Give About the icon from this bundle.
         if let url = Bundle.main.url(forResource: "Keysplice", withExtension: "icns"),
             let art = NSImage(contentsOf: url)
         {
@@ -116,7 +116,7 @@ final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
         deck.output?.displayFrame()
     }
 
-    /// Keep the draft open on close or quit. Only Done, Cancel or Esc can resolve an edit.
+    /// Keep edits through Close and Quit. Let the user choose Done, Cancel or Esc.
     private func keepChangedDraft() -> Bool {
         guard let window, let draft = deck.editor, draft.boxes != deck.areas.map(\.box) else { return false }
         let message =

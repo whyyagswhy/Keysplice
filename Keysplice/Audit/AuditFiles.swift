@@ -150,8 +150,7 @@ extension Audit {
         try expect(
             !FileManager.default.fileExists(atPath: cancel.path) && deck.state == state && !deck.exporting,
             "cancel leaves no partial output")
-        // A multi-second sequence keeps the real progress control visible
-        // long enough to also test cancellation through its on-screen button.
+        // Use a longer take so the Cancel button stays on screen long enough to click.
         let base = ProcessInfo.processInfo.systemUptime
         for step in 0..<9 { deck.strike(1, at: base + Double(step)) }
         deck.stop()
@@ -186,7 +185,7 @@ extension Audit {
         // The export can finish while the alert is still up. Read it in that state.
         for _ in 0..<300 where deck.exporting { try await pause(60) }
         try expect(!deck.exporting && deck.state == state && deck.clip?.name == "Delivery",
-                   "the original take finished exporting while Finder waited")
+                   "the export finished without opening the other clip")
         try await dismissBusy("Couldn’t open the clip during export", shotName: "28a-busy")
         try expect(deck.ready && !deck.hasUnsavedTake && deck.exported == state, "successful export")
         try await shot("29-exported")
@@ -219,7 +218,7 @@ extension Audit {
         guard let kinetic = Bundle.main.url(forResource: "Kinetic", withExtension: "mp4"),
             let delivery = Bundle.main.url(forResource: "Delivery", withExtension: "mp4")
         else { throw CheckFailure("example movies missing") }
-        // A LaunchServices test gets only the document handed to it and bundled assets.
+        // Limit this test to the file LaunchServices hands us and the app's own movies.
         let file = external ? delivery : fixture("Steps")
         key("a")
         try await pause(85)
@@ -344,7 +343,7 @@ extension Audit {
         try file.truncate(atOffset: 800_000_001)
         try file.close()
         defer { try? FileManager.default.removeItem(at: huge) }
-        // Create a new, deliberately unreadable empty test inode. Never chmod an existing file.
+        // Make a fresh empty file with no read access. Never chmod an existing file.
         let fd = Darwin.open(denied.path, O_WRONLY | O_EXCL | O_CREAT, 0)
         try expect(fd >= 0, "made a new unreadable local fixture")
         Darwin.close(fd)

@@ -1,4 +1,4 @@
-// Run from the project root. Supply an output directory for installer art and the link preview.
+// Run from the project root and pass the output folder for the installer art and link preview.
 import AppKit
 
 guard CommandLine.arguments.count == 2 else { throw CocoaError(.fileNoSuchFile) }
@@ -81,7 +81,7 @@ func card(_ cg:CGContext) {
 
 func installer(_ cg:CGContext) {
     image(logo,at:218,45,width:204)
-    // These are recessed beds for the real Finder icons. Finder supplies names and targets.
+    // Draw just the recesses. Finder places the icons and labels on top.
     for x:CGFloat in [155,485] {
         let well = rounded(x-75,127,150,123,26)
         cg.saveGState()

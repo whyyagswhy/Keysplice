@@ -1,5 +1,5 @@
 #!/bin/bash
-# From a trusted source checkout. Uses Swift 6 from the selected Apple toolchain.
+# Build a trusted checkout with Swift 6 from the selected Apple toolchain.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 mkdir -p .work
@@ -10,7 +10,7 @@ mkdir -p "$contents"/{MacOS,Resources} "$build"/{tmp,modules}
 export TMPDIR="$build/tmp/"
 export CLANG_MODULE_CACHE_PATH="$build/modules"
 
-# Match the shipping target, using just the system frameworks and three resources.
+# Read the same version, deployment target and bundle ID as Xcode.
 setting() {
     awk -v name="$1:" '$1 == name { gsub(/"/,"",$2); print $2; exit }' project.yml
 }
@@ -19,7 +19,7 @@ minimum=$(setting MACOSX_DEPLOYMENT_TARGET)
 number=$(setting CURRENT_PROJECT_VERSION)
 identifier=$(setting PRODUCT_BUNDLE_IDENTIFIER)
 if [[ ! "$version" || ! "$minimum" || ! "$number" || ! "$identifier" ]]; then
-    echo "Required product settings are missing in project.yml" >&2
+    echo "Check project.yml for the app version, build number, minimum macOS version and bundle ID." >&2
     exit 1
 fi
 

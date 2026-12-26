@@ -74,7 +74,7 @@ struct Header: View {
     }
 }
 
-/// Only the demos show this switch. Going through the File command also checks for unsaved takes.
+/// Show the switch only in a demo. Route it through File so unsaved takes get the same warning.
 private struct DemoSwitch: View {
     let deck: Deck
     let palette: Finish

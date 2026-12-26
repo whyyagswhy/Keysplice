@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// The lanes are a time ruler, with one row per area. The trackpad can scrub
-/// across all movements without hitting any of the performance keys.
+/// Give each area one row on the ruler. Scrubbing here moves the whole
+/// picture without firing any keys.
 struct Score: View {
     let deck: Deck
     let palette: Finish
@@ -112,7 +112,7 @@ extension Score {
 }
 
 /// Keep the readout still when the number of digits or simultaneous cues changes.
-/// Only name a cue when the user stops on it. A one-frame flash is hard to read.
+/// Show the letter when playback stops. A single frame is too short to read it.
 private struct Readout: View {
     let deck: Deck
     let palette: Finish

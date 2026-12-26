@@ -266,7 +266,7 @@ import Observation
         output?.playbackChanged()
     }
 
-    /// Keep the same timestamp when comparing versions. Play still starts at frame zero.
+    /// Compare both versions at the same instant. Play always starts at frame zero.
     func compare() {
         guard permits(.compare) else { return }
         let position = comparison ?? Comparison(head.frame)

@@ -1,6 +1,5 @@
 #!/bin/bash
-# Regenerate the bundled sculpture study from the project root.
-# This one-off art tool needs ffmpeg. Neither the app nor the Xcode build does.
+# Run from the project root to rebuild Kinetic. Only this rendering step needs ffmpeg.
 set -euo pipefail
 source script/env.sh
 timeout 50s xcrun clang++ -std=c++20 -O3 -Wall -Wextra -Werror Design/Kinetic/Sculptures.cpp -o .work/sculptures

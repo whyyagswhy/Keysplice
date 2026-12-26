@@ -1,4 +1,4 @@
-"""Fail packaging on embedded build paths, including Mach-O symbol and string tables."""
+"""Stop packaging if a local build path turns up, even in a Mach-O symbol or string table."""
 from pathlib import Path
 import sys
 
@@ -9,7 +9,7 @@ needles = [text.encode(enc) for text in markers for enc in ("utf8", "utf-16le", 
 def inspect(file):
     data = file.read_bytes()
     if any(needle in data for needle in needles):
-        raise SystemExit(f"Found a build path in {file.name}. Check the stripped Release product.")
+        raise SystemExit(f"Found a local path in {file.name}. Check that Xcode stripped the Release build before signing.")
 
 
 if __name__ == "__main__":

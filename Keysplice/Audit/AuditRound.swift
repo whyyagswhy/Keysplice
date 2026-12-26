@@ -2,7 +2,7 @@
 import AppKit
 
 extension Audit {
-    /// All inputs and captures belong to this process. No screen or keyboard API is required.
+    /// Keep input and window captures in this process. The tests need no global screen or keyboard access.
     func round() async throws {
         trace("run \(root.lastPathComponent) pid \(getpid())")
         try offlineStudy()

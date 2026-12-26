@@ -1,6 +1,6 @@
 import Foundation
 
-/// Mouse, keyboard and accessibility actions share the same draft until the user chooses Done.
+/// Mouse, keyboard and accessibility edits all change this draft. Done applies it.
 struct AreaDraft: Equatable {
     let size: PixelSize
     var boxes: [PixelBox]

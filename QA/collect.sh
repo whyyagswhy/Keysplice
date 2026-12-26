@@ -1,6 +1,6 @@
 #!/bin/bash
-# Build contact sheets and an exact readout from one passing, instrumented run.
-# Only reference the files produced by QA/launch.sh. Never capture the desktop.
+# Make contact sheets and a report from a passing run of QA/launch.sh.
+# Use only that run's files. Never capture the desktop.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source script/env.sh
