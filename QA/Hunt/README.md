@@ -60,6 +60,10 @@ On alternate trials it delays synchronous callbacks by 15 ms to make the reader 
 
 ## How to read the samples
 
+The [current window results](integrated.csv) compare `e630809` (A) with all five changes together at `e5bdb3b` (B). Each row records one trial across four separate launches, in order. Use both A columns and all trials for one task and measurement to get the median before. Use both B columns for the median after. For example, each launch played the 128-hit take twice. The two `score,hits-128.replay-cpu-ms` rows give four values per build. Timing columns ending in `-us` use microseconds. Those ending in `-ms` use milliseconds.
+
+The original experiment used a different layout.
+
 To verify the [ranked PRs](../../10WH.md) against [the measurements](samples.csv), run `python3 -B QA/Hunt/rank.py`. It pairs the samples, recalculates the ratios at full precision, checks the rounding in the table and reads the risk ratings. It doesn't write any files.
 
 A is the original and B is the revision. In the window experiments each row holds one measurement for one process. The numbered columns are trials inside that process. A blank means there were fewer than three trials. Take the median of the filled values for one experiment, operation, unit and revision. For edits and commands a trial is already the mean of 150 edits or 96 commands.

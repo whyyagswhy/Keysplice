@@ -426,6 +426,10 @@ I added a `score` run to the window tests. It records how often the app rebuilds
 
 The input and comparison runs passed 120 and 133 checks. I compared the visible pixels before and after reloading a movie at the same path, then repeated the check on the old stage. The Take slider moved a frame in each direction. The accessible counter kept the right frame when I switched to Original. These checks read accessibility values inside the app. I haven't listened with VoiceOver.
 
+## 19:23 UTC · Playback, edits and the timeline
+
+All nine sets of window tests finished. The two apps produced the same 15 images in all four launches. Both runs of the combined app drew every expected frame in the source and take checks. A 128-hit replay rebuilt the bars twice instead of 252 times. Total CPU for that replay fell 27%. I saved [all 271 rows](QA/Hunt/integrated.csv), including the higher cost of stepping between File Copy frames. Next I'll check that cost, the memory reading after closing a clip and the candidate build.
+
 ## 19:15 UTC · Preparing 1.0.1
 
 The candidate uses version 1.0.1 and build 2 in Xcode and the standalone build script. I kept the public 1.0.0 download link in the README. How to Play opens with a short example for the current demo. The new `round-help` test also checks the wording after a take, after reassigning the keys and with the smallest window.
