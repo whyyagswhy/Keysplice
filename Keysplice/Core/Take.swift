@@ -4,6 +4,49 @@ enum Keys {
     static let names = ["A", "S", "D", "F"]
 }
 
+/// Anchor playback on the first scheduled display update. The main thread may
+/// receive two callbacks several milliseconds late or close together. Their
+/// presentation deadlines, unlike their arrival times, still describe the film.
+struct PlaybackCursor {
+    private var origin: Double?
+    private var last = 0
+
+    mutating func frame(for target: Double, rate: Int) -> Int {
+        guard target.isFinite, rate > 0 else { return last }
+        guard let origin else {
+            self.origin = target
+            return 0
+        }
+        // One millisecond of tolerance accounts for display clock rounding.
+        let exact = min(86_400, max(0, target - origin + 0.001))
+        let scheduled = max(last, Int(exact * Double(rate)))
+        // On a single missed refresh, spend one callback on the skipped
+        // picture. Never accumulate delay through sustained slowdowns.
+        if scheduled == last + 2 && rate >= 50 { last += 1 } else { last = scheduled }
+        return last
+    }
+}
+
+/// The position of a frame is the center of its cell, between its two edges.
+/// Scores, scrub hit testing and the handle all use this same coordinate system.
+struct RulerScale {
+    let count: Int
+    init(frames: Int) { count = max(1, frames) }
+
+    func center(_ frame: Int) -> Double {
+        (Double(min(max(frame, 0), count - 1)) + 0.5) / Double(count)
+    }
+
+    func boundary(_ index: Int) -> Double {
+        Double(min(max(index, 0), count)) / Double(count)
+    }
+
+    func frame(at fraction: Double) -> Int {
+        guard fraction.isFinite else { return 0 }
+        return min(count - 1, Int(max(0, min(1, fraction)) * Double(count)))
+    }
+}
+
 struct Hit: Equatable, Sendable, Hashable {
     let area: Int
     let frame: Int

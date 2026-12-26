@@ -108,13 +108,6 @@ private struct InstrumentKey: View {
         }
         .buttonStyle(.plain)
         .triggerOnPress(deck: deck, key: index)
-        .onHover { over in
-            if over && deck.window?.isKeyWindow == true {
-                deck.hover = index
-            } else if deck.hover == index {
-                deck.hover = nil
-            }
-        }
         .accessibilityLabel("Play movement \(name)")
         .accessibilityValue(spokenCue)
         .help(
@@ -174,14 +167,17 @@ struct GuideTag: View {
     var body: some View {
         let active = deck.pressed.contains(key) || (0..<area.length).contains(deck.age(of: key, movement: area))
         let tint = Finish.accents[key]
+        let hover = deck.hover == key
         Text(Keys.names[key])
             .font(.system(size: 15, weight: .bold, design: .monospaced))
             .foregroundStyle(active ? Color.black : (key == 0 ? Color(hex: 0xFF8367) : tint))
             .frame(width: 30, height: 24)
             .background(active ? tint : Color(hex: 0x151719), in: RoundedRectangle(cornerRadius: 6))
-            .overlay(RoundedRectangle(cornerRadius: 6).strokeBorder(tint.opacity(active ? 1 : 0.76)))
+            .overlay(
+                RoundedRectangle(cornerRadius: 6)
+                    .strokeBorder(tint.opacity(active || hover ? 1 : 0.76), lineWidth: hover ? 2.5 : 1)
+            )
             .shadow(color: Color.black.opacity(0.18), radius: 1.5, y: 1)
-            .allowsHitTesting(false)
             .accessibilityHidden(true)
     }
 }

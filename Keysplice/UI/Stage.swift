@@ -80,7 +80,7 @@ struct Stage: NSViewRepresentable {
         #if KEYSPLICE_AUDIT
         probe?.ticks.append(now)
         #endif
-        deck?.advance(now)
+        deck?.advance(now, presentation: link.targetTimestamp)
     }
 
     func displayFrame() {

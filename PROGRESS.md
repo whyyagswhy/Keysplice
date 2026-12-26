@@ -139,3 +139,9 @@ Inspected the three real system alerts after the wording fix and confirmed the e
 
 ## 05:01 · Round 3 observed and reviewed
 All 433 live assertions passed, plus the second native panel launch, fresh 87-frame export and round trip. Opened all contact sheets. Both original passes lost one frame in a 29.6 ms callback. The take was complete. Logged 10 priorities, first-use observations and two harness concerns in ISSUES.md. Next, reproduce guide clicks and inspect display timing. Three complete rounds are archived. At least two full rounds remain.
+
+## 05:03 · Two targeted reproductions
+In round-tags1 a pointer press directly on A went to the empty host. Added tests for all four letters, their hidden state, and a hover render. In a separate four-pass playback test the first movie missed frame 38 and the third missed frame 3. Both match late callbacks. The second had one late callback yet drew every frame. Test presentation time separately from event receipt time. Started the fixes for label targeting, portrait margins and the short progress bar.
+
+## 05:06 · Clock and controller retest
+The first guide-click test failed, the second hit each marked movement once and ignored clicks when hidden. Inspected the shared hover and actual pressed letter. All four display-clock runs drew 168/168 frames, including two runs with late callbacks. All 34 tests passed in 25.05 s. The core build is clean. Checking visible renderer progress and the timing sheet against the file-copy export, then retesting the input and editing states.

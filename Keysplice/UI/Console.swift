@@ -54,7 +54,7 @@ struct Console: View {
                             deck.play(.source)
                         } label: {
                             Label("Original", systemImage: deck.activity == .original ? "stop.fill" : "play.fill")
-                        }.help("Play original  (O)")
+                        }.help(deck.activity == .original ? "Stop original  (O)" : "Play original  (O)")
                         Button {
                             if deck.activity == .live { deck.stop() } else { deck.play(.take) }
                         } label: {
@@ -62,7 +62,9 @@ struct Console: View {
                                 deck.activity == .live ? "Finish" : "Take",
                                 systemImage: [.live, .replay].contains(deck.activity) ? "stop.fill" : "play.fill")
                         }.disabled(!deck.hasTake).help(
-                            deck.activity == .live ? "Finish take  (Space)" : "Play or stop take  (Space)")
+                            deck.activity == .live
+                                ? "Finish take  (Space)"
+                                : deck.activity == .replay ? "Stop take  (Space)" : "Play take  (Space)")
                         Button {
                             deck.reset()
                         } label: {
@@ -176,7 +178,7 @@ private struct Screen: View {
         GeometryReader { proxy in
             let canvas = clip.size.fit(in: CGRect(origin: .zero, size: proxy.size))
             let boxes = deck.areas.map { $0.box.displayed(in: canvas, canvas: clip.size) }
-            let tags = GuidePlacement.centers(boxes, in: proxy.size)
+            let tags = GuidePlacement.centers(boxes, in: proxy.size, image: canvas)
             ZStack(alignment: .topLeading) {
                 Stage(deck: deck, clip: clip)
                 ForEach(deck.areas.indices, id: \.self) { key in
@@ -194,17 +196,13 @@ private struct Screen: View {
                     .triggerOnPress(deck: deck, key: key)
                     .positioned(in: rect)
                     .accessibilityHidden(true)
-                    .onHover { over in
-                        if over && deck.window?.isKeyWindow == true {
-                            deck.hover = key
-                        } else if deck.hover == key {
-                            deck.hover = nil
-                        }
-                    }
                     if deck.showGuides {
                         GuideTag(deck: deck, key: key, area: deck.areas[key])
+                            .frame(width: 34, height: 28)
+                            .contentShape(Rectangle())
+                            .triggerOnPress(deck: deck, key: key)
                             .position(tags[key])
-                            .allowsHitTesting(false)
+                            .zIndex(2)
                             .accessibilityHidden(true)
                     }
                 }

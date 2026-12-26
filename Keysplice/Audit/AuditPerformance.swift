@@ -22,6 +22,12 @@ import Darwin
         let dt = zip(ticks.dropFirst(), ticks).map { 1000 * ($0 - $1) }.sorted()
         let periods = zip(draws.dropFirst(), draws).map { ($0.time - $1.time) * 1000 }.sorted()
         let unique = Set(draws.map(\.index))
+        let missing = (0..<expected).filter { !unique.contains($0) }
+        let stalls = zip(ticks.dropFirst(), ticks).enumerated().compactMap { pair -> String? in
+            let interval = (pair.element.0 - pair.element.1) * 1000
+            return interval > 1_500 / Double(rate) ? "\(pair.offset+1)=" + String(format: "%.2f", interval) : nil
+        }
+        if !missing.isEmpty || !stalls.isEmpty { print("GAPS", name, "missing", missing, "late tick", stalls) }
         let late = dt.filter { $0 > 1.5 * 1000 / Double(rate) }.count
         func p(_ a: [Double], _ q: Double) -> Double {
             guard !a.isEmpty else { return -1 }

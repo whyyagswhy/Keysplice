@@ -92,11 +92,18 @@ extension PixelBox {
 /// Align the labels under a row when there is room. An area spanning two rows
 /// must never pull both of their labels into the same spot.
 enum GuidePlacement {
-    static func centers(_ rects: [CGRect], in stage: CGSize) -> [CGPoint] {
+    static func centers(_ rects: [CGRect], in stage: CGSize, image: CGRect? = nil) -> [CGPoint] {
+        // A progress bar can share a row with a folder many times its height.
+        // Only use this more permissive test when the whole row shares a band
+        // and the regions have no horizontal overlap.
+        let line = rects.sorted { $0.minX < $1.minX }
+        let top = line.map(\.minY).max() ?? 0
+        let bottom = line.map(\.maxY).min() ?? 0
+        let singleRow = top < bottom && zip(line, line.dropFirst()).allSatisfy { $0.maxX <= $1.minX }
         var reserved: [CGRect] = []
         return rects.map { rect in
             let row = rects.filter {
-                abs(rect.midY - $0.midY) <= min(rect.height, $0.height) * 0.42
+                singleRow || abs(rect.midY - $0.midY) <= min(rect.height, $0.height) * 0.42
             }
             let baseline = row.map(\.maxY).max() ?? rect.maxY
             var choices = [
@@ -106,6 +113,15 @@ enum GuidePlacement {
                 CGPoint(x: rect.maxX + 22, y: rect.midY),
                 CGPoint(x: rect.minX - 22, y: rect.midY),
             ]
+            // Use the empty margin beside a tall recording in preference to
+            // placing a letter over unrelated pixels above its region.
+            if let image, image.width < stage.width * 0.65,
+                rect.maxY + 35 > stage.height, image.minX >= 47
+            {
+                let right = rect.midX >= image.midX
+                let margin = right ? image.maxX + 24 : image.minX - 24
+                choices.insert(CGPoint(x: margin, y: rect.midY), at: 0)
+            }
             // Dense groups of very small marks can be narrower than a label.
             for step in 1...4 {
                 for sign: CGFloat in [-1, 1] {

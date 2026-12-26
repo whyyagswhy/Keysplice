@@ -21,7 +21,7 @@ fi
   printf 'Window captures  %d\n' "$(find "$dir" -maxdepth 1 -name '*.png' | wc -l)"
   printf 'Movie samples  %d\n' "$(find "$dir/Frames" -name '*.png' | wc -l)"
   printf 'Key samples  %d\n' "$(find "$dir/Travel" -name '*.png' | wc -l)"
-  grep -E '^(PLAY |PACING |MEMORY |GROWTH |IDLE |PASS$)' "$log"
+  grep -E '^(PLAY |PACING |GAPS |MEMORY |GROWTH |IDLE |PASS$)' "$log"
   printf '\n'
   grep -E '^(OK |• |shortcut )' "$log" | grep -v '^• run '
 } > "$out/Checks.txt"

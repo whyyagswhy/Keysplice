@@ -13,6 +13,31 @@ extension Audit {
         window.sendEvent(native)
     }
 
+    func guideStudy() async throws {
+        trace("clicking guide letters")
+        guard let stage = deck.output as? StageView, let clip = deck.clip else { throw CheckFailure("no active stage") }
+        let frame = stage.convert(stage.bounds, to: nil)
+        let canvas = clip.size.fit(in: stage.bounds)
+        let boxes = deck.areas.map { $0.box.displayed(in: canvas, canvas: clip.size) }
+        let tags = GuidePlacement.centers(boxes, in: stage.bounds.size, image: canvas)
+        for key in tags.indices {
+            let pt = tags[key]
+            try await mouse(frame.minX + pt.x, window.frame.height - frame.maxY + pt.y, settle: 80)
+            if key == 0 { try snapshot("20f-pressed-letter") }
+            try expect(deck.take.hits == [Hit(area: key, frame: 0)], "tap guide \(Keys.names[key])")
+            escape()
+        }
+        deck.hover = 1
+        try await shot("20g-hover")
+        deck.hover = nil
+        key("g", 5)
+        try await pause(130)
+        try await mouse(frame.minX + tags[0].x, window.frame.height - frame.maxY + tags[0].y)
+        try expect(!deck.hasTake, "hidden guide is inert")
+        key("g", 5)
+        try await pause(120)
+    }
+
     func trickyStudy() async throws {
         trace("crowded guides and modifier release")
         guard let size = deck.clip?.size else { throw CheckFailure("no clip") }

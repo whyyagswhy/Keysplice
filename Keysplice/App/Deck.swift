@@ -36,7 +36,10 @@ import Observation
     }
     private(set) var draftMovements: [Movement?] = []
     @ObservationIgnored private var priorPosition: (Channel, Int)?
-    var problem: String?
+    var problem: String? {
+        didSet { if problem == nil { failedFilename = nil } }
+    }
+    private(set) var failedFilename: String?
     var problemTitle = "Couldn’t open clip"
     var exporting = false
     var exportProgress = 0.0
@@ -67,6 +70,7 @@ import Observation
     @ObservationIgnored private var held = Set<Int>()
     @ObservationIgnored private var flashes: [Int: Task<Void, Never>] = [:]
     @ObservationIgnored private var started = 0.0
+    @ObservationIgnored private var playback = PlaybackCursor()
     @ObservationIgnored private var loadNumber: Int = 0
     @ObservationIgnored private var loadTask: Task<Void, Never>?
     @ObservationIgnored private var deadline: Task<Void, Never>?
@@ -128,13 +132,13 @@ import Observation
             } catch {
                 guard !Task.isCancelled else { return }
                 let description = (error as? ClipError ?? .unreadable).localizedDescription
-                await self?.fail(description, number: number)
+                await self?.fail(description, url: url, number: number)
             }
         }
         loadTask = worker
         deadline = Task { [weak self] in
             do { try await Task.sleep(for: .seconds(32)) } catch { return }
-            self?.fail(ClipError.timeout.localizedDescription, number: number)
+            self?.fail(ClipError.timeout.localizedDescription, url: url, number: number)
         }
     }
 
@@ -158,9 +162,10 @@ import Observation
         output?.displayFrame()
     }
 
-    private func fail(_ message: String, number: Int) {
+    private func fail(_ message: String, url: URL, number: Int) {
         guard loadNumber == number else { return }
         cancelOpen()
+        failedFilename = url.lastPathComponent
         problem = message
     }
 
@@ -234,7 +239,7 @@ import Observation
         channel = requested
         activity = requested == .source ? .original : .replay
         head.frame = 0
-        started = ProcessInfo.processInfo.systemUptime
+        playback = PlaybackCursor()
         output?.displayFrame()
         output?.playbackChanged()
     }
@@ -270,20 +275,24 @@ import Observation
         output?.playbackChanged()
     }
 
-    func advance(_ now: Double) {
+    func advance(_ now: Double, presentation: Double? = nil) {
         guard activity != .idle else { return }
-        let elapsed = max(0, now - started)
-        let frame = Int(elapsed * Double(rate))
+        let frame: Int
         if activity == .live {
+            let elapsed = max(0, now - started)
+            frame = Int(elapsed * Double(rate))
             if frame >= total + rate || elapsed >= Double(Take.timeLimit) {
                 head.frame = max(0, total - 1)
                 stop()
                 return
             }
-        } else if frame >= total {
-            head.frame = max(0, total - 1)
-            stop()
-            return
+        } else {
+            frame = playback.frame(for: presentation ?? now, rate: rate)
+            if frame >= total {
+                head.frame = max(0, total - 1)
+                stop()
+                return
+            }
         }
         let next = min(max(0, total - 1), frame)
         if next != head.frame {

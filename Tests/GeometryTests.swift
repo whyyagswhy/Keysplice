@@ -24,6 +24,21 @@ final class GeometryTests: XCTestCase {
         }
     }
 
+    func testLabelsRespectPictureMarginsAndThinControls() {
+        let stage = CGSize(width: 1000, height: 360)
+        let movie = CGRect(x: 410, y: 0, width: 180, height: 360)
+        let right = CGRect(x: 500, y: 180, width: 90, height: 180)
+        let left = CGRect(x: 410, y: 180, width: 90, height: 180)
+        let narrow = GuidePlacement.centers([right, left], in: stage, image: movie)
+        XCTAssertEqual(narrow, [CGPoint(x: 614, y: 270), CGPoint(x: 386, y: 270)])
+        let objects = [
+            CGRect(x: 20, y: 39, width: 160, height: 210), CGRect(x: 210, y: 202, width: 400, height: 10),
+            CGRect(x: 750, y: 55, width: 190, height: 168),
+        ]
+        let row = GuidePlacement.centers(objects, in: stage)
+        XCTAssertEqual(row.map(\.y), [268, 268, 268])
+    }
+
     func testConcentratedLabelsDoNotCollideEvenAtCorners() {
         let bounds = CGRect(x: 0, y: 0, width: 660, height: 216)
         for top in [0, 100, 200] {

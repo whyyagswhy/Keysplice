@@ -1,0 +1,26 @@
+Before    callback delivery time
+PLAY pass1 percentOfOneCore=33.84 duration=2.823
+GAPS pass1 missing [38] late tick ["8=29.64", "38=29.67"]
+PACING pass1 frames=167/168 ticks=168 late=2 tickMedian=16.67 tick95=16.68 tickMax=29.67 draw95=19.14 drawMax=30.81
+PLAY pass2 percentOfOneCore=32.10 duration=2.831
+GAPS pass2 missing [] late tick ["58=29.64"]
+PACING pass2 frames=168/168 ticks=169 late=1 tickMedian=16.67 tick95=16.70 tickMax=29.64 draw95=19.22 drawMax=26.99
+PLAY pass3 percentOfOneCore=30.06 duration=2.825
+GAPS pass3 missing [3] late tick ["3=29.62"]
+PACING pass3 frames=167/168 ticks=168 late=1 tickMedian=16.67 tick95=16.68 tickMax=29.62 draw95=18.15 drawMax=30.23
+PLAY pass4 percentOfOneCore=32.11 duration=2.827
+PACING pass4 frames=168/168 ticks=169 late=0 tickMedian=16.67 tick95=16.68 tickMax=16.70 draw95=18.61 drawMax=23.08
+PASS
+
+After    display target time
+PLAY pass1 percentOfOneCore=36.71 duration=2.833
+GAPS pass1 missing [] late tick ["8=29.67"]
+PACING pass1 frames=168/168 ticks=169 late=1 tickMedian=16.67 tick95=16.68 tickMax=29.67 draw95=19.07 drawMax=29.87
+PLAY pass2 percentOfOneCore=36.16 duration=2.833
+PACING pass2 frames=168/168 ticks=169 late=0 tickMedian=16.67 tick95=16.68 tickMax=16.82 draw95=18.61 drawMax=28.79
+PLAY pass3 percentOfOneCore=32.88 duration=2.843
+GAPS pass3 missing [] late tick ["48=29.64"]
+PACING pass3 frames=168/168 ticks=169 late=1 tickMedian=16.67 tick95=16.68 tickMax=29.64 draw95=18.86 drawMax=31.89
+PLAY pass4 percentOfOneCore=31.81 duration=2.821
+PACING pass4 frames=168/168 ticks=169 late=0 tickMedian=16.67 tick95=16.68 tickMax=16.70 draw95=18.07 drawMax=27.44
+PASS

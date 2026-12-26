@@ -24,6 +24,16 @@ extension Audit {
         try await ready()
         try expect(deck.clip?.name == "Kinetic" && deck.areas.count == 4 && !deck.hasTake, "fresh launch")
         try snapshot("01-first")
+        if mode.contains("-tags") {
+            try await guideStudy()
+            return
+        }
+        if mode.contains("-cadence") {
+            for i in 1...4 {
+                try await instrumentedReplay("pass" + String(i), channel: .source, stride: 0)
+            }
+            return
+        }
         if mode.contains("-dialogs") {
             try await closeStudy()
             try await exportStudy()
@@ -113,6 +123,7 @@ extension Audit {
         try await exportStudy()
         try await inputStudy()
         try await directStudy()
+        try await guideStudy()
         try await trickyStudy()
         try await stressStudy()
         try await layoutRound()

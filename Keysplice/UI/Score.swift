@@ -29,13 +29,13 @@ struct Score: View {
             HStack(spacing: 21) {
                 ScoreLegend(deck: deck, clip: clip, palette: palette)
                 let total = max(1, deck.total)
+                let scale = RulerScale(frames: total)
                 let frame = deck.head.frame
                 let bars = segments
                 let rowCount = deck.editor?.boxes.count ?? deck.areas.count
                 GeometryReader { proxy in
                     Canvas { ctx, size in
                         let width = max(1, size.width - 8)
-                        let tick = width / CGFloat(total)
                         let guide = palette.ink.opacity(palette.dark ? 0.18 : 0.13)
                         let lane = max(1, min(6.0, (size.height - 12) / CGFloat(max(1, rowCount))))
                         let top = (size.height - lane * CGFloat(rowCount)) / 2
@@ -50,17 +50,18 @@ struct Score: View {
                                 with: .color(palette.muted.opacity(0.55)))
                         }
                         for (k, start, end) in bars {
-                            let x = 4 + tick * CGFloat(start)
+                            let x = 4 + width * scale.boundary(start)
+                            let endX = 4 + width * scale.boundary(end)
                             let y = top + lane * CGFloat(k) + 1
                             let rect = CGRect(
-                                x: x, y: y, width: max(2, tick * CGFloat(end - start)), height: lane - 1.5)
+                                x: x, y: y, width: max(1.0, endX - x), height: lane - 1.5)
                             ctx.fill(Path(roundedRect: rect, cornerRadius: 1.5), with: .color(palette.transient(k)))
                             ctx.stroke(
                                 Path(roundedRect: rect, cornerRadius: 1.5), with: .color(.black.opacity(0.15)),
                                 lineWidth: 0.5)
                             ctx.fill(Path(CGRect(x: x, y: y, width: 1, height: rect.height)), with: .color(palette.ink))
                         }
-                        let x = 4 + width * CGFloat(frame) / CGFloat(max(1, total - 1))
+                        let x = 4 + width * scale.center(frame)
                         var needle = Path()
                         needle.move(to: CGPoint(x: x - 4, y: 0))
                         needle.addLine(to: CGPoint(x: x + 4, y: 0))
@@ -74,7 +75,7 @@ struct Score: View {
                         if deck.activity != .live {
                             PointerSurface(cursor: .resizeLeftRight) { value in
                                 let frac = max(0, min(1, (value.location.x - 4) / max(1, proxy.size.width - 8)))
-                                deck.seek(Int((frac * Double(total - 1)).rounded()))
+                                deck.seek(scale.frame(at: frac))
                             }
                         }
                     }

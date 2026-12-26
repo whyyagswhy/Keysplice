@@ -61,5 +61,12 @@ extension View {
                 if sample.phase == .began { deck.strike(key, at: sample.timestamp) }
             }.accessibilityHidden(true)
         }
+        .onHover { over in
+            if over && deck.window?.isKeyWindow == true {
+                deck.hover = key
+            } else if deck.hover == key {
+                deck.hover = nil
+            }
+        }
     }
 }

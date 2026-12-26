@@ -8,6 +8,38 @@ final class TimingTests: XCTestCase {
     }
     private var areas: [Movement] { [movement(4, 12, left: 0), movement(24, 43, left: 12)] }
 
+    func testDisplayScheduleUsesTargetTimeAndDifferentVideoRates() {
+        for rate in [24, 25, 30, 50, 60] {
+            var clock = PlaybackCursor()
+            let times = (0...600).map { 8472.49 + Double($0) / 60.0 }
+            let observed = times.map { clock.frame(for: $0, rate: rate) }
+            let expected = (0...600).map { $0 * rate / 60 }
+            XCTAssertEqual(observed, expected)
+        }
+    }
+
+    func testSingleLateCallbackHasOnlyOneFrameOfSlack() {
+        var clock = PlaybackCursor()
+        let sequence = [0, 1, 2, 4, 5, 6, 6, 7, 8, 10, 12, 14, 24, 25, 24]
+        let frames = sequence.map { clock.frame(for: 13.32 + Double($0) / 60, rate: 60) }
+        XCTAssertEqual(frames, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 12, 13, 24, 25, 25])
+    }
+
+    func testRulerIndexAndPointerAlwaysHitTheSameFrame() {
+        for n in [1, 2, 3, 43, 60, 168, 480, 1_092] {
+            let ruler = RulerScale(frames: n)
+            for i in 0..<n {
+                let center = ruler.center(i)
+                XCTAssertGreaterThan(center, ruler.boundary(i))
+                XCTAssertLessThan(center, ruler.boundary(i + 1))
+                XCTAssertEqual(ruler.frame(at: center), i)
+            }
+            XCTAssertEqual(ruler.frame(at: 1), n - 1)
+            XCTAssertEqual(ruler.frame(at: -1), 0)
+            XCTAssertEqual(ruler.frame(at: 1.1), n - 1)
+        }
+    }
+
     func testComparisonRetainsPositionWhenOtherSideEndsFirst() {
         let point = Comparison(149)
         XCTAssertEqual(point.frame(in: 168), 149)
