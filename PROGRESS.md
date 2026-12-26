@@ -121,3 +121,9 @@ Reproduced both suspected bugs in the running app. Captured the missing A tag an
 
 ## 04:44 · Crowded layout verified
 The two failing cases now pass. Checked both release modifiers, the four visible tags, spoken movie and key labels, idle and recording symbols, ruler, and comparison direction. All 30 tests passed in 11.39 s. File inputs passed through the second process with no errors for ordinary files. Next, add the direct movie opening path and test blocked and cold launch behavior.
+
+## 04:46 · Open With
+The native app cold-launched with Tests/Fixtures/Steps.mp4, reported four regions, showed the expected file, and exited. It is newly listed as a viewer and is not the MP4 default. A separate run passed unsaved take, active area draft, repeated open, multi-selection, guide and during-load behavior. The cached view image of a native NSAlert misses its material and button label. Check it through the window server before accepting.
+
+## 04:49 · Direct-open regressions complete
+Verified the sheet through the window server. A test-only read of an additional file inside Documents timed out in CoreMedia's open call. Rechecked with the document passed explicitly through LaunchServices and a separate bundled supersession test. Both passed. The ordinary offline run with both local fixtures passed too. No global permission changes. Next, extend checks for active dialogs, keyboard focus and breakpoint sizes, clean up the early probes, then run the third full round.

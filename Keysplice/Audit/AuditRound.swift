@@ -8,10 +8,22 @@ extension Audit {
         try offlineStudy()
         window.appearance = NSAppearance(named:.darkAqua)
         if deck.loading { try await shot("00-first-read",wait:50) }
+        let mode = root.lastPathComponent
+        if mode.contains("-finder") {
+            let test = mode.contains("portrait") ? "Portrait" : "Steps"
+            for _ in 0..<120 where deck.clip?.name != test { try await pause(60) }
+            try await ready()
+            try expect(deck.clip?.url.standardizedFileURL == fixture(test).standardizedFileURL &&
+                       deck.areas.count == (test == "Steps" ? 4 : 1) && !deck.hasTake, "cold launch from file")
+            try snapshot("01-file")
+            try Data("Opened \(test).mp4. Playable movements: \(deck.areas.count).".utf8)
+                .write(to: root.appendingPathComponent("verified.txt"), options:.withoutOverwriting)
+            return
+        }
         try await ready()
         try expect(deck.clip?.name == "Kinetic" && deck.areas.count == 4 && !deck.hasTake,"fresh launch")
         try snapshot("01-first")
-        let mode = root.lastPathComponent
+        if mode.contains("-direct") { try await directStudy(); return }
         if mode.contains("-tricky") { try await trickyStudy();return }
         if mode.contains("-native") {
             try await closeStudy()
@@ -58,6 +70,7 @@ extension Audit {
         try await closeStudy()
         try await exportStudy()
         try await inputStudy()
+        try await directStudy()
         try await trickyStudy()
         try await stressStudy()
         try await layoutRound()

@@ -5,6 +5,8 @@ import SwiftUI
 final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
     let deck = Deck()
     var window: InstrumentWindow!
+    private var initialFiles: [URL] = []
+    private(set) var busyAlert: NSAlert?
 
     static func main() {
         #if KEYSPLICE_AUDIT
@@ -52,7 +54,12 @@ final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
             name: NSWorkspace.willSleepNotification, object: nil)
         NSWorkspace.shared.notificationCenter.addObserver(self, selector: #selector(didWake),
             name: NSWorkspace.didWakeNotification, object: nil)
-        deck.openDemo()
+        if initialFiles.isEmpty {
+            deck.openDemo()
+        } else {
+            openFromFinder(initialFiles)
+            initialFiles.removeAll()
+        }
         #if KEYSPLICE_AUDIT
         if let base = CommandLine.arguments.firstIndex(of: "--audit"), CommandLine.arguments.indices.contains(base+1) {
             window.orderFront(nil)
@@ -62,6 +69,41 @@ final class KeyspliceApp: NSObject, NSApplicationDelegate, NSWindowDelegate {
         #endif
         window.makeKeyAndOrderFront(nil)
         NSApp.activate()
+    }
+
+    func application(_ application: NSApplication, open urls: [URL]) {
+        guard !urls.isEmpty else { return }
+        if window == nil { initialFiles += urls }
+        else { openFromFinder(urls) }
+    }
+
+    private func openFromFinder(_ urls: [URL]) {
+        if window.isMiniaturized { window.deminiaturize(nil) }
+        guard !deck.exporting, deck.editor == nil, deck.pending == nil, window.attachedSheet == nil else {
+            guard busyAlert == nil else { return }
+            let alert = NSAlert()
+            if deck.editor != nil {
+                alert.messageText = "Finish editing areas first"
+                alert.informativeText = "Choose Done or Cancel in Areas, then open the new movie again."
+            } else if deck.exporting {
+                alert.messageText = "Export in progress"
+                alert.informativeText = "Finish or cancel the export before opening another movie."
+            } else if deck.pending != nil {
+                alert.messageText = "Choose what to do with this take"
+                alert.informativeText = "Keep or discard your current take, then open the movie again."
+            } else {
+                alert.messageText = "A file dialog was open"
+                alert.informativeText = "Please open the movie again."
+            }
+            alert.addButton(withTitle: "OK")
+            busyAlert = alert
+            alert.beginSheetModal(for: window) { [weak self] _ in self?.busyAlert = nil }
+            return
+        }
+        if deck.loading { deck.cancelOpen() }
+        deck.showGuide = false
+        deck.problem = nil
+        deck.receiveFiles(urls)
     }
 
     @objc func willSleep() { deck.stop() }

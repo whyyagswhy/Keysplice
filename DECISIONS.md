@@ -15,3 +15,6 @@
 
 ## After the first complete walkthrough
 On the first try I could play a surprising chord but could only compare it with the original by remembering two separate playbacks. That was good for the first minute and weak for someone reviewing the same transition next week. Keep the four keys. Rework the ruler into a same-time comparison. B should freeze playback and switch pictures at that exact elapsed time. If the second movie ends sooner, hold its last frame, say so and remember the starting time for the return trip. No extra editing mode or second timeline. Make the source of each number explicit and fix the misleading red standby light.
+
+## After the second walkthrough
+A creator starting with a movie should be able to go straight from Finder. Register as an alternate viewer for MOV, MP4 and M4V. Do not request default status. Share the file checks and unsaved take guard with dropping a movie. When another file arrives during area editing, an export or a pending choice, preserve that work and decline the new file with an explanation. A newer request during a load can safely supersede the earlier read.

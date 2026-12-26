@@ -43,14 +43,22 @@ final class DropHost: NSHostingView<Console> {
         let deck = rootView.deck
         deck.draggedOver = false
         guard deck.available else { return false }
-        guard let files = board.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL],
-              files.count == 1, let file = files.first else {
-            deck.stop()
-            deck.problemTitle = "Drop one movie at a time"
-            deck.problem = "Choose a single local MOV, MP4 or M4V file."
+        let files = board.readObjects(forClasses: [NSURL.self], options: [.urlReadingFileURLsOnly: true]) as? [URL]
+        return deck.receiveFiles(files ?? [])
+    }
+}
+
+extension Deck {
+    @discardableResult
+    func receiveFiles(_ files: [URL]) -> Bool {
+        guard available else { return false }
+        guard files.count == 1, let file = files.first else {
+            stop()
+            problemTitle = "Open one movie at a time"
+            problem = "Choose a single local MOV, MP4 or M4V file."
             return false
         }
-        deck.request(.load(file))
+        request(.load(file))
         return true
     }
 }

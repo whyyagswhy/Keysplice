@@ -139,6 +139,68 @@ extension Audit {
         try expect(deck.clip == nil && deck.pending==nil,"export permits safe close")
     }
 
+    func directStudy() async throws {
+        trace("Finder, Dock and open documents")
+        let external = root.lastPathComponent.contains("-alert")
+        guard let kinetic = Bundle.main.url(forResource:"Kinetic",withExtension:"mp4"),
+              let delivery = Bundle.main.url(forResource:"Delivery",withExtension:"mp4")
+        else { throw CheckFailure("example movies missing") }
+        // A LaunchServices test gets only the document handed to it and bundled assets.
+        let file = external ? delivery : fixture("Steps")
+        key("a")
+        try await pause(85)
+        space()
+        let old = deck.state
+        app.application(NSApp,open:[file])
+        try expect(deck.pending != nil && deck.state == old,"Finder respects an unsaved performance")
+        try await shot("20c-file-replace")
+        escape()
+        try expect(deck.ready && deck.state == old, "cancel keeps exact performance")
+        try menuCommand(.edit)
+        arrow(124)
+        let draft = deck.editor?.boxes
+        app.application(NSApp,open:[file])
+        try await pause(550)
+        guard let busy = app.busyAlert, busy.window.isVisible, let ok = busy.buttons.first else {
+            throw CheckFailure("busy sheet unavailable")
+        }
+        try snapshot("20d-busy",of:busy.window)
+        app.application(NSApp,open:[file])
+        try expect(app.busyAlert === busy && window.attachedSheet === busy.window,"single busy sheet")
+        try expect(ok.title=="OK" && ok.isEnabled,"actionable busy alert")
+        if root.lastPathComponent.contains("-alert") {
+            for _ in 0..<900 where app.busyAlert != nil { try await pause(100) }
+        } else {
+            ok.performClick(nil)
+        }
+        try await waitForDismissal()
+        try expect(app.busyAlert == nil && deck.editor?.boxes == draft && deck.editor != nil,
+                   "opening a movie preserves uncommitted work")
+        escape()
+        key("r",15)
+        app.application(NSApp,open:[file,file])
+        try expect(deck.problem != nil && deck.clip?.name == "Kinetic", "direct multi-file guard")
+        escape()
+        try menuCommand(.help)
+        app.application(NSApp,open:[file])
+        try await ready()
+        try expect(deck.clip?.url == file && deck.areas.count == (external ? 3 : 4), "direct file from guide")
+        try snapshot("20e-file")
+        let last = external ? kinetic : fixture("Portrait")
+        deck.openDemo("Delivery")
+        app.application(NSApp,open:[last])
+        try await ready()
+        try expect(deck.clip?.url == last,"last request wins while loading")
+        if !external {
+            deck.openDemo()
+            try await ready()
+        }
+        if root.lastPathComponent.contains("-alert") {
+            try Data("Busy sheet dismissed. Draft and take preserved.".utf8).write(
+                to:root.appendingPathComponent("verified.txt"),options:.withoutOverwriting)
+        }
+    }
+
     func inputStudy() async throws {
         trace("input and malformed recordings")
         try await pause(130)
@@ -210,6 +272,8 @@ extension Audit {
         try expect(fd >= 0,"made a new unreadable local fixture")
         Darwin.close(fd)
         defer { try? FileManager.default.removeItem(at:denied) }
+        let wrong = root.appendingPathComponent("unsupported.jpg")
+        try Data().write(to:wrong,options:.withoutOverwriting)
         let cases: [(URL,ClipError,String)] = [
             (fixture("Long"),.tooLong,"40-too-long"),
             (fixture("Single"),.tooShort,"41-too-short"),
@@ -218,7 +282,7 @@ extension Audit {
             (bad,.unreadable,"44-corrupt"),
             (huge,.fileLimit,"45-oversized"),
             (denied,.cannotRead,"46-read-denied"),
-            (root.appendingPathComponent("unsupported.jpg"),.unsupported,"47-wrong-format")
+            (wrong,.unsupported,"47-wrong-format")
         ]
         for (url,error,name) in cases {
             try await drop(url)

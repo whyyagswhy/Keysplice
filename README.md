@@ -10,7 +10,7 @@ For the more practical trick, press **⌘2**, discard the demo take if asked, an
 
 ## Use your own recording
 
-Drop **one local MOV, MP4 or M4V** on the window, or use **⌘O**. Pick a steady view, eight seconds or less. A switch, a spinner and a badge with space between them are a good test. A scrolling page, moving pointer crossing several controls or camera pan can turn into one large area.
+Drop **one local MOV, MP4 or M4V** on the window, choose **Open With → Keysplice** in Finder, or use **⌘O**. Pick a steady view, eight seconds or less. A switch, a spinner and a badge with space between them are a good test. A scrolling page, moving pointer crossing several controls or camera pan can turn into one large area.
 
 | Action | Control |
 | --- | --- |

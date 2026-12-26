@@ -125,9 +125,8 @@ import Observation
                 }
                 try Task.checkCancellation()
                 await self?.install(movie, number: number)
-            } catch is CancellationError {
-                return
             } catch {
+                guard !Task.isCancelled else { return }
                 let description = (error as? ClipError ?? .unreadable).localizedDescription
                 await self?.fail(description, number: number)
             }

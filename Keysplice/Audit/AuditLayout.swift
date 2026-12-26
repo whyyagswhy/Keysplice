@@ -12,7 +12,8 @@ extension Audit {
 
     func ready() async throws {
         for _ in 0..<450 where deck.loading { try await pause(80) }
-        try expect(deck.ready, "opened \(deck.clip?.name ?? deck.problem ?? "?")")
+        if let issue = deck.problem { throw CheckFailure("Open failed. " + issue) }
+        try expect(deck.ready, "opened \(deck.clip?.name ?? "?")")
         try await pause(160)
     }
 

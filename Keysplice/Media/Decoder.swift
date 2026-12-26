@@ -9,6 +9,7 @@ enum Decoder {
     static let payloadLimit = 192 * 1024 * 1024
 
     static func read(_ url: URL, progress: @Sendable (Double) -> Void = { _ in }) async throws -> Clip {
+        try Task.checkCancellation()
         guard url.isFileURL, ["mov", "mp4", "m4v"].contains(url.pathExtension.lowercased()) else {
             throw ClipError.unsupported
         }
@@ -21,7 +22,9 @@ enum Decoder {
         // Only a local, self-contained container. Never follow network references embedded in a movie.
         let asset = AVURLAsset(url: url, options: [AVURLAssetReferenceRestrictionsKey:
             AVAssetReferenceRestrictions.forbidAll.rawValue])
+        try Task.checkCancellation()
         let duration = try await asset.load(.duration).seconds
+        try Task.checkCancellation()
         guard duration.isFinite, duration > 0 else { throw ClipError.unreadable }
         guard duration <= durationLimit + 0.001 else { throw ClipError.tooLong }
         guard let track = try await asset.loadTracks(withMediaType: .video).first else { throw ClipError.noVideo }
