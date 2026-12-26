@@ -145,3 +145,6 @@ In round-tags1 a pointer press directly on A went to the empty host. Added tests
 
 ## 05:06 · Clock and controller retest
 The first guide-click test failed, the second hit each marked movement once and ignored clicks when hidden. Inspected the shared hover and actual pressed letter. All four display-clock runs drew 168/168 frames, including two runs with late callbacks. All 34 tests passed in 25.05 s. The core build is clean. Checking visible renderer progress and the timing sheet against the file-copy export, then retesting the input and editing states.
+
+## 05:08 · File and editing retests
+Separate Release runs passed rendering, timing-copy, collision handling, unreadable and malformed input recovery, rapid editor commands and gestures. Opened the visible render progress, export, portrait, failed file and editor screenshots. The private repository is verified through 38a75e1. Next, clarify the developer handoff and cover Cancel by mouse on a long export before acceptance 4.

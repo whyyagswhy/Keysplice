@@ -183,11 +183,18 @@ struct AreaControls: View {
                 Text(deck.editorDescription)
                     .font(.system(size: 12, weight: .medium, design: .monospaced))
                 Spacer()
-                Text(
-                    deck.hasTake
-                        ? "New areas clear your take. Undo restores it." : "Arrows move  ·  Option + arrows resize"
-                )
-                .font(.system(size: 12))
+                Text("Arrows move  ·  ⌥ + arrows resize")
+                    .font(.system(size: 12))
+                    .fixedSize()
+                    .accessibilityLabel("Arrow keys move. Option and arrow keys resize. Hold Shift for ten pixels.")
+                    .help("Hold Shift to move or resize by 10 pixels.")
+                if deck.hasTake {
+                    Spacer()
+                    Text("Changes clear this take. ⌘Z restores it.")
+                        .font(.system(size: 12))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.88)
+                }
             }.foregroundStyle(palette.muted)
         }
         .padding(.horizontal, 8)

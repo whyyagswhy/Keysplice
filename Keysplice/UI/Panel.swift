@@ -16,6 +16,14 @@ struct Panel: View {
             } else if let error = deck.problem {
                 Image(systemName: "film.stack").font(.system(size: 30))
                 Text(deck.problemTitle).font(.system(size: 24, weight: .semibold))
+                if let filename = deck.failedFilename {
+                    Text(verbatim: filename)
+                        .font(.system(size: 14, weight: .medium, design: .monospaced))
+                        .foregroundStyle(.white.opacity(0.9))
+                        .truncationMode(.middle)
+                        .lineLimit(1)
+                        .frame(maxWidth: 445)
+                }
                 Text(error).foregroundStyle(.white.opacity(0.82))
                 Button("Dismiss") { deck.problem = nil }
             } else if let request = deck.pending {
@@ -45,8 +53,10 @@ struct Panel: View {
                 }.padding(.bottom, 8)
                 Text("Play a screen recording by hand")
                     .font(.system(size: 27, weight: .bold)).tracking(-0.55)
-                Text("Drop a MOV or MP4 up to 8 seconds long. Choose a steady view with a few things that move apart.")
-                    .foregroundStyle(.white.opacity(0.8))
+                Text(
+                    "Drop a MOV, MP4 or M4V up to 8 seconds long. Choose a steady view with space between the moving parts."
+                )
+                .foregroundStyle(.white.opacity(0.8))
                 HStack(spacing: 14) {
                     Button("Open Clip…") { deck.chooseClip() }
                     Button("Try the Demo") { deck.openDemo() }

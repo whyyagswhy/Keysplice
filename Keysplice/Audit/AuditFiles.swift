@@ -146,8 +146,14 @@ extension Audit {
             !FileManager.default.fileExists(atPath: cancel.path) && deck.state == state && !deck.exporting,
             "cancel leaves no partial output")
         deck.writeTake(to: file)
+        for _ in 0..<12 {
+            try await pause(8)
+            if nodes().contains(where: { $0.label == "Rendering silent video" }) { break }
+        }
+        let progress = nodes().first { $0.label == "Rendering silent video" }
+        try expect(deck.exporting && progress?.role == "AXProgressIndicator", "visible rendering progress")
+        try snapshot("28-rendering")
         app.application(NSApp, open: [fixture("Steps")])
-        try await shot("28-rendering", wait: 30)
         try await dismissBusy("Couldn’t open during export", shotName: "28a-busy")
         try expect(deck.state == state && deck.clip?.name == "Delivery", "export rejects Finder replacement")
         for _ in 0..<300 where deck.exporting { try await pause(60) }
@@ -157,6 +163,12 @@ extension Audit {
         let tracks = try await AVURLAsset(url: file).loadTracks(withMediaType: .audio)
         try expect(
             proof.frames.count == count && proof.size == pixels && tracks.isEmpty, "decode result, size, silence")
+        deck.copyTiming()
+        guard let sheet = deck.targetPasteboard.string(forType: .string), let source = deck.clip,
+            source.url == Bundle.main.url(forResource: "Delivery", withExtension: "mp4")
+        else { throw CheckFailure("missing timing sheet for the shipped example") }
+        try expect(sheet == TimingSheet.text(for: state, clip: source), "copied timing matches the exported take")
+        try Data(sheet.utf8).write(to: root.appendingPathComponent("Delivery proof.txt"), options: .withoutOverwriting)
         let bytes = try Data(contentsOf: file)
         deck.writeTake(to: file)
         for _ in 0..<300 where deck.exporting { try await pause(60) }
@@ -322,9 +334,13 @@ extension Audit {
             try await drop(url)
             try expect(
                 deck.problem == error.localizedDescription && deck.clip?.name == "Sparse", "friendly error \(error)")
+            try expect(
+                deck.failedFilename == url.lastPathComponent && nodes().contains { $0.label == url.lastPathComponent },
+                "failed file named in the error")
             try snapshot(name)
             if name == "46-read-denied" { try await click("Dismiss") } else { escape() }
-            try expect(deck.ready && deck.clip?.name == "Sparse", "recover after \(error)")
+            try expect(
+                deck.ready && deck.failedFilename == nil && deck.clip?.name == "Sparse", "recover after \(error)")
         }
         try await pause(120)
         let long = root.appendingPathComponent(
