@@ -236,3 +236,30 @@ I get the instrument immediately and tried a short chord. The real file copy was
 * R4.3–5, 7–9. The first new clock returned AXUnknown on the real window. Combined its children as static text. In round-compare7 the value was “00:00.000 of 00:02.800. Frame 0.”. The application menu accepted both Option arrows. The keyboard and menu landed on the first and second original cues, then on both recorded starts, including A and F together at frame 20. I checked the clock and the colors against the stopped images. B held the comparison at the right frame. Stepping back returned to the first cue without editing. Disabled these commands for live recording and area editing. Matched the label line height, clarified the tooltip and expanded the guide.
 
 * R4.10. The sheet now names the reference point once and aligns four columns, including negative and positive changes and chords. The corresponding unit test compares the actual widths and field values. Round-editor7 retained Option resizing. Round-sizing5 passed the seven tight widths. I inspected the new help at minimum size and the two-line clock in a light, stopped take.
+
+## Round 5 · Precision and discoverability
+
+[490 checks](Documentation/Reviews/round-5/Checks.txt) · [Contact sheets](Documentation/Reviews/round-5) · [Panel hosts](Documentation/Reviews/round-5/PanelHost.jpg) · [Current example](Documentation/Example)
+
+35/35 tests. Opened all sheets, including 96 window states, 23 key poses and 23 movie samples. In addition to the 490 assertions, a separate system panel run selected the exact test file, confirmed the project output location, exported 87 silent H.264 frames and reopened the result. The new sample on disk is the three-key performance from this round. A second decoder read all 116 frames at 60 fps and compared them to the cue table. The worst mean per-region error was 1.372. D at 0, S at 29 and A at 61 agree with the text.
+
+The original, take and warmed playback drew 168/168, 109/109 and 168/168. One 29.64 ms late callback on original frame 103. Maximum draw gap 33.17 ms on warmed playback. The first idle observation includes the return from full screen and measured 1.626% of one CPU. Subsequent idle observations were 0.063% and 0.083%. Warmed footprint 468.2 to 468.3 MiB. The release checks passed. No crash, application stderr or writer error. The recurring AppIntents, BaseBoard, pasteboard and framework messages were present, including the rejected file. Five CoreMedia entries were redacted during the swap test. Their contents are unknown. All ten opens succeeded.
+
+### Designer review in priority order
+
+1. R5.1. The new small cue letters inherited colors meant for bars. Computed contrast with the background was 4.33 for dark A, 4.31 and 4.49 for light S and F. Give small lettering a separate palette.
+2. R5.2. The file copy is the best reason to come back, yet is a menu item behind a generic Demo label. Show both example choices where the label is now.
+3. R5.3. The word Delivery could suggest sending something. Call the example File Copy on screen.
+4. R5.4. The top of the full-screen window reserves a gap for three invisible traffic lights. Align the instrument mark to the screen edge there.
+5. R5.5. Cancel and success both use a tick. Use a different symbol for the interrupted export.
+6. R5.6. Pausing with B gives an exact cue, yet at small widths the return shortcut is hidden. The clock button and the menu keep the control available. Check the narrow case on a long-to-short comparison.
+7. R5.7. The key traces look a little like audio in isolation. Describe visual motion in their help.
+8. R5.8. The time ruler positions are clear but the stop action on a playing Original or Take can be missed by a listener. Check the button values, including playback.
+9. R5.9. The draft warning that changes clear a take remains on a single line at 730 pt in the screenshot. Check a four-digit coordinate and four-digit dimensions in the same strip.
+10. R5.10. A second key press interrupts the return spring cleanly in the sequence. The cadence of cached screenshots is irregular. Keep those samples separate from the display probe and review both again.
+
+### First use, without the guide
+
+I tried D, then all four keys, then paused on the frame that starts two of them. The colors at the clock reflected the same pair as the picture. The second example made me want to try an actual interface. I had to look through File to find it. I also wondered about the waveforms until I watched their ink follow the turn of the blue stack.
+
+* R5.1. Added a test that resolves the actual SwiftUI colors to sRGB. It failed on exactly the three caption combinations above. Changed only the letters, retaining the trace and ruler colors. The new focused test passed. Verify the inks on the running instrument.

@@ -140,7 +140,7 @@ private struct Readout: View {
                 if !hits.isEmpty {
                     Text("CUE").foregroundStyle(palette.muted)
                     ForEach(hits, id: \.area) { hit in
-                        Text(Keys.names[hit.area]).fontWeight(.bold).foregroundStyle(palette.transient(hit.area))
+                        Text(Keys.names[hit.area]).fontWeight(.bold).foregroundStyle(palette.cueInk(hit.area))
                     }
                 }
             }

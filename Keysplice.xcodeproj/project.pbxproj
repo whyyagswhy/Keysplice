@@ -10,6 +10,7 @@
 		041060B618F320A154DDF781 /* Corners.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 4A1E7189E30B1101B1F806F3 /* Corners.mp4 */; };
 		04EEBF696CA9ADEEDB0682A6 /* Deck.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAFB6574B0F53EA925458E3C /* Deck.swift */; };
 		04FF01B1F4F0403C935B7615 /* Portrait.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 7A66B3629D22449EE1D49F41 /* Portrait.mp4 */; };
+		0BD662BCD6F9EFBB1EA917A6 /* AppearanceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 71E4E133FFE13A0E8B4E28AA /* AppearanceTests.swift */; };
 		169C0404D3FA13E18F2A7941 /* ExportTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A94C3C738CEFA2AC867E3B7 /* ExportTests.swift */; };
 		16E80FD06AE954E5B4946280 /* Take.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B277A97D2D6EAC79CF3CD9E /* Take.swift */; };
 		1D4C1A889A3B789A48BFE217 /* Wide.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 53BD563114E7048458A6C4C1 /* Wide.mp4 */; };
@@ -57,6 +58,7 @@
 		B95E7049CB9AA38FA4018CAD /* Style.swift in Sources */ = {isa = PBXBuildFile; fileRef = 576BE29DFFA4F88C16020754 /* Style.swift */; };
 		C0FF9536DEAAD64550474B0C /* Steps.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = 089F7F56BAA0350D37DB5247 /* Steps.mp4 */; };
 		D44DBCAABB9CC57E7235D471 /* Keysplice.icns in Resources */ = {isa = PBXBuildFile; fileRef = FE753823C4ABFB0D402BD69D /* Keysplice.icns */; };
+		D6048FB755B97EB13B99C60D /* Style.swift in Sources */ = {isa = PBXBuildFile; fileRef = 576BE29DFFA4F88C16020754 /* Style.swift */; };
 		D73BF0908C0AF7B450AC7CC2 /* Commands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 100B3E737E4DFC78C5C9A900 /* Commands.swift */; };
 		DA511F52A9369628755C4512 /* AuditInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1880D45C3EA02C33D3518720 /* AuditInput.swift */; };
 		DAA12B96EE04C980C144B7B9 /* KeyspliceApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D87BF9B9BB9D08C634D791C9 /* KeyspliceApp.swift */; };
@@ -100,6 +102,7 @@
 		576BE29DFFA4F88C16020754 /* Style.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Style.swift; sourceTree = "<group>"; };
 		67E7D60DF9ED074FB3178829 /* AuditHelpers.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuditHelpers.swift; sourceTree = "<group>"; };
 		68684D7A25A869C4841B0FA4 /* AuditPerformance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuditPerformance.swift; sourceTree = "<group>"; };
+		71E4E133FFE13A0E8B4E28AA /* AppearanceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppearanceTests.swift; sourceTree = "<group>"; };
 		7A66B3629D22449EE1D49F41 /* Portrait.mp4 */ = {isa = PBXFileReference; path = Portrait.mp4; sourceTree = "<group>"; };
 		7C5F98B2D827E1F68871C953 /* Still.mp4 */ = {isa = PBXFileReference; path = Still.mp4; sourceTree = "<group>"; };
 		842B8349266D59D9BC192E2D /* Silence.mp4 */ = {isa = PBXFileReference; path = Silence.mp4; sourceTree = "<group>"; };
@@ -235,6 +238,7 @@
 		78A9E16021A5D49F62D176E5 /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				71E4E133FFE13A0E8B4E28AA /* AppearanceTests.swift */,
 				3A94C3C738CEFA2AC867E3B7 /* ExportTests.swift */,
 				AFBA7407F82675731AB32CC9 /* FrameTests.swift */,
 				898FEFA1B800C0C1B0C53E4E /* GeometryTests.swift */,
@@ -452,6 +456,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0BD662BCD6F9EFBB1EA917A6 /* AppearanceTests.swift in Sources */,
 				E55CEBB092DD5E4660D24C66 /* AreaDraft.swift in Sources */,
 				E5B1A1FCE2B471C04BA2D754 /* Decoder.swift in Sources */,
 				9B3616F2A9FD1A9A37DB6B21 /* Export.swift in Sources */,
@@ -463,6 +468,7 @@
 				73E6D217C94451A8BCFAF295 /* MediaTests.swift in Sources */,
 				A16031BC8CB6CF55FC3888FF /* Motion.swift in Sources */,
 				3BF2E623BBD06FF1970459DB /* Painter.swift in Sources */,
+				D6048FB755B97EB13B99C60D /* Style.swift in Sources */,
 				16E80FD06AE954E5B4946280 /* Take.swift in Sources */,
 				8B6AFF9E4747556FFD3D4BA7 /* TimingTests.swift in Sources */,
 			);

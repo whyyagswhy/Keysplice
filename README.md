@@ -8,7 +8,7 @@ Press **D**. Only the blue plates twist. Tap **A** and **F** together, then **D*
 
 For the more practical trick, press **⌘2**, discard the demo take if asked, and press **D** before **S**. The success check appears before the progress bar moves. All three areas came from the same movie. Keysplice found them from the pixels when it opened.
 
-Compare the [original file copy](Keysplice/Resources/Delivery.mp4) with [a 1.95 second take](Documentation/Example/Delivery-Take.mp4). In this take D starts immediately, S at 500 ms and A at 1,050 ms. The [copied timing sheet](Documentation/Example/Timing.txt) and [independent frame check](Documentation/Example/Check.txt) use that exact movie.
+Compare the [original file copy](Keysplice/Resources/Delivery.mp4) with [a 116-frame take](Documentation/Example/Delivery-Take.mp4). In this take D starts immediately, S at 483 ms and A at 1,017 ms. The [copied timing sheet](Documentation/Example/Timing.txt) and [independent frame check](Documentation/Example/Check.txt) use that exact movie.
 
 ## Use your own recording
 

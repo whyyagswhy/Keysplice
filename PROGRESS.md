@@ -175,3 +175,9 @@ Round-compare7 passed. Both menu shortcuts matched, the cue readout showed A and
 
 ## 05:24 · Acceptance 5
 35/35 tests passed in 25.14 s. The editor and size passes succeeded, including the full guide in the smallest window. All internal Markdown links and the physical checks list matched. Starting the fifth complete offline walkthrough. Verify the new timing sheet against a fresh three-key export, review every contact sheet and repeat the macOS panel exercise.
+
+## 05:25 · Fifth walkthrough in progress
+Private main verified through 0ae7110 with Actions still disabled. Checked the small caption colors against the shell. The first version of the cue label used the bar colors, leaving the dark red and the light yellow and green below a 4.5 to 1 target. Prepare a palette regression test and use separate inks for those letters. The fifth run has reached its macOS window checks.
+
+## 05:29 · Round 5 reviewed
+Inspected 96 windows, 46 sequence images, all logs and the four panel hosts. 490 checks passed. The additional native panels confirmed the exact project location for Open and Save. Verified 87 silent frames. The current three-key sample from round 5 contains 116 frames and the new table. Its independent comparison passed. A new palette test failed on three small caption combinations, then passed after the lettering change. Next, make the practical example visible on arrival, check narrow and full-screen surfaces, retest the colors and run another full pass.

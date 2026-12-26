@@ -1,4 +1,4 @@
-Checked 117 frames at 1536 × 576, 60 fps, no audio
+Checked 116 frames at 1536 × 576, 60 fps, no audio
 Worst per-frame mean absolute RGB error on a 0 to 255 scale, sampled every third pixel per axis
 A  1.372
 S  0.719

@@ -22,6 +22,12 @@ struct Finish {
     var edge: Color { Color.white.opacity(dark ? 0.14 : 0.86) }
     var shadow: Color { Color.black.opacity(dark ? 0.58 : 0.2) }
     private static let printInks = [0xB9330F, 0x946000, 0x1163A7, 0x487407].map { Color(hex: $0) }
+    // Tiny letters need more contrast against the casing than a wide bar.
+    private static let lettering = [0xAD2B0D, 0x815200, 0x0C5F9F, 0x3C6806].map { Color(hex: $0) }
+    func cueInk(_ index: Int) -> Color {
+        if dark { return index == 0 ? Color(hex: 0xFF8367) : Self.accents[index] }
+        return Self.lettering[index]
+    }
     func transient(_ index: Int) -> Color { dark ? Self.accents[index] : Self.printInks[index] }
     static let accents = [0xFF603A, 0xFFBF37, 0x6AB7FF, 0xB2DD5D].map { Color(hex: $0) }
 }

@@ -43,6 +43,7 @@ targets:
       - path: Tests
       - path: Keysplice/Core
       - path: Keysplice/Media
+      - path: Keysplice/UI/Style.swift
       - path: Keysplice/Resources/Kinetic.mp4
       - path: Keysplice/Resources/Delivery.mp4
     dependencies:
