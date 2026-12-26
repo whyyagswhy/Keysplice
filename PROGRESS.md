@@ -10,3 +10,9 @@ Web search returned the requested [Skydive repository](https://github.com/Pallav
 
 ## 02:21 · Divergence
 [42 raw ideas and six hypotheses](Research/Ideas.md) recorded before the market scan. Next, search for behavior, tools and substitutes, keeping an auditable log. Known constraint is a single physical display.
+
+## 02:26 · First disproof pass
+Logged six sets of ten distinct web queries, six independent Product Hunt queries and follow-ups on optical measurement, icon recognition and proofing. Exact behavioral hits rule out A, C, D, F and the tempting E. SlimSnap's browser proof actually runs OCR twice, which its main product page alone did not reveal. More than one source per promising idea matters. B survives narrowly. Now checking alternatives about changes across space and time. [Query register](Research/Searches.md).
+
+## 02:30 · Narrowed to two
+Completed [prior-art comparisons](UNIQUENESS.md). Extended the search to 172 web searches plus 11 Product Hunt queries. A passive signal inspector, masked time shift and ordinary video sampler each have precedent. The second finalist turns separate movements in one flattened clip into keys for performing a new interaction rhythm. Next, test actual material sampling and actual motion separation with keyboard input in running prototypes.
