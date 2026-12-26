@@ -105,7 +105,7 @@ The app logged 366 checks. The next launch opened and exported the independent c
 The ruler now identifies what it is measuring and can flip between a take and its source. Wrote a boundary test and a running interaction that freezes a replay, crosses to the short end and restores the initial time. Also separated the cue type from the spring, added a recording-only red indicator, strengthened guide tags, named Copy Timing and improved the drop, scale, no-motion and over-limit messages. Checking the rendered changes.
 
 ## 04:31 · Gesture and native shortcuts
-The comparison study and its boundary and replay checks passed. The new immediate press is visible in the next key crop. The menu-item checks for Command-W, Command-Q with an unsaved take, Command-M and Command-H succeeded. The full-screen shortcut probe identified a system-modified menu item; checking the actual menu with the audit window as receiver. Improved key capture scheduling under load. Prepared the first README and physical verification list.
+The comparison study and its boundary and replay checks passed. The new immediate press is visible in the next key crop. The menu-item checks for Command-W, Command-Q with an unsaved take, Command-M and Command-H succeeded. The full-screen shortcut probe identified a system-modified menu item. Checking the actual menu with the audit window as receiver. Improved key capture scheduling under load. Prepared the first README and physical verification list.
 
 ## 04:31 · Native screen retest
 Using the real View menu confirmed Globe-F entered full screen and Control-Command-F exited. Title and geometry matched both states. The next run repeats the full walkthrough including the new comparison and key-release checks.
@@ -136,3 +136,6 @@ The seven boundary widths, active key event dispatch and actual three native ale
 
 ## 04:55 · Acceptance 3
 Inspected the three real system alerts after the wording fix and confirmed the export by decoding it. Formatted Swift sources and described the local walkthrough and performance measures in QA/README.md. Release audit built without warnings. All 30 automated tests passed in 14.82 s. Starting the third full run on this build, including all seven header widths. The private remote was last checked at 5f7c71c with Actions disabled.
+
+## 05:01 · Round 3 observed and reviewed
+All 433 live assertions passed, plus the second native panel launch, fresh 87-frame export and round trip. Opened all contact sheets. Both original passes lost one frame in a 29.6 ms callback. The take was complete. Logged 10 priorities, first-use observations and two harness concerns in ISSUES.md. Next, reproduce guide clicks and inspect display timing. Three complete rounds are archived. At least two full rounds remain.

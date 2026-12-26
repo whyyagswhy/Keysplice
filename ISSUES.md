@@ -164,3 +164,31 @@ The demo teaches the keys. The first useful thing I want to do with my own file 
 * R2.17. Window capture of a request received during export revealed a stale present tense. The underlying status already read “Movie exported” while the alert still said “Export in progress”. Describe what happened at the time of opening. Retest with a short export and the alert left on screen.
 
 * R2.17 resolved. Repeated all three native interruptions through separate window-level confirmations. The [replacement alert](Documentation/Evidence/22a-busy.png), [file dialog alert](Documentation/Evidence/23a-busy.png) and [export alert](Documentation/Evidence/28a-busy.png) show the reason and the next action. The last now explains the past event even after “Movie exported” appears. The app reopened, decoded and checked the finished file.
+
+## Round 3 · Reading an unfamiliar recording
+
+[433 checks](Documentation/Reviews/round-3/Checks.txt) · [Contact sheets](Documentation/Reviews/round-3) · [Native panel hosts](Documentation/Reviews/round-3/PanelHost.jpg)
+
+30/30 tests. Opened and inspected 86 window captures, 23 key renders, 23 movie samples and the four native panel hosts. The new checks covered keyboard focus, delivery via NSApplication, all three interruptions plus an active draft, rapid file changes and seven header widths. The project-only file selection and export both succeeded in the second launch. ffprobe saw H.264, 1536 × 576, 60 fps and 87 frames with no audio stream. The separate window service moved between Spaces during testing. Waited until its tree was available. A full tree timed out and an older selection went stale. A shallow read confirmed both the exact name and folder before using a fresh Export button.
+
+One late interval on each original pass, 29.62 ms and 29.60 ms. Each drew 167 of 168 frames. The take drew all 109. Idle was 0.744% of one CPU after leaving full screen, then 0.066% and 0.108%. The first warmed pair used 576.2 MiB, the fifth 573.6. The view and tile lifetime checks passed. The footprint after all the captures remains much higher than in a new process. Look at that independently. No crash. The same framework messages as round two, including the known negative-input messages and the one unreadable file URL. No unexpected stderr from Keysplice.
+
+### Designer review in priority order
+
+1. R3.1. [37-portrait](Documentation/Reviews/round-3/Inputs.jpg) puts A on the static blue quadrant above the moving black one. Use the free space at the right of the narrow movie, level with the actual movement.
+2. R3.2. Labels look like little keys. Clicking a label should play that area, even outside its bounds. Check this directly.
+3. R3.3. On Delivery, the progress bar's S is noticeably higher than its neighbors. The bar and the adjacent icons are different heights yet form a row. Keep their labels together, with the protection for stacked areas.
+4. R3.4. Two original playbacks each missed a frame. Log the exact index, then check how elapsed time is sampled against the display callbacks.
+5. R3.5. The ruler uses the number of frames for the colored notes and one fewer for its pointer. That is almost a frame of visual drift at the far end. Use a shared mapping for the playhead, bars and pointer.
+6. R3.6. In Areas the feedback tells me about a corner. It never suggests how to move it precisely from the keyboard. Make the arrow and Option shortcuts visible and keep the minimum width legible.
+7. R3.7. The Open Clip errors look alike, even when the header is naming the previous movie. Identify the failed file by its last component.
+8. R3.8. Empty-state format guidance omits M4V. Give it the same list as drag feedback. “Move apart” suggests motion away from the other object, when the important thing is a gap between the movements.
+9. R3.9. The Original control shows a stop square during playback but keeps its Play help. Reflect the action that a click will take.
+10. R3.10. The guide letters stay unchanged when I point at the corresponding key, even when the associated movie area is too small to spot. Carry hover across the key, area and label.
+
+### First use, without the guide
+
+I could immediately swap the order of the four objects. On the sparse grid, where nothing moves at the start, I reached for one of the little floating letters first. The connection is less clear once the movie is tall and the A floats over the wrong quadrant. The file copy example made the purpose clear. After pressing D I wanted to know whether I could change just S's rectangle by one pixel. I found the corner but needed to guess how to do that without the mouse.
+
+* R3.11. In 28-rendering the new interruption sheet dimmed a host that had already reached “Movie exported”. Move the render capture earlier and assert the visible progress indicator. Keep the sheet test as a separate moment.
+* R3.12. An accessibility read of an expanded Save sheet can exhaust the time budget on nested controls. Use a shallow traversal of the current dialog for the last directory, name and Export verification.
