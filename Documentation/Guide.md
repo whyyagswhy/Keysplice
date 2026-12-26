@@ -1,67 +1,99 @@
 # Playing a recording
 
-[Get Keysplice](../README.md#install) · [Screenshot gallery](Screenshots/README.md) · [Release notes](https://github.com/whyyagswhy/Keysplice/releases/latest)
+[Get Keysplice](../README.md#install) · [Screenshots](Screenshots/README.md) · [Release notes](https://github.com/whyyagswhy/Keysplice/releases/latest)
 
 ## Try it in ten seconds
 
-Press **D**. Only the blue plates twist. Tap **A** and **F** together, then **D** again. Press **Space** to finish while the red light is on, then **Space** to replay. If recording has already ended, Space plays your take.
+In Kinetic, tap **D**. The plates twist while the other three objects sit still. Tap **A** and **F** together to fold the fan and turn the gear. Tap **D** again, even if the plates are still turning. They start over.
 
-Choose **File Copy** in the title bar or press **⌘2**. Discard the demo take if asked, then press **D** before **S**. The success check appears before the progress bar moves. All three areas came from the same movie. Keysplice found them from the pixels when it opened.
+While the red light is on, press **Space** to finish. Once it goes out, Space replays your take.
 
-Compare the [original file copy](../Keysplice/Resources/Delivery.mp4) with [a 116-frame take](Example/Delivery-Take.mp4). In this take D starts immediately, S at 483 ms and A at 1,017 ms. The [copied timing sheet](Example/Timing.txt) and [independent frame check](Example/Check.txt) use that exact movie.
+## Make the checkmark arrive early
 
-| Original at 483 ms | Your take at 483 ms |
+If you want to keep your practice take, export it first. Choose File Copy in the title bar or press ⌘2. Choose Discard Take if you're ready to move on.
+
+The file, the progress bar and the arrow are all in [one movie](../Keysplice/Resources/Delivery.mp4). Normally the arrow turns into a checkmark when the copy finishes. Try pressing D first. The checkmark appears before you've even started the copy.
+
+To play [this 116-frame take](Example/Delivery-Take.mp4), tap D for the checkmark, S half a second later for the bar, then A for the file. The [timing sheet](Example/Timing.txt) gives the exact starts at 0, 483 and 1,017 ms. You can [check those frames in the export](Example/Check.txt).
+
+| Original at 483 ms | Take at 483 ms |
 | --- | --- |
-| ![An arrow and an empty progress bar](Screenshots/BeforeCheck.png) | ![The arrow has already become a check while the bar is still empty](Screenshots/EarlyCheck.png) |
+| ![The arrow points down and the progress bar is empty.](Screenshots/BeforeCheck.png) | ![A green checkmark sits beside the empty progress bar.](Screenshots/EarlyCheck.png) |
 
-The progress bar starts on the same frame in both versions. Only the two other starts moved. Try making the check land just as the bar fills. You can even [reopen the export and play it again](Verification/README.md).
+The bar starts on the same frame in both movies. To try a subtler edit, make the checkmark land just as the bar fills. You can [open the exported MP4 and play it again](Verification/README.md).
 
 ## Use your own recording
 
-Drop **one local MOV, MP4 or M4V** on the window, choose **Open With → Keysplice** in Finder, or use **⌘O**. Pick a steady view, eight seconds or less. A switch, a spinner and a badge with space between them are a good test. A scrolling page, moving pointer crossing several controls or camera pan can turn into one large area.
+Drop a local MOV, MP4 or M4V onto the window, press ⌘O or choose Open With → Keysplice in Finder. Open one clip at a time, up to eight seconds long.
 
-| Action | Control |
+A fixed view with some space between the moving parts works best. If the page scrolls or the pointer sweeps across several buttons, Keysplice may group them together. You can [draw the areas yourself](#adjust-the-areas).
+
+## Keyboard guide
+
+| Action | Key or control |
 | --- | --- |
-| Start any of the four regions | A, S, D, F, or click a movement, its letter or its key |
-| Restart just one region | Strike that key again |
-| End a performance or play it back | Space |
-| Abandon the current live attempt | Esc |
+| Play a movement | A, S, D or F. You can also click the movement, its letter or its key. |
+| Restart a movement | Tap the same key again |
+| Finish a take, stop playback or replay | Space |
+| Cancel a take while recording | Esc |
 | Play the original from the start | O |
-| Compare original and take at the same instant | B, or click the timeline name with ⇄ |
-| Step the visible timeline | ← or →, with Shift for ten frames |
+| Compare the original and your take | B or click the timeline name beside ⇄ |
+| Step one frame, or ten with Shift | ← or → |
 | Jump to the previous or next cue | ⌥← or ⌥→ |
-| Move to a particular frame | Drag the colored ruler |
-| Show or hide guides over the picture | G |
-| Correct the detected areas | ⌘R |
-| Clear, undo or redo | R, ⌘Z, ⇧⌘Z |
-| Copy a timing sheet | ⌘C |
+| Go to a frame | Drag the colored ruler |
+| Show or hide the letters on the clip | G |
+| Edit areas | ⌘R |
+| Reset the take | R |
+| Undo or redo | ⌘Z or ⇧⌘Z |
+| Copy the timing sheet | ⌘C |
 | Export a silent H.264 MP4 | ⌘E |
-| Return to the Kinetic or File Copy demo | ⌘1 or ⌘2 |
-| Close the clip or window | ⇧⌘W or ⌘W |
-| How to play | ⌘/ |
+| Open Kinetic or File Copy | ⌘1 or ⌘2 |
+| Close the clip or the window | ⇧⌘W or ⌘W |
+| Open How to Play | ⌘/ |
 
-**Compare** freezes the current picture and shows the other version at that same time. If it ends earlier, Keysplice shows its last frame. Press B again to return to your exact position. Scrubbing, stepping or jumping to a cue sets a new position.
+## Compare two versions
 
-**For an exact comparison**, press ⌥→ until you land on the start you want, then press B. The frame number beneath the clock starts at zero, just as it does on the timing sheet. Simultaneous hits share one stop. A repeated key gets a fresh stop.
+Press ⌥→ to jump to the next cue, the frame where a movement starts. Press **B** to pause and see the other version at the same time. If that version ends earlier, you'll see its last frame. B takes you back to the exact frame you left unless you drag the ruler, step through frames or jump to another cue.
 
-The trace on each key measures **visual change**. Taller lines mean more of the picture changed. The number is the first cue in milliseconds on the visible timeline. “No cue” means the movement was left out. A region you leave out stays on the very first picture. After a move it holds its final pose. Taps land on whole frames. The take ends automatically a second after the final hold, at ten seconds of input, or on the next strike past 128 taps. The last movement can finish beyond the input limit. A later performance replaces the current take and can be undone.
+Two keys played on the same frame count as one stop. Play the same key on a later frame and you get another stop. The counter under the clock and the timing sheet both start at frame 0.
 
-In **Areas**, drag to draw or move a rectangle. Pull the lower right dot to resize. A, S, D and F select regions. Arrows move them, Option and arrows resize, and Shift changes the step to ten pixels. N adds, Delete removes, Return applies and Esc cancels. The areas cannot overlap. Changing them starts a clean take. Undo restores the earlier layout and timing.
+## Read the keys
 
-![Correcting the motion boxes in Areas](Screenshots/Areas.png)
+The little graph on each key shows how much of the picture changed. Taller lines mean more change. The number tells you when that movement first starts on the timeline you're looking at, in milliseconds.
 
-Use **Copy Timing** to give someone the source coordinates, cue order, exact frame numbers, repeated starts and timing differences. It works well as context for a developer or a coding assistant. Export creates a new silent movie at the displayed working size and rate. Pick a fresh filename. Your source file is never edited.
+"No cue" means you didn't play that part. It stays on its first frame. A part you've played holds its last frame until you start it again.
+
+Keysplice rounds each tap to the nearest frame. It stops recording a second after the last hold or after ten seconds of input, whichever comes first. The last movement can still finish. A take holds up to 128 taps. The next tap starts a new take. If you liked the previous one better, press ⌘Z.
+
+## Adjust the areas
+
+Open Areas with ⌘R. Drag on the picture to draw a box, drag inside it to move it or pull the dot at the bottom right to resize it. Boxes can't overlap.
+
+A, S, D and F select boxes. Use the arrow keys to move the selected box and Option plus an arrow to resize it. Hold Shift for ten pixels at a time. N adds a box and Delete removes one.
+
+Press Return to apply changes or Esc to cancel. Changing the boxes clears your take. Undo brings back both the old boxes and the timing.
+
+![The S box around the spring, with a handle at the bottom right](Screenshots/Areas.png)
+
+## Keep or share a take
+
+Choose Copy Timing to paste the source coordinates and frame numbers into a bug report. The sheet lists every tap in order, including repeats, and shows how early or late it was relative to the original.
+
+Export writes a silent MP4 at the size and frame rate shown in the window. Choose a new filename. Keysplice leaves the original alone. Export before closing the clip because the take and undo history only live in memory.
 
 ## How the Mac plays a recording
 
-AVFoundation decodes the movie. Keysplice compares the pixels over time to find up to four separate areas of motion. AppKit delivers key presses and keeps the picture in step with the window's display. Each strike restarts one area inside the original frame. The SwiftUI controls show which movements are playing and when each one started. A clip dropped from Finder goes through the same analysis as the two demos.
+AVFoundation reads the frames. Keysplice looks for groups of pixels that change over time and assigns up to four areas to the keys. When you press one, AppKit replays that rectangle inside the original picture and keeps time with the display. The SwiftUI controls show which parts are moving and when they started. The demos go through the same process as a clip from Finder.
 
 ## Limits and privacy
 
-A timing decision that usually needs the original design file or another build can be tried by feel. Keysplice works from a flattened movie, including for both examples. Everything runs locally. It has no model download, analytics, account, key, microphone, camera, display monitoring or global key hook. It does not record your screen.
+Keysplice can only play what the recording shows. If a window covers a button, there's no way to recover the hidden pixels. A faint change can slip through, and two objects that cross paths can be hard to separate even by hand. A still picture has nothing to play.
 
-The hardest constraint is spatial separation. Keysplice detects changes in fixed rectangles. It cannot reconstruct hidden layers or separate things moving across each other. Very small or faint changes may disappear. The manual editor can often rescue a poor grouping. A still image cannot provide a movement.
+* The file can be up to 800 MB. Both dimensions must fall between 32 and 5,120 pixels.
+* Keysplice reads the first video track and ignores audio. It works at up to 60 fps and scales large frames to fit both limits, 1,800 pixels on the long side and 1.44 megapixels in total.
+* A clip with a lot of movement can fill the 192 MiB available for compressed image tiles even if the file itself is small. Try a shorter section.
+* Export uses the working size. Keep the original if you'll need the full resolution later.
 
-The app accepts up to 800 MB on disk and dimensions from 32 through 5,120 pixels per axis. It decodes one video track, works at up to 60 fps and fits to at most 1,800 pixels on the long side and 1.44 megapixels. Very dense changes can exhaust the 192 MiB compressed tile budget earlier. Audio is ignored. Export uses the working raster, so keep the source for full-resolution finishing. Takes and undo history are in memory only.
+Everything runs on your Mac. Keysplice doesn't record your screen, use the microphone or camera, or listen for keys in other apps. It collects no analytics and needs no account, API key or model download.
 
 [Back to Keysplice](../README.md)

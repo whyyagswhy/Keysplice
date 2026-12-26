@@ -2,41 +2,47 @@
 
 [Download for macOS](https://github.com/whyyagswhy/Keysplice/releases/tag/v1.0.0) · [Play your first clip](Guide.md) · [Build locally](../README.md#build-from-source)
 
-Keysplice runs on macOS 14 or later. The same disk image contains code for Apple silicon and Intel. The app is ad hoc signed. It has no Developer ID signature or Apple notarization. A Mac can refuse to open that download. In that case, [build from the source](../README.md#build-from-source) with a Swift 6 toolchain. [Apple explains its checks here](https://support.apple.com/en-us/102445).
+The same download works on Apple silicon and Intel Macs running macOS 14 or later.
+
+Keysplice has an ad hoc signature. It doesn't have a Developer ID signature or Apple notarization, so macOS may block the download. You can [build it on your Mac](../README.md#build-from-source) with Swift 6. You can leave your security settings alone. [How Apple checks downloaded apps](https://support.apple.com/en-us/102445)
 
 ## Install the disk image
 
-1. Download `Keysplice-1.0.0-universal.dmg` from this repository’s release page.
-2. Open the disk image and drag the app onto the Applications shortcut. Eject the volume.
-3. Open Keysplice from Applications. Tap **D** to move the blue plates.
+1. Download `Keysplice-1.0.0-universal.dmg` from the release page.
+2. Open it, drag Keysplice onto the Applications shortcut and eject the disk image.
+3. Open Keysplice from Applications. Press D to twist the blue plates.
 
-![The real disk image in Finder, showing Keysplice and the Applications shortcut](Install.webp)
+![Keysplice on the left and the Applications shortcut on the right in Finder](Install.webp)
 
-To compare the downloaded file with the release checksum, save the matching `.dmg.sha256` beside it. From that folder run
+To check the download, save the matching `.dmg.sha256` file next to the disk image. Run this command in that folder.
 
 ```sh
 shasum -a 256 -c Keysplice-1.0.0-universal.dmg.sha256
 ```
 
-An `OK` result means the bytes match the checksum. It cannot tell you who signed the app.
+`OK` means the file matches the published checksum. The checksum doesn't tell you who signed the app.
 
-## What is included
+## What's in 1.0.0
 
-* Two example movies. The app analyzes them in exactly the same way as a movie from Finder.
-* Up to four independent movements per clip, repeatable keys, chords, keyboard navigation, adjustable areas, undo, original and take comparison, a timing sheet and silent H.264 export.
-* A separate [walkthrough](https://github.com/whyyagswhy/Keysplice/releases/download/v1.0.0/Keysplice-Preview.mp4) and [artwork kit](https://github.com/whyyagswhy/Keysplice/releases/download/v1.0.0/Keysplice-Artwork.zip) in the release downloads. The clip shown in the README plays once and has a still alternative for Reduce Motion.
+Start with either demo or open a clip from Finder. Keysplice finds up to four movements in the picture. Play them together or tap a key again to restart just that part. If Keysplice groups two movements together, draw separate boxes in Areas. You can undo a change or press B to see how your take compares with the original.
 
-The app works offline. It opens one movie at a time. Save your work by exporting a movie or copying timing before closing a clip. There is no project file or autosave. [Limits and privacy](Guide.md#limits-and-privacy)
+The app works offline and opens one movie at a time. **Export before you close the clip.** You can save a silent H.264 movie or copy a timing sheet. There's no project file or autosave. [Limits and privacy](Guide.md#limits-and-privacy)
 
-## What was tested
+The [16-second walkthrough](https://github.com/whyyagswhy/Keysplice/releases/download/v1.0.0/Keysplice-Preview.mp4) and [artwork kit](https://github.com/whyyagswhy/Keysplice/releases/download/v1.0.0/Keysplice-Artwork.zip) are separate downloads. The shorter preview in the README plays once. With Reduce Motion on, you'll see a still image.
 
-On an Apple M4 with macOS 27.3, the build with Command Line Tools opened both example movies. The Xcode build passed 36 tests. A separate instrumented build passed 519 UI checks with network access blocked, including importing, changing an area, replaying, undoing edits and checking an exported take. The packaging check verified both slices, compared the extracted bundle byte for byte with the build and verified its local signature. The installer screenshot is from a read-only mount.
+## What I tested
 
-The release comes from the stable branch. The [performance study](https://github.com/whyyagswhy/Keysplice/blob/10wh/results/10WH.md) compares separate proposals. Its reported speedups do not describe this release. [Hardware checks still open](../NEEDS_HUMAN.md)
+Both demos ran on an M4 Mac with macOS 27.3 in both the Xcode and Command Line Tools builds. The Intel version also ran under Rosetta. [Checks that still need another Mac or a person](../NEEDS_HUMAN.md)
+
+All 36 tests passed. With network access blocked, a separate test build passed 519 checks in the app window. Those included opening a movie, moving a box, replaying a take, undoing edits and checking an exported movie.
+
+I mounted the finished disk image read-only to take the Finder screenshot. The packaging script checked both architectures and the local signature. The app inside matched the build byte for byte.
+
+The [performance study](https://github.com/whyyagswhy/Keysplice/blob/10wh/results/10WH.md) measures changes on five separate branches. Version 1.0.0 doesn't include them.
 
 ## Packaging from source
 
-Only the disk image step needs the Python packages below. We used Python 3.15, GNU timeout, Xcode 27.3 and the macOS 27.3 disk tools. Run from a clean checkout in a folder where the build can create `.work`.
+You only need Python for the disk image. I used Python 3.15, GNU timeout, Xcode 27.3 and the disk tools in macOS 27.3. Start in a clean checkout where you can create a `.work` folder.
 
 ```sh
 ./script/build_and_run.sh --universal
@@ -45,4 +51,4 @@ python3 -m venv .work/packaging
 PYTHON="$PWD/.work/packaging/bin/python" ./script/disk-image.sh
 ```
 
-The script creates its own volume under `.work`, checks the Finder layout and uncompressed files for build paths, and mounts the result read-only. It compares the extracted bundle and verifies signatures and the checksum before printing the final path. It never writes to Applications. Building the app with Xcode or the Command Line Tools requires none of these Python packages.
+The script mounts a temporary volume under `.work`. It checks the Finder layout and scans the uncompressed files for local build paths. It then mounts the finished image read-only, compares the extracted app with the build and checks the signatures and checksum. The last line gives you the path to the disk image. Nothing goes into Applications.

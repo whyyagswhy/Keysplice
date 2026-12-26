@@ -18,61 +18,65 @@
   <a href="./Documentation/Screenshots/README.md">
     <picture>
       <source media="(prefers-reduced-motion: reduce)" srcset="./Documentation/Screenshots/Play.png">
-      <img src="./Documentation/Preview.webp" width="100%" alt="Keysplice playing four movements from one movie. The A, S, D and F keys trigger an orange fan, a yellow spring, blue plates and a green gear.">
+      <img src="./Documentation/Preview.webp" width="100%" alt="In Keysplice, A folds the orange fan, S squeezes the spring, D twists the blue plates and F turns the green gear.">
     </picture>
   </a>
 </p>
 
-Drop in a short screen recording. Keysplice finds up to four moving parts and puts each on a key. Tap them in a different order, play two at once or leave one out. Export a silent MP4 or copy the exact frame timings into a bug report.
+In the File Copy demo, you can make the green checkmark appear before the progress bar even starts. All three movements come from [one MP4](Keysplice/Resources/Delivery.mp4).
+
+Drop in a short screen recording. Keysplice maps up to four moving parts to A, S, D and F. Play them in any order. If two things should happen together, hit both keys at once. Export a silent MP4 or paste the frame numbers into a bug report.
 
 ## Try it in ten seconds
 
-Press <kbd>D</kbd> to twist the blue plates. Tap <kbd>A</kbd> and <kbd>F</kbd> together. Press <kbd>Space</kbd> to finish recording, then again to replay. Press <kbd>B</kbd> to compare your take with the original at the same instant.
+Keysplice opens on Kinetic. Tap <kbd>D</kbd> to twist the blue plates. While they're still turning, hit <kbd>A</kbd> and <kbd>F</kbd> together. <kbd>Space</kbd> finishes the take. Press it again to watch.
 
-For a stranger result, open **File Copy** with <kbd>⌘</kbd> <kbd>2</kbd>. Press <kbd>D</kbd> before <kbd>S</kbd>. The success check appears before the progress bar moves.
+Switch to File Copy with <kbd>⌘</kbd><kbd>2</kbd>. If you don't need the practice take, choose Discard Take. Tap <kbd>D</kbd>, wait half a second, then press <kbd>S</kbd>. Once recording stops, press <kbd>B</kbd> to see what the original looked like at that instant.
 
-| Original at 483 ms | Retimed at 483 ms |
+| Original at 483 ms | Take at 483 ms |
 | --- | --- |
-| ![At frame 29 the progress bar is empty and the arrow still points down.](Documentation/Screenshots/BeforeCheck.png) | ![At the same frame the empty bar is already accompanied by a green check.](Documentation/Screenshots/EarlyCheck.png) |
+| ![The progress bar is empty. The arrow still points down.](Documentation/Screenshots/BeforeCheck.png) | ![The bar is still empty, but the arrow has turned into a green checkmark.](Documentation/Screenshots/EarlyCheck.png) |
 
-Both versions use [the same flat recording](Keysplice/Resources/Delivery.mp4). See the [finished take](Documentation/Example/Delivery-Take.mp4), [timing sheet](Documentation/Example/Timing.txt) and [keyboard guide](Documentation/Guide.md).
+[Watch the take](Documentation/Example/Delivery-Take.mp4) · [See the exact timing](Documentation/Example/Timing.txt) · [Keyboard guide](Documentation/Guide.md)
 
 ## Install
 
 **macOS 14 or later · Apple silicon and Intel**
 
-[Download Keysplice 1.0.0 for Mac](https://github.com/whyyagswhy/Keysplice/releases/download/v1.0.0/Keysplice-1.0.0-universal.dmg) or [check the release and checksum](https://github.com/whyyagswhy/Keysplice/releases/tag/v1.0.0). Open the disk image and drag Keysplice to Applications.
+[Download Keysplice 1.0.0 for Mac](https://github.com/whyyagswhy/Keysplice/releases/download/v1.0.0/Keysplice-1.0.0-universal.dmg), open the disk image and drag Keysplice into Applications. The [release page](https://github.com/whyyagswhy/Keysplice/releases/tag/v1.0.0) has the checksum.
 
-The download is **ad hoc signed and not notarized**. macOS may block it. You can [build it locally](#build-from-source) without changing security settings. See [Apple’s guide to opening downloaded apps](https://support.apple.com/en-us/102445).
+The app has an ad hoc signature. Apple hasn't notarized it, so macOS may block the download. You can [build it on your Mac](#build-from-source) without changing any security settings. [How macOS checks downloaded apps](https://support.apple.com/en-us/102445)
 
-## What works best
+## Choosing a clip
 
-Use a steady MOV, MP4 or M4V up to eight seconds long. A button, a spinner and a toast separated by a little space work well. Scrolling or overlapping elements can look like a single movement. Use **Areas** (<kbd>⌘</kbd> <kbd>R</kbd>) to redraw the boxes.
+Try a MOV, MP4 or M4V up to eight seconds long. A spinner next to a button works well. If the whole page scrolls, Keysplice may see one big movement. Open Areas with <kbd>⌘</kbd><kbd>R</kbd> to draw the boxes yourself.
 
-Everything runs on your Mac. Keysplice reads a movie you choose. It never records your screen or changes the original file. Export before closing the clip. Takes and undo history live in memory. Large recordings are scaled for playback and export. [Input and output limits](Documentation/Guide.md#limits-and-privacy)
+Keysplice works offline with a movie you choose. It doesn't record your screen or change the original. It scales down large clips for playback and export. [File limits and privacy](Documentation/Guide.md#limits-and-privacy)
+
+**Export before you close the clip.** Your take and undo history live in memory.
 
 ## Build from source
 
-Use a Mac with Swift 6 and the Apple Command Line Tools or Xcode. The app has no package dependencies. From the repository root, run
+You'll need Swift 6 and either Xcode or Apple's Command Line Tools. There are no package dependencies. Run this in the project folder.
 
 ```sh
 app=$(./script/build-local.sh) && open "$app"
 ```
 
-This creates a locally signed app for your Mac under `.work`. With Xcode, open `Keysplice.xcodeproj` and run the **Keysplice** scheme on **My Mac**. To build both architectures or run the tests, see the [build and testing guide](CONTRIBUTING.md).
+The script builds and opens a locally signed copy in `.work`. If you prefer Xcode, open `Keysplice.xcodeproj`, select the Keysplice scheme and run it on My Mac. The [contributor guide](CONTRIBUTING.md) covers tests and universal builds.
 
 <details>
-<summary>Release verification and remaining hardware checks</summary>
+<summary>What the 1.0.0 tests covered</summary>
 
-The 1.0.0 candidate passed 36 automated tests and 519 checks in a running window. The [release guide](Documentation/Release.md) covers packaging and verification.
+Version 1.0.0 passed 36 automated tests and 519 checks in a running window. The [release guide](Documentation/Release.md) explains how to check the disk image.
 
-Keysplice runs without an account or a system permission prompt. The following checks still need a person or another Mac.
+Keysplice doesn't ask for an account or screen recording permission. I tested version 1.0.0 on an Apple silicon Mac running macOS 27.3. These checks still need a person or different hardware.
 
-* Move a playing window between Retina and non-Retina displays. Only one display was attached.
-* Sleep and wake the Mac during a take. The tests sent the app sleep and wake notifications.
-* Listen with VoiceOver and try system-wide Reduce Motion. The tests checked the accessibility tree, actions, keyboard paths and an app-local motion override.
-* Drag a clip from Finder, scrub with a trackpad and try a protected folder. The tests used another process, a private file pasteboard and an unreadable fixture.
-* Check an older Mac, a physical Intel Mac, another keyboard layout and first launch on a different machine. Release testing used macOS 27.3 on Apple silicon. The app targets macOS 14 and uses ad hoc signing.
+* Move the window between a Retina display and a non-Retina display during playback. I had one display.
+* Put the Mac to sleep halfway through a take, then wake it up. The tests simulated the notifications.
+* Listen to the controls with VoiceOver and turn on Reduce Motion in System Settings. The tests checked labels, actions and keyboard navigation, and simulated Reduce Motion inside the app.
+* Drag a clip from Finder, scrub with a trackpad and open a file in a protected folder. The tests used a separate process, a private pasteboard and a deliberately unreadable file.
+* Try a different keyboard layout and open the download on another Mac. The app targets macOS 14 and uses ad hoc signing. The Intel build ran under Rosetta, but I haven't tried a physical Intel Mac or an older Mac.
 
 </details>
 
@@ -80,9 +84,9 @@ Keysplice runs without an account or a system permission prompt. The following c
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./Design/Brand/Four-Keys-Dark.webp">
-  <img src="./Design/Brand/Four-Keys-Light.webp" width="100%" alt="Four keycaps with the fan, spring, plates and gear suspended above them. Release illustration.">
+  <img src="./Design/Brand/Four-Keys-Light.webp" width="100%" alt="A fan, a spring, a stack of plates and a gear hover over four keycaps.">
 </picture>
 
-The two demos are ordinary movies. AVFoundation decodes the frames, Keysplice measures where the pixels change, and AppKit keeps playback in step with the display. The same process runs on your own clips.
+The demos go through the same steps as your clips. AVFoundation reads the frames. Keysplice looks for pixels that change together and draws a box around each movement. When you tap a key, AppKit plays just that part of the picture in time with your display.
 
 [Design](DESIGN.md) · [Screenshots](Documentation/Screenshots/README.md) · [Logos and artwork](Design/Brand/README.md) · [Report a problem](https://github.com/whyyagswhy/Keysplice/issues/new/choose)

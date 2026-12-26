@@ -252,3 +252,11 @@ The custom link card is in the [artwork collection](Design/Brand/README.md) and 
 A fresh anonymous clone built with the standalone Apple Command Line Tools, launched and played both examples. All 233 entries from the tagged GitHub source ZIP matched the tested checkout and the scripts retained executable permissions. The four public release downloads matched byte for byte. The downloaded image verified, mounted read-only and produced the same app. The extracted copy opened Kinetic, switched to File Copy and returned to Kinetic. This command-line download and local launch did not test Gatekeeper on another Mac.
 
 GitHub Actions remained disabled with zero runs. The five performance proposals are still separate, open and mergeable. The distribution and hardware limits are in the [release guide](Documentation/Release.md) and [README](README.md).
+
+## 08:13 · Editorial pass, 26 December 2026
+
+The README, the app and the test notes all describe the same two movies, sometimes with different names. I started with the controls and the exported timing sheet so the instructions match what happens on screen. The original searches, prompts, screenshots and test transcripts will stay intact. Next up are the guide, the release instructions and the text you see in Keysplice.
+
+## 08:16 · First run and installation
+
+The README now starts with the green checkmark in File Copy. The guide walks through the same 116-frame take as the timing sheet. It explains what happens when a take ends, when you repeat a key and when you edit a box. I checked the release and contributor instructions against the scripts. The issue form parsed, all 18 Markdown files passed the link check and the hardware checklist matches the README. Next I'll check the words in the app itself.
