@@ -1,0 +1,40 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source script/env.sh
+mode="${1:-run}"
+config=Release
+options=()
+case "$mode" in
+  --test-ui) options+=("SWIFT_ACTIVE_COMPILATION_CONDITIONS=KEYSPLICE_AUDIT"); output=Audit ;;
+  --build|--verify|run) output=Build ;;
+  --debug) output=Debug;config=Debug ;;
+  *) echo "Usage: $0 [--build|--verify|--test-ui|--debug]" >&2; exit 2 ;;
+esac
+derived="$PWD/.work/$output"
+app="$derived/Build/Products/$config/Keysplice.app"
+# On systems without coreutils, the developer's normal build can use xcodebuild directly.
+limit() {
+  if command -v timeout >/dev/null; then timeout 300s "$@"; else "$@"; fi
+}
+limit xcodebuild -project Keysplice.xcodeproj -scheme Keysplice -configuration "$config" \
+  -destination "platform=macOS,arch=$(uname -m)" -derivedDataPath "$derived" -jobs 2 \
+  -disableAutomaticPackageResolution -skipPackageUpdates \
+  COMPILER_INDEX_STORE_ENABLE=NO ${options[@]+"${options[@]}"} build
+if [[ "$mode" == --build ]]; then
+  echo "$app"
+elif [[ "$mode" == --debug ]]; then
+  exec xcrun lldb -- "$app/Contents/MacOS/Keysplice"
+elif [[ "$mode" == --test-ui ]]; then
+  shift
+  exec bash QA/launch.sh "$app" "$@"
+else
+  limit /usr/bin/open -n "$app"
+  if [[ "$mode" == --verify ]]; then
+    for i in {1..50}; do
+      if ps -A -o comm= | grep -Fxq "$app/Contents/MacOS/Keysplice"; then exit 0; fi
+      sleep .1
+    done
+    exit 1
+  fi
+fi

@@ -1,0 +1,55 @@
+import SwiftUI
+
+extension Color {
+    init(hex: Int, opacity: Double = 1) {
+        self.init(.sRGB, red: Double((hex >> 16) & 255) / 255, green: Double((hex >> 8) & 255) / 255,
+                  blue: Double(hex & 255) / 255, opacity: opacity)
+    }
+}
+
+struct Finish {
+    let dark: Bool
+    init(_ scheme: ColorScheme) { dark = scheme == .dark }
+    var shell: Color { Color(hex: dark ? 0x303134 : 0xE9E7DF) }
+    var ink: Color { Color(hex: dark ? 0xF4F3EB : 0x212322) }
+    var muted: Color { Color(hex: dark ? 0xB3B4B4 : 0x5C5C56) }
+    var key: Color { Color(hex: dark ? 0x46474A : 0xF7F6EF) }
+    var side: Color { Color(hex: dark ? 0x1E1E20 : 0xAAA79D) }
+    var slot: Color { Color(hex: dark ? 0x101112 : 0x41423F) }
+    var screen: Color { Color(hex: 0x181A1C) }
+    var edge: Color { Color.white.opacity(dark ? 0.14 : 0.86) }
+    var shadow: Color { Color.black.opacity(dark ? 0.58 : 0.2) }
+    static let accents = [0xFF603A, 0xFFBF37, 0x6AB7FF, 0xB2DD5D].map { Color(hex: $0) }
+}
+
+struct Mark: View {
+    var body: some View {
+        HStack(spacing: 2) {
+            ForEach(0..<3) { i in
+                RoundedRectangle(cornerRadius: 1.5).frame(width: 5.5, height: 18)
+                    .offset(y: CGFloat(1-i) * 2.5)
+            }
+        }
+        .rotationEffect(.degrees(16))
+        .frame(width: 27, height: 25)
+        .accessibilityHidden(true)
+    }
+}
+
+struct SmallControl: ButtonStyle {
+    @Environment(\.isEnabled) private var enabled
+    @Environment(\.colorScheme) private var scheme
+    var prominent = false
+    func makeBody(configuration: Configuration) -> some View {
+        let finish = Finish(scheme)
+        configuration.label
+            .font(.system(size: 14, weight: .semibold))
+            .foregroundStyle(prominent ? finish.shell : finish.ink)
+            .padding(.horizontal, prominent ? 15 : 10)
+            .frame(minHeight: 33)
+            .background(prominent ? finish.ink : .clear, in: Capsule())
+            .background(finish.ink.opacity(configuration.isPressed ? 0.15 : 0), in: Capsule())
+            .opacity(!enabled ? 0.43 : configuration.isPressed ? 0.72 : 1)
+            .contentShape(Rectangle())
+    }
+}

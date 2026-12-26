@@ -31,3 +31,9 @@ Rendered and visually inspected [Sequence](Design/Studies/Sequence.png), [Consol
 
 ## 02:54 · Physical study and decoder
 Implemented an offline [mesh renderer](Design/Kinetic/Sculptures.cpp) and generated a 1728 × 576, 60 fps, 168-frame [movie](Keysplice/Resources/Kinetic.mp4). Inspected pose and frame sheets, corrected the breathing room and spring scale. Replaced per-frame compression with shared 64-pixel tiles. The command-line probe read the movie in 0.658 s (87.29 MiB compressed payload), found four separate regions with first frames 9, 37, 68, 97 and expanded all 168 frames. The independent prototype clip gave three regions at 11, 37, 62. Next, connect inputs and layered playback in the real app.
+
+## 03:00 · Signature moment first
+The real Xcode target launched from .work/Audit/Build/Products/Release/Keysplice.app. The audit build dispatches window-local NSEvents and caches only its own rendered window. Observed the blue plates in isolation then a fan/gear chord, yellow spring and blue retrigger, followed by replay, undo, redo and a window-only light appearance. Opened all seven captures. Logged launch, title and alignment problems. Next, check fixes and expand the interaction into an editing and sharing loop.
+
+## 03:03 · First verified instrument
+A second run in its own folder passed with D, A+F, S+D and two undo states. New destinations avoid a blocked open on a pre-existing test log. Reviewed titlebar, labels and corrected spacing. Release build succeeds with no warning lines locally. No credentialed services. Next, import, area correction, timing copy, export, and app commands.

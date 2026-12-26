@@ -1,0 +1,428 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		04EEBF696CA9ADEEDB0682A6 /* Deck.swift in Sources */ = {isa = PBXBuildFile; fileRef = FAFB6574B0F53EA925458E3C /* Deck.swift */; };
+		2D28264C3121B5F6735C791E /* Take.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B277A97D2D6EAC79CF3CD9E /* Take.swift */; };
+		745E0BEFC4D309E800D781AC /* Keys.swift in Sources */ = {isa = PBXBuildFile; fileRef = B5B747945573ADC40FAB5859 /* Keys.swift */; };
+		7C8843BCF017D74CF9915D90 /* Stage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41F9480441AEEDAF27F733CD /* Stage.swift */; };
+		7F4B9DEB2A46A69A5BB23BDA /* Console.swift in Sources */ = {isa = PBXBuildFile; fileRef = 11FA0FA9257C44C096EBA3C9 /* Console.swift */; };
+		B0230F61C6F2D5CA08151C3F /* Motion.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F26232A5437C7CBD3F749C7 /* Motion.swift */; };
+		B1D8A4D17232FECDD2982819 /* Painter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56A1201A5F63814220804E60 /* Painter.swift */; };
+		B4847399B81DEBA1229E8847 /* Frames.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F8C9F354F22003A84EB2398 /* Frames.swift */; };
+		B95E7049CB9AA38FA4018CAD /* Style.swift in Sources */ = {isa = PBXBuildFile; fileRef = 576BE29DFFA4F88C16020754 /* Style.swift */; };
+		CDDF4B9B379A4CBDD97C87D3 /* Audit.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5D0615D24CBB58E722979D7 /* Audit.swift */; };
+		DAA12B96EE04C980C144B7B9 /* KeyspliceApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = D87BF9B9BB9D08C634D791C9 /* KeyspliceApp.swift */; };
+		E1DC0BEA46C96F50D00274E0 /* AppIntents.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2F0B1FCD4BB4A5E554655C0 /* AppIntents.framework */; };
+		F7A4EF47BE6710540B7A902A /* Kinetic.mp4 in Resources */ = {isa = PBXBuildFile; fileRef = EDA97BB131E12D5673155111 /* Kinetic.mp4 */; };
+		F7FD1E10E3812CCC25A19E8D /* Geometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AAEA991017D7D4637934D15 /* Geometry.swift */; };
+		F9C77EBAEC0FA2C3A754744E /* Decoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 374B68FC02ED47733ADAE263 /* Decoder.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		11FA0FA9257C44C096EBA3C9 /* Console.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Console.swift; sourceTree = "<group>"; };
+		1AAEA991017D7D4637934D15 /* Geometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Geometry.swift; sourceTree = "<group>"; };
+		374B68FC02ED47733ADAE263 /* Decoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Decoder.swift; sourceTree = "<group>"; };
+		41F9480441AEEDAF27F733CD /* Stage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Stage.swift; sourceTree = "<group>"; };
+		4B277A97D2D6EAC79CF3CD9E /* Take.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Take.swift; sourceTree = "<group>"; };
+		4F26232A5437C7CBD3F749C7 /* Motion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Motion.swift; sourceTree = "<group>"; };
+		4F8C9F354F22003A84EB2398 /* Frames.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Frames.swift; sourceTree = "<group>"; };
+		56A1201A5F63814220804E60 /* Painter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Painter.swift; sourceTree = "<group>"; };
+		576BE29DFFA4F88C16020754 /* Style.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Style.swift; sourceTree = "<group>"; };
+		A2F0B1FCD4BB4A5E554655C0 /* AppIntents.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppIntents.framework; path = System/Library/Frameworks/AppIntents.framework; sourceTree = SDKROOT; };
+		B5B747945573ADC40FAB5859 /* Keys.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Keys.swift; sourceTree = "<group>"; };
+		D87BF9B9BB9D08C634D791C9 /* KeyspliceApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyspliceApp.swift; sourceTree = "<group>"; };
+		EDA97BB131E12D5673155111 /* Kinetic.mp4 */ = {isa = PBXFileReference; path = Kinetic.mp4; sourceTree = "<group>"; };
+		F5D0615D24CBB58E722979D7 /* Audit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Audit.swift; sourceTree = "<group>"; };
+		FAFB6574B0F53EA925458E3C /* Deck.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Deck.swift; sourceTree = "<group>"; };
+		FF449E74B08B32410C5BA12A /* Keysplice.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Keysplice.app; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		3C43A6C228F6B36E183B82D8 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E1DC0BEA46C96F50D00274E0 /* AppIntents.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0104619EB22E3DC7E28B6BC1 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				F5D0615D24CBB58E722979D7 /* Audit.swift */,
+				FAFB6574B0F53EA925458E3C /* Deck.swift */,
+				D87BF9B9BB9D08C634D791C9 /* KeyspliceApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		03A697B27BBC34675D961DAF /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				A2F0B1FCD4BB4A5E554655C0 /* AppIntents.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		1268D621D672EB5794AC5FAA /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				EDA97BB131E12D5673155111 /* Kinetic.mp4 */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		45826567B2B75FAF24CAB0E8 /* Core */ = {
+			isa = PBXGroup;
+			children = (
+				1AAEA991017D7D4637934D15 /* Geometry.swift */,
+				4F26232A5437C7CBD3F749C7 /* Motion.swift */,
+				4B277A97D2D6EAC79CF3CD9E /* Take.swift */,
+			);
+			path = Core;
+			sourceTree = "<group>";
+		};
+		5D8948FB54EA99B87B03B88A /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				FF449E74B08B32410C5BA12A /* Keysplice.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		8F0F0242F0D094353782A55A /* Media */ = {
+			isa = PBXGroup;
+			children = (
+				374B68FC02ED47733ADAE263 /* Decoder.swift */,
+				4F8C9F354F22003A84EB2398 /* Frames.swift */,
+				56A1201A5F63814220804E60 /* Painter.swift */,
+			);
+			path = Media;
+			sourceTree = "<group>";
+		};
+		96E83618729BCA62A98522C5 /* UI */ = {
+			isa = PBXGroup;
+			children = (
+				11FA0FA9257C44C096EBA3C9 /* Console.swift */,
+				B5B747945573ADC40FAB5859 /* Keys.swift */,
+				41F9480441AEEDAF27F733CD /* Stage.swift */,
+				576BE29DFFA4F88C16020754 /* Style.swift */,
+			);
+			path = UI;
+			sourceTree = "<group>";
+		};
+		CF8FF984CA0DF4305275B38E = {
+			isa = PBXGroup;
+			children = (
+				EB156F8DCCAE604F98187B6F /* Keysplice */,
+				03A697B27BBC34675D961DAF /* Frameworks */,
+				5D8948FB54EA99B87B03B88A /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		EB156F8DCCAE604F98187B6F /* Keysplice */ = {
+			isa = PBXGroup;
+			children = (
+				0104619EB22E3DC7E28B6BC1 /* App */,
+				45826567B2B75FAF24CAB0E8 /* Core */,
+				8F0F0242F0D094353782A55A /* Media */,
+				1268D621D672EB5794AC5FAA /* Resources */,
+				96E83618729BCA62A98522C5 /* UI */,
+			);
+			path = Keysplice;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		672285D5C72DDB82CFB82A9E /* Keysplice */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C652FA58CCFE40932DCB8186 /* Build configuration list for PBXNativeTarget "Keysplice" */;
+			buildPhases = (
+				24452AC2E7DBF902EFBBAD4A /* Sources */,
+				D189649BF449AB3A5132D07C /* Resources */,
+				3C43A6C228F6B36E183B82D8 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Keysplice;
+			packageProductDependencies = (
+			);
+			productName = Keysplice;
+			productReference = FF449E74B08B32410C5BA12A /* Keysplice.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		B11C815B020FD0DA9B583E8C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					672285D5C72DDB82CFB82A9E = {
+						DevelopmentTeam = "";
+						ProvisioningStyle = Manual;
+					};
+				};
+			};
+			buildConfigurationList = 28A21EF097244D19C910C6C7 /* Build configuration list for PBXProject "Keysplice" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = CF8FF984CA0DF4305275B38E;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5D8948FB54EA99B87B03B88A /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				672285D5C72DDB82CFB82A9E /* Keysplice */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		D189649BF449AB3A5132D07C /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F7A4EF47BE6710540B7A902A /* Kinetic.mp4 in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		24452AC2E7DBF902EFBBAD4A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CDDF4B9B379A4CBDD97C87D3 /* Audit.swift in Sources */,
+				7F4B9DEB2A46A69A5BB23BDA /* Console.swift in Sources */,
+				04EEBF696CA9ADEEDB0682A6 /* Deck.swift in Sources */,
+				F9C77EBAEC0FA2C3A754744E /* Decoder.swift in Sources */,
+				B4847399B81DEBA1229E8847 /* Frames.swift in Sources */,
+				F7FD1E10E3812CCC25A19E8D /* Geometry.swift in Sources */,
+				745E0BEFC4D309E800D781AC /* Keys.swift in Sources */,
+				DAA12B96EE04C980C144B7B9 /* KeyspliceApp.swift in Sources */,
+				B0230F61C6F2D5CA08151C3F /* Motion.swift in Sources */,
+				B1D8A4D17232FECDD2982819 /* Painter.swift in Sources */,
+				7C8843BCF017D74CF9915D90 /* Stage.swift in Sources */,
+				B95E7049CB9AA38FA4018CAD /* Style.swift in Sources */,
+				2D28264C3121B5F6735C791E /* Take.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		5F21BF03650002FD3FC1A795 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_TREAT_WARNINGS_AS_ERRORS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		63F3341B5DEF2069D97B8067 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Keysplice;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.video";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Keysplice • 2026";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = studio.keysplice.mac;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		DC01EC88EE486F4693F7821D /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				COMBINE_HIDPI_IMAGES = YES;
+				ENABLE_HARDENED_RUNTIME = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Keysplice;
+				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.video";
+				INFOPLIST_KEY_NSHumanReadableCopyright = "Keysplice • 2026";
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				PRODUCT_BUNDLE_IDENTIFIER = studio.keysplice.mac;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		E2D0F44CD698AF1BAAE04F1C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = "";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_TREAT_WARNINGS_AS_ERRORS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_TREAT_WARNINGS_AS_ERRORS = YES;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		28A21EF097244D19C910C6C7 /* Build configuration list for PBXProject "Keysplice" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				5F21BF03650002FD3FC1A795 /* Debug */,
+				E2D0F44CD698AF1BAAE04F1C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C652FA58CCFE40932DCB8186 /* Build configuration list for PBXNativeTarget "Keysplice" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				63F3341B5DEF2069D97B8067 /* Debug */,
+				DC01EC88EE486F4693F7821D /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = B11C815B020FD0DA9B583E8C /* Project object */;
+}

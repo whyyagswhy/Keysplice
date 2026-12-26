@@ -13,3 +13,12 @@
 * T03. The trial launcher first printed new-SDK deprecation warnings. Specified the intended compatible target and handled thrown tasks. Both prototypes compile with warnings as errors. The chart only measures the cached view pixels. That uncertainty helped disqualify B.
 * M01. The full-scale matte surfaces exceeded the 192 MiB payload guard under whole-frame LZ4. Split frames into lossless tiles, sharing identical ones across time. The same movie now fits in 87.29 MiB of unique payload. Retain the guard for footage with little spatial coherence. This is a payload measurement, not a process footprint.
 * M02. Visual inspection of the first mesh render showed the fan and gear near their boundaries and the spring undersized. Reduced orthographic magnification, lengthened the spring and reviewed six frames of the encoded movie. The composition has wider gutters and each component separates automatically.
+
+## First instrument window
+
+* S01. LaunchServices rejected the app with status -10810 twice when opening with two long output-redirection paths. Its ad hoc signature verified. Normal open with only our audit argument immediately launched and made seven captures. Subsequent tracing narrowed the problem to pre-existing files in Documents. In-process file opening also blocked on an existing audit log. Keep fresh per-run destinations with no pre-created files. With those paths the normal redirected launch worked and produced all seven images, an empty stderr log and PASS. No permission or machine setting changes. Audit code is excluded from normal builds.
+* S02. A guide landed 8 points below its neighbors and the demo text tag was missing. Use one baseline per aligned row and compare resource folder paths rather than URL metadata.
+* S03. First Xcode logs warned about a destination with two architectures and an unused App Intents metadata pass. Specify the build host architecture and remove that unused generation step.
+* S04. The standard traffic lights were far above the product title on the first run. Test a unified native titlebar.
+* S02/S04 retest. A native unified toolbar moves the actual traffic lights into the header. The light and dark captures show the demo tag and an aligned row of key letters.
+* S03 retest. Selecting the host architecture eliminated the duplicate-destination warning. Guessed opt-out build settings did not stop Xcode's extractor and were removed. Explicitly linking Apple's AppIntents framework let the extractor run cleanly with no shortcuts registered. Release build succeeded with zero warnings.
