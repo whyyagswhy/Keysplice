@@ -1,0 +1,164 @@
+import Compression
+import CoreGraphics
+import Foundation
+
+enum ClipError: LocalizedError {
+    case unsupported, tooLong, unusableSize, tooLarge, tooShort, unreadable, noVideo, timeout
+    case writing, missingExample, noMotion, cannotRead
+
+    var errorDescription: String? {
+        switch self {
+        case .unsupported: "Choose a local MOV, MP4 or M4V file."
+        case .tooLong: "Trim this recording to 8 seconds or less."
+        case .unusableSize: "Choose a video between 32 and 5,120 pixels on each side."
+        case .tooLarge: "This clip needs too much memory. Try a shorter or smaller selection."
+        case .tooShort: "Choose a video with at least two distinct frame times."
+        case .unreadable: "This video couldn’t be decoded. Try exporting a new H.264 copy."
+        case .noVideo: "This file has no video track."
+        case .timeout: "Reading took too long. Try a shorter clip saved on this Mac."
+        case .writing: "Couldn’t write the movie. Check the destination and available space."
+        case .missingExample: "The example movie is missing. Open another clip."
+        case .noMotion: "No separate movement found. Try a clip with a steady background."
+        case .cannotRead: "The file can’t be read. Open a local copy you can access."
+        }
+    }
+}
+
+/// Each picture shares unchanged tiles with its predecessor. A seek never has
+/// to walk a chain of deltas. The same immutable tile can appear in many frames.
+struct Picture: Sendable {
+    static let side = 64
+    let tiles: [Tile]
+    let byteCount: Int
+
+    final class Tile: Sendable {
+        let bytes: Data
+        init(raw: UnsafeRawPointer, length: Int, scratch: UnsafeMutableRawPointer) {
+            let source = raw.assumingMemoryBound(to: UInt8.self)
+            var data = Data(count: length)
+            let written = data.withUnsafeMutableBytes { ptr in
+                compression_encode_buffer(ptr.baseAddress!.assumingMemoryBound(to: UInt8.self),
+                                          length, source, length, scratch, COMPRESSION_LZ4)
+            }
+            if written == 0 || written == length {
+                bytes = Data(bytes: source, count: length)
+            } else {
+                bytes = data.withUnsafeBytes { Data(bytes: $0.baseAddress!, count: written) }
+            }
+        }
+
+        func unpack(to dest: UnsafeMutableRawPointer, count: Int) -> Bool {
+            bytes.withUnsafeBytes { src in
+                if bytes.count == count {
+                    memcpy(dest, src.baseAddress!, count)
+                    return true
+                }
+                return compression_decode_buffer(dest.assumingMemoryBound(to: UInt8.self), count,
+                    src.baseAddress!.assumingMemoryBound(to: UInt8.self), bytes.count, nil, COMPRESSION_LZ4) == count
+            }
+        }
+    }
+
+    static func enumerate(_ size: PixelSize, visit: (Int, Int, Int) -> Void) {
+        for y in stride(from: 0, to: size.height, by: side) {
+            let rows = min(side, size.height - y)
+            for x in stride(from: 0, to: size.width, by: side) {
+                visit((y * size.width + x) * 4, min(side, size.width - x) * 4, rows)
+            }
+        }
+    }
+
+    func makeImage(_ size: PixelSize) -> CGImage? {
+        let length = size.pixels * 4
+        var buffer = Data(count: length)
+        var valid = true
+        buffer.withUnsafeMutableBytes { target in
+            let temp = UnsafeMutableRawPointer.allocate(byteCount: Self.side * Self.side * 4, alignment: 64)
+            defer { temp.deallocate() }
+            var index = 0
+            Self.enumerate(size) { offset, width, rows in
+                guard valid, index < tiles.count, tiles[index].unpack(to: temp, count: width * rows) else {
+                    valid = false
+                    return
+                }
+                index += 1
+                let dst = target.baseAddress!.advanced(by: offset)
+                for row in 0..<rows {
+                    memcpy(dst.advanced(by: row * size.width * 4), temp.advanced(by: row * width), width)
+                }
+            }
+        }
+        guard valid, let provider = CGDataProvider(data: buffer as CFData) else { return nil }
+        return CGImage(width: size.width, height: size.height, bitsPerComponent: 8, bitsPerPixel: 32,
+                       bytesPerRow: size.width * 4, space: FrameFormat.colorSpace, bitmapInfo: FrameFormat.info,
+                       provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
+    }
+}
+
+final class TileEncoder {
+    private let size: PixelSize
+    private let previous: UnsafeMutableRawPointer
+    private let temp = UnsafeMutableRawPointer.allocate(byteCount: Picture.side * Picture.side * 4, alignment: 64)
+    private var latest: [Picture.Tile] = []
+
+    init(_ size: PixelSize) {
+        self.size = size
+        previous = .allocate(byteCount: size.pixels * 4, alignment: 64)
+    }
+
+    deinit {
+        temp.deallocate()
+        previous.deallocate()
+    }
+
+    func store(_ bytes: UnsafeRawPointer, scratch: UnsafeMutableRawPointer) -> Picture {
+        var total = 0
+        var tiles = [Picture.Tile]()
+        tiles.reserveCapacity(latest.count)
+        Picture.enumerate(size) { offset, width, rows in
+            let cur = bytes.advanced(by: offset)
+            let ref = previous.advanced(by: offset)
+            if !latest.isEmpty && identical(cur, ref, width: width, rows: rows) {
+                tiles.append(latest[tiles.count])
+                return
+            }
+            for row in 0..<rows {
+                let delta = row * size.width * 4
+                memcpy(temp.advanced(by: row * width), cur.advanced(by: delta), width)
+                memcpy(ref.advanced(by: delta), cur.advanced(by: delta), width)
+            }
+            let tile = Picture.Tile(raw: temp, length: width * rows, scratch: scratch)
+            tiles.append(tile)
+            total += tile.bytes.count
+        }
+        latest = tiles
+        return Picture(tiles: tiles, byteCount: total)
+    }
+
+    private func identical(_ a: UnsafeRawPointer, _ b: UnsafeRawPointer, width: Int, rows: Int) -> Bool {
+        for row in 0..<rows {
+            let delta = row * size.width * 4
+            if memcmp(a.advanced(by: delta), b.advanced(by: delta), width) != 0 { return false }
+        }
+        return true
+    }
+}
+
+enum FrameFormat {
+    static let info = CGBitmapInfo(rawValue: CGBitmapInfo.byteOrder32Little.rawValue |
+                                  CGImageAlphaInfo.premultipliedFirst.rawValue)
+    static let colorSpace = CGColorSpace(name: CGColorSpace.sRGB)!
+}
+
+struct Clip: Sendable {
+    let url: URL
+    let size: PixelSize
+    let original: PixelSize
+    let rate: Int
+    let frames: [Picture]
+    let field: MotionField
+    let suggestions: [Movement]
+
+    var seconds: Double { Double(frames.count) / Double(rate) }
+    var name: String { url.deletingPathExtension().lastPathComponent }
+}

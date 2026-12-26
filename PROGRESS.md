@@ -28,3 +28,6 @@ The user requested a private GitHub repository and local-only CI. Verified perso
 
 ## 02:48 · Phase 2 studies compared
 Rendered and visually inspected [Sequence](Design/Studies/Sequence.png), [Console](Design/Studies/Console.png), [Folio](Design/Studies/Folio.png). Chose Console for the physical mapping and clear invitation to play. Next, make a flattened kinetic example and prove the full key-to-picture path before adding secondary actions.
+
+## 02:54 · Physical study and decoder
+Implemented an offline [mesh renderer](Design/Kinetic/Sculptures.cpp) and generated a 1728 × 576, 60 fps, 168-frame [movie](Keysplice/Resources/Kinetic.mp4). Inspected pose and frame sheets, corrected the breathing room and spring scale. Replaced per-frame compression with shared 64-pixel tiles. The command-line probe read the movie in 0.658 s (87.29 MiB compressed payload), found four separate regions with first frames 9, 37, 68, 97 and expanded all 168 frames. The independent prototype clip gave three regions at 11, 37, 62. Next, connect inputs and layered playback in the real app.
