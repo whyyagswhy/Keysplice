@@ -71,6 +71,62 @@ final class FrameTests: XCTestCase {
         XCTAssertNotEqual(source.dataProvider?.data as Data?, other.dataProvider?.data as Data?)
     }
 
+    func testSourceRetainsOldImagesAndRollsBackInvalidPartialFrames() throws {
+        let size = PixelSize(width: 139, height: 197)
+        let encoder = TileEncoder(size)
+        let scratch = UnsafeMutableRawPointer.allocate(
+            byteCount: max(1, compression_encode_scratch_buffer_size(COMPRESSION_LZ4)), alignment: 64)
+        defer { scratch.deallocate() }
+        var pixels = Data(repeating: 255, count: size.pixels * 4)
+        var expected = [Data]()
+        func picture() -> Picture {
+            expected.append(pixels)
+            return pixels.withUnsafeBytes { encoder.store($0.baseAddress!, scratch: scratch) }
+        }
+        var frames = [picture()]
+        pixels[pixels.count - 4] = 0
+        frames.append(picture())
+        for y in 63...64 {
+            for x in 63...64 { pixels[(y * size.width + x) * 4 + 2] = 0 }
+        }
+        frames.append(picture())
+        frames.append(picture())
+        pixels = Data(repeating: 0, count: pixels.count)
+        frames.append(picture())
+
+        // A real first-tile change followed by a malformed last tile must publish neither change.
+        var broken = frames[2].tiles
+        broken[0] = frames[4].tiles[0]
+        broken[broken.count - 1] = pixels.withUnsafeBytes {
+            Picture.Tile(raw: $0.baseAddress!, length: 1, scratch: scratch)
+        }
+        frames.append(Picture(tiles: broken, byteCount: 0))
+        for tile in [frames[0].tiles[0], frames[4].tiles[0]] {
+            frames.append(Picture(tiles: frames[2].tiles + [tile], byteCount: 0))
+        }
+        let clip = Clip(
+            url: URL(fileURLWithPath: #filePath), size: size, original: size, rate: 60, frames: frames,
+            field: MotionField(size: size), suggestions: [])
+        let painter = Painter(clip)
+        let cached = try XCTUnwrap(painter.source(at: 2))
+        XCTAssertNil(frames[5].makeImage(size))
+        XCTAssertNil(painter.source(at: 5))
+        XCTAssertTrue(cached === painter.source(at: 3))
+        var held = [(Int, CGImage)]()
+        for i in [0, 1, 2, 3, 1, 4, 2, 1, 0] {
+            held.append((i, try XCTUnwrap(painter.source(at: i))))
+        }
+        for (i, image) in held {
+            XCTAssertEqual(try XCTUnwrap(image.dataProvider?.data) as Data, expected[i])
+        }
+        XCTAssertEqual(try XCTUnwrap(cached.dataProvider?.data) as Data, expected[2])
+        for i in [6, 7] {
+            // Preserve the full decoder's behavior for a tile beyond the raster.
+            let direct = try XCTUnwrap(frames[i].makeImage(size)?.dataProvider?.data)
+            XCTAssertEqual(try XCTUnwrap(painter.source(at: i)?.dataProvider?.data) as Data, direct as Data)
+        }
+    }
+
     func testTilesHandleNoiseCompressionSharingAndFringes() throws {
         let size = PixelSize(width: 139, height: 197)
         let encoder = TileEncoder(size)
