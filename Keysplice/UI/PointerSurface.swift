@@ -1,7 +1,7 @@
 import SwiftUI
 
-/// Capture the actual down time. NSButton and SwiftUI Button normally fire on release.
-/// The underlying SwiftUI buttons still supply keyboard focus and accessibility actions.
+/// Time a tap from mouse down. Both NSButton and SwiftUI Button normally wait for release.
+/// Keep the SwiftUI buttons underneath for keyboard focus and accessibility actions.
 struct PointerSurface: NSViewRepresentable {
     enum Phase { case began, moved, ended }
     struct Sample {

@@ -91,8 +91,8 @@ struct Console: View {
                 } else if deck.ready {
                     HStack(spacing: 18) {
                         VStack(alignment: .leading, spacing: 3) {
-                            Text("No distinct motion found").font(.headline)
-                            Text("Draw around a change or try a steadier clip.")
+                            Text("No movement found").font(.headline)
+                            Text("If you see movement, draw a box around it.")
                                 .font(.system(size: 13)).foregroundStyle(palette.muted)
                         }
                         Spacer()
@@ -124,7 +124,7 @@ struct Console: View {
                         VStack(spacing: 12) {
                             Image(systemName: "film").font(.system(size: 34)).foregroundStyle(Finish.accents[1])
                             Text("Drop a screen recording").font(.system(size: 24, weight: .semibold))
-                            Text("One MOV, MP4 or M4V  ·  Up to 8 seconds")
+                            Text("MOV, MP4 or M4V  ·  Up to 8 seconds")
                                 .font(.system(size: 15)).foregroundStyle(.white.opacity(0.85))
                         }
                         .foregroundStyle(.white)
@@ -163,7 +163,7 @@ struct Console: View {
                 : (deck.channel == .source ? "B to see your take" : "B to see the original")
         }
         switch deck.activity {
-        case .idle: return deck.hasTake ? "B to compare this frame" : "Or drop a screen recording up to 8s"
+        case .idle: return deck.hasTake ? "B to compare this frame" : "Or drop a clip up to 8 seconds long"
         case .live: return "Space to finish"
         case .original, .replay: return deck.hasTake ? "B to compare this frame" : nil
         }
@@ -181,7 +181,7 @@ struct Console: View {
         case .replay: return "Playing your take"
         case .idle:
             if deck.hasTake { return "Space to replay your take" }
-            return deck.areas.count == 1 ? "Tap A to play this movement" : "Tap a key to play one movement"
+            return deck.areas.count == 1 ? "Tap A to play this part" : "Tap a key to play its part"
         }
     }
 }

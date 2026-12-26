@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="747" height="144" viewBox="0 0 747 144" role="img">
+  <title>Keysplice</title>
+  <g transform="translate(6 7)"><g transform="rotate(16 64 64)">
+    <rect x="14" y="46" width="20" height="70" rx="6.25" fill="#ff603a"/>
+    <rect x="40" y="35" width="20" height="70" rx="6.25" fill="#ffba24"/>
+    <rect x="66" y="24" width="20" height="70" rx="6.25" fill="#58aeff"/>
+    <rect x="92" y="13" width="20" height="70" rx="6.25" fill="#a9d749"/>
+  </g></g>
+  <g fill="#202122" fill-rule="evenodd" transform="translate(160 13)">
+    <path transform="translate(0 0)" d="M0 0H21V41L56 0H81L45 41L82 95H57L31 56L21 67V95H0Z"/>
+    <path transform="translate(79 0)" d="M71 64H20C21 75 27 81 38 81C46 81 51 78 54 73L70 78C65 90 54 97 37 97C14 97 0 82 0 59C0 37 15 22 36 22C58 22 71 37 71 59ZM20 51H51C50 43 45 37 36 37C27 37 22 42 20 51Z"/>
+    <path transform="translate(148 0)" d="M0 24H22L38 73L53 24H74L47 99C41 116 33 122 17 122H8V105H15C22 105 26 102 28 95Z"/>
+    <path transform="translate(222 0)" d="M0 74L18 71C20 78 26 82 35 82C42 82 47 79 47 75C47 70 42 69 30 66C13 63 3 57 3 44C3 31 15 22 34 22C51 22 63 30 65 43L47 46C45 40 41 37 33 37C26 37 22 39 22 43C22 47 26 49 39 51C57 55 66 60 66 74C66 88 53 97 34 97C14 97 2 88 0 74Z"/>
+    <path transform="translate(296 0)" d="M0 24H19V33C24 26 32 22 42 22C60 22 74 37 74 59C74 82 60 97 42 97C32 97 25 93 20 87V121H0ZM19 59C19 71 26 80 37 80C47 80 54 72 54 59C54 47 47 39 37 39C26 39 19 47 19 59Z"/>
+    <path transform="translate(377 0)" d="M0 0H20V95H0Z"/>
+    <path transform="translate(408 0)" d="M0 24H20V95H0ZM4 -2H16Q20.5 -2 20.5 2.5V11Q20.5 15.5 16 15.5H4Q-0.5 15.5 -0.5 11V2.5Q-0.5 -2 4 -2Z"/>
+    <path transform="translate(436 0)" d="M70 47L51 51C49 43 44 39 37 39C26 39 20 47 20 59C20 72 26 80 37 80C45 80 50 75 52 67L71 71C68 87 55 97 37 97C15 97 0 81 0 59C0 37 15 22 37 22C55 22 68 32 70 47Z"/>
+    <path transform="translate(510 0)" d="M71 64H20C21 75 27 81 38 81C46 81 51 78 54 73L70 78C65 90 54 97 37 97C14 97 0 82 0 59C0 37 15 22 36 22C58 22 71 37 71 59ZM20 51H51C50 43 45 37 36 37C27 37 22 42 20 51Z"/>
+  </g>
+</svg>

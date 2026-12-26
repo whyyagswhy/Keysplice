@@ -1,5 +1,5 @@
 #!/bin/bash
-# The copy is of a project fixture, always into a new folder under .work.
+# Copy a project fixture into a fresh folder under .work each time.
 set -euo pipefail
 source script/env.sh
 timeout 45s xcrun swiftc -target "$(uname -m)-apple-macos14.0" -O -warnings-as-errors -parse-as-library \

@@ -1,0 +1,41 @@
+name: Report a problem
+description: Tell us what went wrong in Keysplice and how to see it on another Mac.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Anyone can see this report and its attachments. Try the same steps in Kinetic or File Copy first.
+        Leave out personal clips, customer screens, full file paths and raw logs.
+  - type: input
+    id: version
+    attributes:
+      label: Which versions of Keysplice and macOS are you using?
+      description: Please tell us whether your Mac uses Apple silicon or Intel, too.
+      placeholder: Keysplice 1.0.0, macOS 27.3, Apple silicon
+    validations:
+      required: true
+  - type: dropdown
+    id: input
+    attributes:
+      label: Where did it happen?
+      options:
+        - Installing or opening Keysplice for the first time
+        - Kinetic demo
+        - File Copy demo
+        - My own recording
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do just before it happened?
+      description: List the keys you pressed and the controls you clicked in order. If you used your own clip, give its file type, length and size if you know them.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect to see? What happened instead?
+    validations:
+      required: true

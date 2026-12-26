@@ -1,7 +1,7 @@
 import AppKit
 import SwiftUI
 
-/// A picture and a clock. SwiftUI doesn't rebuild the console for every decoded frame.
+/// Draw frames here so SwiftUI can leave the rest of the console alone during playback.
 struct Stage: NSViewRepresentable {
     let deck: Deck
     let clip: Clip

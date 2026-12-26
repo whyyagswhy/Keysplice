@@ -3,7 +3,7 @@ import AppKit
 import Darwin
 
 extension Audit {
-    /// Test the isolated process only. No packets are sent, even if the profile is missing.
+    /// Check the restriction on this process alone. The test sends no packets, even without the profile.
     func offlineStudy() throws {
         guard FileManager.default.fileExists(atPath: root.appendingPathComponent("isolation.txt").path) else {
             trace("standard process environment")
@@ -28,7 +28,7 @@ extension Audit {
         try expect(denied, "local test port refused with offline profile")
     }
 
-    /// Capture the animated key itself, apart from the separate full-rate playback trial.
+    /// Capture the key's travel separately so these snapshots don't slow down the playback test.
     func keyTravelStudy() async throws {
         trace("key travel")
         let folder = root.appendingPathComponent("Travel", isDirectory: true)
@@ -45,7 +45,7 @@ extension Audit {
             0, 16, 32, 48, 64, 80, 96, 112, 130, 148, 175, 200, 220, 238, 258, 278, 305, 330, 360, 408, 470, 590, 740,
         ] {
             let rest = instant - Int((clock.systemUptime - start) * 1000)
-            // Even a late capture must give the animation and actual key-up handler a turn.
+            // Yield even when a capture runs late so the spring and key-up handler can run.
             if instant > 0 { try await pause(max(8, rest)) }
             if instant == 16 || instant == 220 { simulateKey("d", code: 2, pressed: true) }
             if instant == 112 || instant == 258 { simulateKey("d", code: 2, pressed: false) }

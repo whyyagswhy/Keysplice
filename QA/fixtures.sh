@@ -1,5 +1,5 @@
 #!/bin/bash
-# Optional. Recreate only the synthetic test movies supplied in Tests/Fixtures.
+# Rebuild the synthetic movies in Tests/Fixtures only if you need fresh copies.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source script/env.sh

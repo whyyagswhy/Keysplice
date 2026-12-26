@@ -1,6 +1,6 @@
-// Offline artist's tool. No textures, 3D libraries or footage required.
-// Orthographic meshes with rounded edge profiles, a directional shadow map,
-// short-range occlusion and a matte enamel finish. Writes RGB frames to stdout.
+// Render the Kinetic demo offline and send the RGB frames to stdout.
+// Rounded edges, a directional shadow map and short-range occlusion give the
+// orthographic meshes a matte enamel finish. No textures, 3D libraries or footage needed.
 #include <algorithm>
 #include <array>
 #include <cmath>
@@ -158,7 +158,7 @@ void gear(float t){
     auto turn=[&](V v){return v.rz(spin).ry(-.36f-.55f*wave(t)).rx(.22f+.13f*wave(t));};
     auto pivot=[&](V p,V n){return Vtx{turn(p),turn(n)};};
     Material green{{178,228,92},.16,38};
-    // Chamfered central annulus and an array of lugs.
+    // Bevel the inner ring and space the lugs around it.
     grid(192,19,green,[&](int i,int j){
         float a=PI*2*i/192;
         float r=.71f,b=0,z=.17f,out=0;

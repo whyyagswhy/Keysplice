@@ -1,5 +1,5 @@
 #!/bin/bash
-# From the project root. Use only macOS tools to rebuild the app icon.
+# Run from the project root. The tools that ship with macOS can rebuild the icon.
 set -euo pipefail
 source script/env.sh
 timeout 45s xcrun swiftc -target "$(uname -m)-apple-macos14.0" -warnings-as-errors -O -swift-version 6 \
