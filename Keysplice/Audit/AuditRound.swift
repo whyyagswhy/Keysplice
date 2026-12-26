@@ -146,6 +146,9 @@ extension Audit {
             "4 accessible keys")
         try expect(elements.contains { $0.role == "AXSlider" && $0.label == "Original playhead" }, "adjustable time")
         try expect(!elements.contains { $0.role == "AXUnknown" }, "no unnamed roles")
+        let clock = try target("Elapsed and total time")
+        print("CLOCK", clock.role, clock.value)
+        try expect(clock.role == "AXStaticText" && clock.value.contains("Frame 0"), "spoken counter starts at zero")
         try expect(elements.contains { $0.role == "AXImage" && $0.label == "Screen recording" }, "named movie")
         try expect(
             elements.contains { $0.label == "Play movement A" && $0.value.contains("Left") }, "position described")
@@ -154,6 +157,20 @@ extension Audit {
             try expect(app.validateMenuItem(item) == deck.permits(action), "validation \(action)")
         }
         try expect(!deck.permits(.copy) && !deck.permits(.export) && !deck.permits(.undo), "empty take guard")
+        let sourceStarts = deck.areas.map(\.first).sorted()
+        try expect(deck.permits(.nextCue) && !deck.permits(.previousCue), "at the start of a clip")
+        try expect(shortcut("right", 124, flags: .option), "next cue shortcut in menu")
+        try expect(deck.head.frame == sourceStarts[0], "first original cue")
+        try await shot("01b-first-cue")
+        arrow(124, .option)
+        try expect(deck.head.frame == sourceStarts[1], "second original cue")
+        try expect(shortcut("left", 123, flags: .option), "previous cue shortcut in menu")
+        try expect(deck.head.frame == sourceStarts[0], "previous original cue")
+        try menuCommand(.nextCue)
+        try expect(deck.head.frame == sourceStarts[1], "next via Performance")
+        try menuCommand(.previousCue)
+        try expect(deck.head.frame == sourceStarts[0], "previous via Performance")
+        deck.seek(0)
         try await click("Original")
         try expect(deck.activity == .original, "source button")
         try snapshot("02-original")
@@ -182,6 +199,7 @@ extension Audit {
         try await click("Play movement D", settle: 53)
         try expect(deck.activity == .live && deck.take.hits.first == Hit(area: 2, frame: 0), "keycap down")
         try snapshot("05-strike")
+        try expect(!deck.permits(.nextCue) && !deck.permits(.previousCue), "no cue jumps while recording")
         key("a", 0)
         key("f", 3)
         try await shot("06-live-chord", wait: 147)
@@ -197,6 +215,7 @@ extension Audit {
         try await scrub("Take playhead", fraction: 0.42)
         try expect(abs(deck.head.frame - Int(Double(deck.total) * 0.42)) < 2, "scrub take")
         try await comparisonStudy()
+        try await navigateTake()
         try await click("Original")
         try await click("Take")
         try expect(deck.activity == .replay, "source to replay switch")
@@ -204,7 +223,7 @@ extension Audit {
         try await click("Copy timing sheet")
         let sheet = deck.targetPasteboard.string(forType: .string) ?? ""
         try expect(
-            sheet.contains("hold first frame") && sheet.contains("0 ms   D") && sheet.contains("Cue order"),
+            sheet.contains("hold first frame") && sheet.contains("0 ms    D") && sheet.contains("Cue order"),
             "copied actual timing")
         try snapshot("09-copied")
         try menuCommand(.copy)
@@ -251,6 +270,35 @@ extension Audit {
         try expect(shortcut("z", 6), "undo live")
         try expect(!deck.hasTake, "live undo discards only current")
         try await shot("11-reset")
+    }
+
+    func navigateTake() async throws {
+        let state = deck.state
+        let starts = Set(deck.take.hits.map(\.frame)).sorted()
+        try expect(starts.count >= 2 && starts.first == 0, "multiple recorded starts")
+        deck.seek(0)
+        for time in starts.dropFirst() {
+            arrow(124, .option)
+            try expect(deck.head.frame == time && deck.channel == .take, "next recorded start")
+        }
+        try expect(!deck.permits(.nextCue), "last cue is a hard stop")
+        try await shot("07d-last-cue")
+        let mark = deck.head.frame
+        arrow(124, .option)
+        try expect(deck.head.frame == mark, "never wrap at the end")
+        key("b", 11)
+        try expect(deck.head.frame == mark && deck.channel == .source, "compare at a cue")
+        key("b", 11)
+        for time in starts.dropLast().reversed() {
+            arrow(123, .option)
+            try expect(deck.head.frame == time && deck.comparison == nil, "earlier cue releases comparison")
+        }
+        try expect(!deck.permits(.previousCue) && deck.state == state, "navigation never changes the take")
+        try await shot("07e-take-cue")
+        space()
+        try await pause(90)
+        arrow(123, .option)
+        try expect(deck.activity == .idle && starts.contains(deck.head.frame), "jump out of playback")
     }
 
     func comparisonStudy() async throws {

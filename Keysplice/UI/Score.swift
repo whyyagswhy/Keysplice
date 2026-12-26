@@ -91,26 +91,73 @@ struct Score: View {
                     ) {
                         Text(deck.channel == .source ? "Original playhead" : "Take playhead")
                     }
-                    .accessibilityValue("Frame \(frame+1) of \(total)")
+                    .accessibilityValue("Frame \(frame). Last frame \(total-1).")
                     .disabled(deck.activity == .live)
                 }
-                .help(
-                    deck.activity == .live
-                        ? "Finish this take to scrub it." : "Drag to scrub. Use ← or → to step one frame.")
-                HStack(spacing: 8) {
-                    Text(timeLabel(frame, rate: deck.rate))
-                        .font(.system(size: 16, weight: .semibold, design: .monospaced))
-                    Text("/  " + timeLabel(total, rate: deck.rate))
-                        .font(.system(size: 12, weight: .medium, design: .monospaced))
-                        .foregroundStyle(palette.muted)
-                }
-                .fixedSize()
-                .accessibilityElement(children: .combine)
-                .accessibilityLabel("Elapsed and total time")
+                .help(scrubHelp)
+                Readout(deck: deck, palette: palette, frame: frame, total: total)
             }
             .disabled(!deck.ready && deck.editor == nil)
             .padding(.horizontal, 8)
         }
+    }
+}
+
+extension Score {
+    fileprivate var scrubHelp: String {
+        if deck.editor != nil { return "Drag to review the original. Arrow keys move the selected area." }
+        if deck.activity == .live { return "Finish this take to scrub it." }
+        return "Drag to scrub. Use ← or → to step one frame. Hold Option to jump between cues."
+    }
+}
+
+/// Keep the readout still when the number of digits or simultaneous cues changes.
+/// Only name a cue when the user stops on it. A one-frame flash is hard to read.
+private struct Readout: View {
+    let deck: Deck
+    let palette: Finish
+    let frame: Int
+    let total: Int
+
+    private var starts: [Hit] {
+        guard deck.activity == .idle, deck.editor == nil else { return [] }
+        return deck.cues.filter { $0.frame == frame }
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 3) {
+            HStack(spacing: 8) {
+                Text(timeLabel(frame, rate: deck.rate))
+                    .font(.system(size: 16, weight: .semibold, design: .monospaced))
+                Text("/  " + timeLabel(total, rate: deck.rate))
+                    .font(.system(size: 12, weight: .medium, design: .monospaced))
+                    .foregroundStyle(palette.muted)
+            }
+            HStack(spacing: 6) {
+                Text("FRAME " + String(frame)).foregroundStyle(palette.muted)
+                Spacer(minLength: 5)
+                let hits = starts
+                if !hits.isEmpty {
+                    Text("CUE").foregroundStyle(palette.muted)
+                    ForEach(hits, id: \.area) { hit in
+                        Text(Keys.names[hit.area]).fontWeight(.bold).foregroundStyle(palette.transient(hit.area))
+                    }
+                }
+            }
+            .font(.system(size: 12, weight: .medium, design: .monospaced))
+        }
+        .fixedSize()
+        .help("Frames start at zero, as in Copy Timing.")
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isStaticText)
+        .accessibilityLabel("Elapsed and total time")
+        .accessibilityValue(spokenTime)
+    }
+
+    private var spokenTime: String {
+        let names = starts.map { Keys.names[$0.area] }.joined(separator: ", ")
+        let timing = timeLabel(frame, rate: deck.rate) + " of " + timeLabel(total, rate: deck.rate)
+        return timing + ". Frame \(frame)." + (names.isEmpty ? "" : " Cue " + names)
     }
 }
 
@@ -141,6 +188,7 @@ private struct ScoreLegend: View {
                 .help("Switch between the original and take at this time  (B)")
             } else {
                 Text(name).tracking(0.8)
+                    .frame(minHeight: 18, alignment: .leading)
             }
             Text((scaled ? "Scaled  " : "") + clip.size.label + "  /  \(clip.rate) FPS")
                 .font(.system(size: 12, weight: .medium, design: .monospaced))

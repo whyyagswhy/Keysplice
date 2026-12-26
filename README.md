@@ -23,8 +23,9 @@ Drop **one local MOV, MP4 or M4V** on the window, choose **Open With → Keyspli
 | Play the original from the start | O |
 | Compare original and take at the same instant | B, or click the timeline name with ⇄ |
 | Step the visible timeline | ← or →, with Shift for ten frames |
+| Jump to the previous or next cue | ⌥← or ⌥→ |
 | Move to a particular frame | Drag the colored ruler |
-| Show or hide letters over the picture | G |
+| Show or hide guides over the picture | G |
 | Correct the detected areas | ⌘R |
 | Clear, undo or redo | R, ⌘Z, ⇧⌘Z |
 | Copy a timing sheet | ⌘C |
@@ -33,7 +34,9 @@ Drop **one local MOV, MP4 or M4V** on the window, choose **Open With → Keyspli
 | Close the clip or window | ⇧⌘W or ⌘W |
 | How to play | ⌘/ |
 
-**Compare** freezes the current picture and shows the other version at that same time. If it ends earlier, Keysplice shows its last frame. Press B again to return to your exact position. Scrubbing or stepping sets a new position.
+**Compare** freezes the current picture and shows the other version at that same time. If it ends earlier, Keysplice shows its last frame. Press B again to return to your exact position. Scrubbing, stepping or jumping to a cue sets a new position.
+
+**For an exact comparison**, press ⌥→ until you land on the start you want, then press B. The frame number beneath the clock starts at zero, just as it does on the timing sheet. Simultaneous hits share one stop. A repeated key gets a fresh stop.
 
 The trace on each key measures **visual change**. The number is the first cue in milliseconds on the visible timeline. “No cue” means the movement was left out. A region you leave out stays on the very first picture. After a move it holds its final pose. Taps land on whole frames. The take ends automatically a second after the final hold, at ten seconds of input, or on the next strike past 128 taps. The last movement can finish beyond the input limit. A later performance replaces the current take and can be undone.
 

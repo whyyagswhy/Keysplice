@@ -52,6 +52,20 @@ struct Hit: Equatable, Sendable, Hashable {
     let frame: Int
 }
 
+/// Move strictly past the current start. Several keys on a single frame
+/// count as one stop. Source areas are in spatial order, not time order.
+enum CueDirection {
+    case previous, next
+
+    func target(from frame: Int, among cues: [Hit]) -> Int? {
+        let starts = cues.lazy.map(\.frame)
+        switch self {
+        case .previous: return starts.filter { $0 < frame }.max()
+        case .next: return starts.filter { $0 > frame }.min()
+        }
+    }
+}
+
 struct Take: Equatable, Sendable {
     static let maxCount = 128
     static let timeLimit = 10

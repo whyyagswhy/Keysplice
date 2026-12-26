@@ -94,6 +94,22 @@ import Observation
         channel == .source ? clip?.frames.count ?? 0 : take.end(areas, rate: rate)
     }
 
+    var cues: [Hit] {
+        if channel == .take { return take.hits }
+        return areas.enumerated().map { Hit(area: $0.offset, frame: $0.element.first) }
+    }
+
+    func cue(_ direction: CueDirection) -> Int? {
+        guard ready, activity != .live else { return nil }
+        return direction.target(from: head.frame, among: cues)
+    }
+
+    func jump(_ direction: CueDirection) {
+        guard let frame = cue(direction) else { return }
+        banner = nil
+        seek(frame)
+    }
+
     /// A negative age denotes a region still waiting for its first cue.
     func age(of key: Int, movement: Movement) -> Int {
         let position = head.frame

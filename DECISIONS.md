@@ -25,3 +25,8 @@ The guide labels now play their areas and disappear as click targets when G hide
 The event time of a strike and the presentation time of a recorded frame serve different purposes. Keep the incoming event's timestamp for the performance. Use the display link's target during preview, with one frame of tolerance for a missed refresh at 50–60 fps. On a longer stall return to the scheduled frame. Never change the contents of the take to hide a display delay. MP4 output uses the frame indices directly.
 
 A developer should be able to reproduce the same timing even when a millisecond value has been rounded. Include zero-based frame numbers in the copied sheet. Use the original raster for area coordinates and the working rate for take indices. Provide a real exported pair as a sample.
+
+## After the fourth walkthrough
+A timing sheet is most useful if I can go straight to the same frame on screen. Start the counter at zero everywhere. Use Option and the horizontal arrows to stop once per distinct cue on the visible timeline. No wrapping and no extra stops at uncued endpoints. During manual area editing those keys still resize the current rectangle. Name a cue beside the clock only on a stationary picture so nothing flashes at playback speed.
+
+Keep the movie clean when the guides are off, including on hover. Closing or quitting with a changed draft leaves the area editor open and explains how to finish. Esc and Cancel still discard it explicitly. During export keep Quit guarded until any cancelled intermediate is gone. A small standalone writer reproduced the system's intermittent cancellation message with an empty buffer and a successful control. Keep using AVAssetWriter's normal cancellation API.

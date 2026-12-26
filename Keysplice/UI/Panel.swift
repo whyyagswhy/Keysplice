@@ -82,9 +82,11 @@ private struct Guide: View {
                 .foregroundStyle(.white.opacity(0.86))
             Grid(alignment: .leading, horizontalSpacing: 24, verticalSpacing: 5) {
                 row("A  S  D  F", "Tap in any order. Repeating a key restarts it.")
-                row("Space", "Finish a take or play it back.")
+                row("Space", "Finish a take or play it back. Esc cancels a live take.")
                 row("B", "Compare original and take at the same time.")
-                row("O   ←   →", "Play the source or step through frames.")
+                row("O   ←   →", "Play the original or step through frames.")
+                row("⌥←   ⌥→", "Jump to the previous or next cue.")
+                row("G", "Hide or show the letters over the movie.")
                 row("⌘1  ⌘2", "Try the kinetic objects or the file copy demo.")
                 row("⌘R", "Draw up to four separate areas.")
                 row("⌘Z", "Get your previous take back.")

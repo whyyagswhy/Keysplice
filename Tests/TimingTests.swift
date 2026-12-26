@@ -8,6 +8,26 @@ final class TimingTests: XCTestCase {
     }
     private var areas: [Movement] { [movement(4, 12, left: 0), movement(24, 43, left: 12)] }
 
+    func testCueNavigationUsesDistinctStartTimesInEitherDirection() {
+        let cues = [
+            Hit(area: 0, frame: 63), Hit(area: 1, frame: 30), Hit(area: 2, frame: 0),
+            Hit(area: 1, frame: 63), Hit(area: 3, frame: 34),
+        ]
+        let previous = CueDirection.previous
+        let next = CueDirection.next
+        XCTAssertNil(previous.target(from: 0, among: cues))
+        XCTAssertEqual(next.target(from: 0, among: cues), 30)
+        XCTAssertEqual(previous.target(from: 30, among: cues), 0)
+        XCTAssertEqual(previous.target(from: 32, among: cues), 30)
+        XCTAssertEqual(next.target(from: 32, among: cues), 34)
+        XCTAssertEqual(next.target(from: 34, among: cues), 63)
+        XCTAssertEqual(previous.target(from: 63, among: cues), 34)
+        XCTAssertNil(next.target(from: 63, among: cues))
+        XCTAssertEqual(previous.target(from: 87, among: cues), 63)
+        XCTAssertNil(next.target(from: 0, among: []))
+        XCTAssertNil(previous.target(from: 50, among: []))
+    }
+
     func testDisplayScheduleUsesTargetTimeAndDifferentVideoRates() {
         for rate in [24, 25, 30, 50, 60] {
             var clock = PlaybackCursor()

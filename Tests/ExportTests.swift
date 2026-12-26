@@ -151,13 +151,17 @@ extension MediaTests {
         XCTAssertTrue(text.contains("640 × 360 px at 30 fps"))
         XCTAssertTrue(text.contains("Start at 0 ms, 300 ms"))
         XCTAssertTrue(text.contains("Unplayed, hold first frame"))
-        XCTAssertTrue(text.contains("Change from that area’s first source cue"))
-        XCTAssertTrue(text.contains("300 ms   A   +133 ms   frame 9"))
+        XCTAssertTrue(text.contains("Change is measured from that area’s first source cue"))
         XCTAssertTrue(text.contains("(\(state.take.end(state.areas,rate:study.rate)) frames)"))
-        XCTAssertTrue(text.contains("0 ms   A   -167 ms"))
-        XCTAssertTrue(text.contains("0 ms   D   -967 ms"))
-        XCTAssertTrue(text.contains("300 ms   A   +133 ms"))
-        XCTAssertTrue(text.contains("333 ms   F"))
+        let rows = text.components(separatedBy: "\n").filter { $0.hasPrefix(" ") && !$0.contains("Source") }
+        XCTAssertEqual(rows.count, 5)
+        XCTAssertEqual(Set(rows.map(\.count)).count, 1)
+        let fields = rows.map { $0.split(separator: " ").joined(separator: " ") }
+        XCTAssertEqual(fields.first, "Time Key Change Frame")
+        XCTAssertTrue(fields.contains("300 ms A +133 ms 9"))
+        XCTAssertTrue(fields.contains("0 ms A -167 ms 0"))
+        XCTAssertTrue(fields.contains("0 ms D -967 ms 0"))
+        XCTAssertTrue(fields.contains { $0.hasPrefix("333 ms F ") && $0.hasSuffix(" 10") })
         XCTAssertFalse(text.contains(study.url.deletingLastPathComponent().path))
     }
 

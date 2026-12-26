@@ -70,7 +70,7 @@ def main():
         x, y, w, h, first, stop = map(int, (x, y, w, h, first, stop))
         region = (slice((y + 2) // 3, (y + h + 2) // 3), slice((x + 2) // 3, (x + w + 2) // 3))
         areas[letter] = region, round(first * rate / 1000), round(stop * rate / 1000) - 1
-    cues = re.findall(r"(\d+) ms   ([ASDF])   ([+-]?\d+) ms   frame (\d+)", sheet)
+    cues = re.findall(r"(?m)^ *(\d+) ms +([ASDF]) +([+-]?\d+) ms +(?:frame )?(\d+)$", sheet)
     assert len(areas) == 3 and len(cues) == 3 and [c[1] for c in cues] == list("DSA")
     originals = list(frames(SOURCE, width, height, int(source["nb_frames"])))
     # Compare each area's actual pixels directly with its scheduled source

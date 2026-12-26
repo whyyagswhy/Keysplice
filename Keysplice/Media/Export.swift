@@ -133,11 +133,20 @@ enum TimingSheet {
             lines.append("\(name)  (\(b.x), \(b.y), \(b.width), \(b.height))")
             lines.append("  Source \(ms(area.first)) to \(ms(area.last + 1)) · \(starts)")
         }
-        lines += ["", "Cue order", "Time   Key   Change from that area’s first source cue   Take frame"]
+        func column(_ value: String, _ width: Int) -> String {
+            String(repeating: " ", count: max(0, width - value.count)) + value
+        }
+        func row(_ time: String, _ key: String, _ change: String, _ frame: String) -> String {
+            column(time, 8) + "   " + key + "   " + column(change, 9) + "   " + column(frame, 5)
+        }
+        lines += [
+            "", "Cue order", "Change is measured from that area’s first source cue.",
+            row("Time", "Key", "Change", "Frame"),
+        ]
         for hit in arrangement.take.hits {
             let relative = hit.frame - arrangement.areas[hit.area].first
             let sign = relative > 0 ? "+" : ""
-            lines.append("  \(ms(hit.frame))   \(Keys.names[hit.area])   \(sign)\(ms(relative))   frame \(hit.frame)")
+            lines.append(row(ms(hit.frame), " \(Keys.names[hit.area]) ", sign + ms(relative), String(hit.frame)))
         }
         lines += ["", "Repeat hits restart that area. Hold the last frame after each move. Unplayed areas stay still."]
         return lines.joined(separator: "\n")

@@ -2,7 +2,7 @@ import AppKit
 
 enum Command: Int, CaseIterable {
     case about, open, demo, delivery, export, closeClip, undo, redo, copy, edit, source, play, reset
-    case keyA, keyS, keyD, keyF, guides, compare, help
+    case keyA, keyS, keyD, keyF, guides, compare, help, previousCue, nextCue
 
     var key: Int? {
         switch self {
@@ -63,6 +63,8 @@ extension KeyspliceApp: NSMenuItemValidation {
         command(play, "Play Original", .source, "o", [])
         command(play, "Play or Stop", .play, " ", [])
         command(play, "Compare at Current Time", .compare, "b", [])
+        command(play, "Previous Cue", .previousCue, "\u{f702}", .option)
+        command(play, "Next Cue", .nextCue, "\u{f703}", .option)
         command(play, "Reset Take", .reset, "r", [])
         play.addItem(.separator())
         for pair in [Command.keyA, .keyS, .keyD, .keyF] {
@@ -115,6 +117,8 @@ extension Deck {
         case .open, .demo, .delivery: available
         case .export, .copy, .reset: ready && hasTake
         case .compare: ready && hasTake && activity != .live
+        case .previousCue: cue(.previous) != nil
+        case .nextCue: cue(.next) != nil
         case .closeClip, .edit, .source, .play: ready
         case .keyA, .keyS, .keyD, .keyF: ready && areas.indices.contains(command.key ?? -1)
         case .undo: ready && (activity == .live || history.canUndo)
@@ -141,6 +145,8 @@ extension Deck {
         case .source: play(.source)
         case .play: space()
         case .compare: compare()
+        case .previousCue: jump(.previous)
+        case .nextCue: jump(.next)
         case .reset: reset()
         case .keyA, .keyS, .keyD, .keyF: if let key = command.key { strike(key) }
         case .guides: showGuides.toggle()
@@ -175,7 +181,11 @@ extension Deck {
         if editor != nil {
             editor?.nudge(dx: dx, dy: dy, resize: flags.contains(.option))
         } else if ready, dx != 0, activity != .live {
-            seek(head.frame + dx)
+            if flags.contains(.option) {
+                jump(dx < 0 ? .previous : .next)
+            } else {
+                seek(head.frame + dx)
+            }
         }
     }
 

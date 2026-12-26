@@ -166,3 +166,12 @@ Both original failures passed after fixes. Checked the new dismissal message wit
 
 ## 05:20 · Export guard retest
 Round-writer9 passed with the new interruption guard. Verified the cancellation acknowledgement by eye, the absence of a partial file, the retry's decoded duration and collision protection. Added the independent AVAssetWriter experiment and a filtered log. Next, connect exact cue navigation to the visible and copied frame number.
+
+## 05:22 · Keyboard precision
+Added previous and next cue menu items and Option arrows for distinct start times. Added a zero-based readout, shorter timing sheet table and help rows. The first instrumented comparison raised AXUnknown for the readout. Changed its role, added a value assertion, and launched the retest. Playback and editor shortcuts will be checked again before the fifth walkthrough.
+
+## 05:23 · Precision retest
+Round-compare7 passed. Both menu shortcuts matched, the cue readout showed A and F together at frame 20, and the time element returned AXStaticText with an explicit frame zero. Jumping, comparing, stepping, playing from the top and interrupting with an earlier cue all passed. Checking the editor, widths, help and updated test bundle.
+
+## 05:24 · Acceptance 5
+35/35 tests passed in 25.14 s. The editor and size passes succeeded, including the full guide in the smallest window. All internal Markdown links and the physical checks list matched. Starting the fifth complete offline walkthrough. Verify the new timing sheet against a fresh three-key export, review every contact sheet and repeat the macOS panel exercise.
