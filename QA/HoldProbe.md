@@ -1,6 +1,10 @@
-# Recheck repeated-frame ingest
+# Opening a movie with long pauses
 
-Run at the repository root on a Mac with Xcode, FFmpeg (libx264) and GNU timeout. This probe compiles the production decoder from the base commit and current checkout with the same settings. All generated data stays under `.work`. Only synthetic and bundled test movies are read.
+The Holds movie has 480 frames but needs only 15 lists of tiles. The old decoder made 480 lists. Sharing a list when nothing changed saved 1,395,000 bytes of references on this Mac and kept every frame in its place.
+
+## Run the decoder test
+
+Start in the project folder on a Mac with Xcode, FFmpeg (libx264) and GNU timeout. The probe compiles the decoder from the base commit and the one in your checkout with the same settings. It reads only synthetic and bundled test movies. You'll find the files it makes in `.work`.
 
 ```bash
 set -euo pipefail
@@ -35,13 +39,13 @@ for exe in before after after before before after after before before after afte
 done
 ```
 
-The probe prints wall and process CPU milliseconds for `Decoder.read`, including AVFoundation. It then counts distinct arrays of tile references kept by the loaded clip. An array is a list of references. Its size excludes compressed payloads, motion grids, decoded pixels, and framework allocations. `payload` sums per-picture byte counts, so a gap in a variable-rate clip can include the original count more than once.
+The first two times are elapsed and process CPU milliseconds for `Decoder.read`, including AVFoundation. Next comes the number of different arrays of tile references the clip keeps. Their size excludes compressed data, motion grids, decoded pixels and memory the frameworks allocate. `payload` adds up the byte counts for each picture. A gap in a variable-rate clip can count a picture more than once.
 
-Compare `digest` in the two verification runs. It covers the working size, rate, ordered occurrences of all compressed tile data, detected areas and normalized energy traces. Timing runs omit hashing. Alternate execution order and compare medians. A recording with continuous changes may have no repeated samples even if most of the picture stays still.
+Check that `digest` matches across the two verification runs. It covers working size, frame rate, compressed tiles in playback order, detected areas and normalized traces. The timed runs skip hashing. Alternate which version runs first and compare the medians. Even a small movement can make every sample different.
 
-## Isolate motion and tile processing
+## Time the work after decoding
 
-Use the same shell after the block above. This second build instruments disposable copies of `Decoder.swift`. Read its `stage` lines separately from the previous uninstrumented results.
+Stay in the shell where you ran the first block. The next build adds timers to temporary copies of `Decoder.swift`. Read its `stage` lines separately from the numbers above.
 
 ```bash
 awk -f QA/HoldStage.awk "$work/base/Decoder.swift" > "$work/BeforeDecoder.swift"
@@ -54,11 +58,11 @@ for exe in stageBefore stageAfter stageAfter stageBefore stageBefore stageAfter 
 done
 ```
 
-`store_ms` sums wall time in `Bank.store` after decoding and any resize. `storeCPU_ms` sums thread CPU time there. `held_ms` counts the wall time spent on identical samples. `p50us` and `p95us` use the samples at indices `count / 2` and `count * 95 / 100` in the sorted wall times. Compare the median of each run's per-movie values.
+In `Bank.store`, `store_ms` adds up elapsed time after decoding and resizing, `storeCPU_ms` counts thread CPU time and `held_ms` counts elapsed time on identical samples. For `p50us` and `p95us`, the probe sorts elapsed times and takes the values at `count / 2` and `count * 95 / 100`. Compare the median for each movie across runs.
 
 ## Measurements on a shared Apple silicon Mac
 
-Compared `06d0f2a` with `0b92e20` using six pairs of optimized processes. Each pair used the same files in the same order. The first file rotated and the first build alternated between pairs. Ratios divide the two medians for each movie. Other work on the Mac affected elapsed times, particularly on short clips.
+I compared `06d0f2a` with `0b92e20` over six pairs of optimized runs. Both processes in a pair read the same files in the same order. Between pairs I rotated the starting file and alternated which version ran first. Each ratio divides the old median by the new median for that movie. Other work on the Mac affected elapsed times, especially on short clips.
 
 | Movie | Decoder.read wall ms | Process CPU ms | Distinct tile lists |
 |---|---:|---:|---:|
@@ -73,9 +77,9 @@ Compared `06d0f2a` with `0b92e20` using six pairs of optimized processes. Each p
 | Moving lower corner | 410.5 → 282.7 (1.45×) | 416.6 → 294.0 (1.42×) | 240 → 240 |
 | Continuous motion | 502.5 → 436.2 (1.15×) | 442.5 → 442.7 (1.00×) | 180 → 180 |
 
-Holds kept all 480 frame positions. Reusing 465 tile lists saved 465 × 375 × 8 = 1,395,000 bytes of tile references on this Mac. The compressed payload stayed at 103,500 bytes. The calculation excludes allocator overhead and other application memory.
+Holds kept all 480 frame positions. The 465 lists we saved each held 375 references of 8 bytes apiece. That comes to 465 × 375 × 8 = 1,395,000 bytes before allocator overhead. The compressed pictures still took 103,500 bytes.
 
-Four separate pairs measured motion and tile processing after decode and resize. Machine load varied between experiments, so compare within each row. In Steps, the ratio of median sample times was 14.36×. The median of the four individual pair ratios was 9.66×. The complete import took 26.0 ms, down from 32.3 ms.
+I ran four separate pairs to time motion and tile processing after decoding and resizing. Load varied, so compare the two numbers in the same row. For Steps the ratio of median sample times was 14.36×. Taking the median of the four individual ratios gave 9.66×. Opening the whole movie took 26.0 ms instead of 32.3 ms.
 
 | Movie | Bank.store, all samples (ms) | Typical sample (p50 µs) |
 |---|---:|---:|
@@ -87,10 +91,14 @@ Four separate pairs measured motion and tile processing after decode and resize.
 | Moving lower corner | 388.1 → 221.2 (1.75×) | 1,510.5 → 853.2 (1.77×) |
 | Continuous motion | 515.2 → 407.5 (1.26×) | 2,859.7 → 2,174.9 (1.31×) |
 
-Holds and Sparse UI opened faster in all six pairs. Results for continuously changing clips varied. Kinetic slowed in the mixed run. Six additional pairs reading Kinetic alone measured 672.7 → 674.3 ms, with process CPU falling from 575.1 to 547.6 ms.
+## When every frame changes
 
-With networking denied and background scheduling (`taskpolicy -b`, nice +12), four pairs measured 2,532.5 → 704.5 ms for Holds. Continuous motion took 1,209.2 → 1,317.5 ms, slower in two of four pairs, with process CPU of 1,080.0 → 1,091.0 ms. This tests resource pressure on the same Mac. Older physical Macs were unavailable.
+Holds and Sparse UI opened faster in all six pairs. Kinetic took longer in the mixed run. When I ran six more pairs on Kinetic alone, elapsed time went from 672.7 to 674.3 ms and process CPU fell from 575.1 to 547.6 ms.
 
-To check those two slowdowns, a separate four-pass test sent each decoded raster to both encoders and motion fields, alternating their order on each frame. Median thread CPU for continuous motion was 308.0 → 299.6 ms at normal priority and 1,113.2 → 1,102.2 ms in the background. Kinetic used 474.5 → 461.8 ms at normal priority. These controls showed no consistent CPU penalty in the changed code.
+With networking blocked and background priority (`taskpolicy -b`, nice +12), four pairs put Holds at 2,532.5 ms before and 704.5 ms after. Continuous motion went from 1,209.2 to 1,317.5 ms. It was slower in two of four pairs. Process CPU went from 1,080.0 to 1,091.0 ms. I could change the scheduling pressure on this Mac. I didn't have an older Mac for comparison.
 
-All 16 verification movies matched in frame count, byte counts, cues and digest. These included variable frame times, rotation, 4K scaling, a dim flash and changes confined to the lower corner. Cancellation, loss of a local file during import, excessive compressed payload, invalid inputs and the 800 MB file limit were checked separately with networking denied.
+To check both slowdowns I tried four more passes. I sent each decoded picture to both encoders and both motion fields, alternating order on each frame. For continuous motion median thread CPU went from 308.0 to 299.6 ms at normal priority and from 1,113.2 to 1,102.2 ms in the background. For Kinetic at normal priority it fell from 474.5 to 461.8 ms. I couldn't reproduce a consistent CPU penalty in the changed code.
+
+## Did the movies still match?
+
+All 16 movies matched on frame counts, byte counts, cues and digest. They included variable frame times, rotation, 4K scaling, a dim flash and changes confined to the bottom corner. With networking blocked I separately checked cancellation, a local file disappearing during import, too much compressed data, invalid inputs and the 800 MB limit.
