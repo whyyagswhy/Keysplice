@@ -1,20 +1,31 @@
-# Playback image reuse
+# Reusing a picture while the clock keeps moving
 
-Run `./QA/playback-bench.sh` from a clone containing `06d0f2a`. Xcode builds the old and current painters into one optimized Swift process. FFmpeg makes two local fixtures, one with three controls that change intermittently over eight seconds, the other a 4K copy of File Copy. The other two inputs are the original demo movies. To skip FFmpeg and supply local clips directly, use `./QA/playback-bench.sh Tests/Fixtures/Sparse.mp4`.
+In the eight-second test movie, 465 of the 479 transitions land on exactly the same picture. Keysplice used to put the tiles back together on every one of those frames. Saving the last source image cut the time to prepare all 480 frames from 2,128.64 to 58.39 ms on the second run. The movie still takes eight seconds to watch.
 
-The probe decodes each clip once. For each workload it compares the dimensions, row stride and every output byte from both painters. It then times four fresh instances per version, alternating old/new/new/old twice. Each line gives the median total elapsed time and calling thread CPU time in milliseconds. The four workloads are a complete forward pass, 80 seeks by a stride of 23, 80 slow scrub requests spanning ten source indices, and 80 switches between original and take at a common time.
+## Run the comparison
 
-These are picture preparation measurements. Decode, painter initialization, the controls, Core Graphics drawing and display presentation are outside the timer. The clip still plays at its original speed.
+Run `./QA/playback-bench.sh` in a clone that includes `06d0f2a`. Xcode compiles both versions of the painter into one optimized Swift process. FFmpeg makes two movies locally. One shows three controls that move now and then over eight seconds. The other is a 4K copy of File Copy. The script also uses the two bundled demos.
+
+To use your own files and skip FFmpeg, pass paths to the script. For example, `./QA/playback-bench.sh Tests/Fixtures/Sparse.mp4` runs the sparse clip.
+
+For each clip the probe decodes once, then compares the dimensions, row stride and every byte from both painters. It times four fresh instances per version, in old/new/new/old order twice. Each line gives median elapsed time and calling thread CPU time in milliseconds for the entire sequence.
+
+* Play forward once.
+* Seek 80 times in steps of 23 frames.
+* Scrub slowly with 80 requests across ten source positions.
+* Switch 80 times between the original and the take at one instant.
+
+The clock runs only while preparing pictures. It leaves out decoding, painter setup, controls, Core Graphics drawing and presentation on the display.
 
 ## Correctness and cost
 
-The last source frame and its image belong to one painter. Returning to frame zero releases any separately cached source image. A seek compares the requested picture's immutable tile identities against the actual cached picture, since the immediately preceding frame in the file may never have played. Repeated timestamps can also share an entire picture with a nonzero byte count. The composite cache stays separate.
+Each painter keeps its last source frame and image separate from the take. Rewinding to frame zero releases the extra source image. A seek can jump over a change, so checking for zero new bytes since the preceding frame would give a wrong answer. The painter compares immutable tiles against the picture it actually has. Two timestamps can also share a picture whose byte count is nonzero.
 
-At most one extra source raster survives when displaying a take, up to 5,760,000 bytes of pixels at the working size limit. While playing the original, the stage already holds the current image. The stage can avoid requesting another draw when the image identity stays the same. The display link still advances, and any AppKit redraw still draws the current picture. A draw trace can therefore contain fewer indices than the source has frames. The probe compares every index separately, including the ones omitted from redraws.
+While a take is visible the painter can keep one extra source image, up to 5,760,000 bytes of pixels at the working size limit. During original playback the stage already holds that image. If it gets the same image back, the clock advances without asking AppKit to redraw. AppKit can still repaint the window after a resize. That means a draw log can have fewer entries than there are frames. The probe checks every index, including those that need no redraw.
 
 ## Measurements
 
-Apple M4, macOS 27.3, Swift 6.4.4. An initial run used the two generated files, the two demos, and the sparse variable-rate fixture. All 2,207 comparisons passed. The synthetic hold clip had 465 identical transitions in 479. The 4K input had none. These are times for the full sequence of requests on each row.
+I used an Apple M4 running macOS 27.3 and Swift 6.4.4. On the first run I tried the two generated clips, the two demos and the sparse variable-rate fixture. All 2,207 comparisons passed. The 4K movie had no identical transitions.
 
 | Clip | Requests | Wall ms before → after | CPU ms before → after | Wall ratio |
 | --- | --- | --- | --- | --- |
@@ -30,8 +41,12 @@ Apple M4, macOS 27.3, Swift 6.4.4. An initial run used the two generated files, 
 | 4K File Copy | 158 frames | 795.19 → 819.46 | 744.87 → 765.08 | 0.97× |
 | 4K File Copy | 80 comparisons | 178.03 → 5.06 | 175.09 → 5.00 | 35.21× |
 
-Seek order and content matter. Repeated source requests can reuse one image, including when alternating between source and take. Continuously changing footage generally requires a fresh reconstruction. The initial run had slower full passes on both File Copy inputs.
+Both File Copy movies took longer to play through in this first test. Switching back and forth at one instant was much cheaper because the painter could keep the original picture.
 
-Running the default command with freshly generated fixtures passed another 1,924 byte comparisons. The 480-frame pass measured 2,128.64 → 58.39 ms elapsed (36.45×) and 1,988.25 → 57.01 ms CPU (34.87×). The preparation speedups for alternating comparisons on Kinetic, File Copy and 4K File Copy were 22.11×, 32.30× and 34.54× respectively. Their ordinary forward passes measured 0.93×, 1.03× and 1.01×. This second run confirms the advantage on holds and comparisons. The two runs do not establish a consistent speedup on continuous motion.
+I ran the default command again with fresh fixtures. Another 1,924 byte comparisons passed. For all 480 frames the elapsed time fell from 2,128.64 to 58.39 ms (36.45×) and CPU time from 1,988.25 to 57.01 ms (34.87×). For the comparison test the gains were 22.11× on Kinetic, 32.30× on File Copy and 34.54× on 4K File Copy. The corresponding forward passes measured 0.93×, 1.03× and 1.01×. I wouldn't count on a gain when the picture changes continuously.
 
-The pixel budget above excludes allocator rounding and image metadata. A separate optimized probe sampled process-wide `malloc_zone_statistics` bytes in use after painter creation, then after 99 and 249 source requests and a return to frame zero. The hold clip's deltas were about 7.21 MB, 7.21 MB and 320 bytes. None of those values represent whole-app physical memory. A separate CPU timer around 300 passes over adjacent tile comparisons averaged 0.23 to 0.99 µs per comparison on the three continuous clips and 2.33 µs on the 480-frame hold clip.
+## How much memory stayed in use?
+
+The pixel count above leaves out image metadata and allocator rounding. A separate optimized probe read process-wide `malloc_zone_statistics` after creating the painter. On the hold clip the extra bytes in use were about 7.21 MB after 99 requests, 7.21 MB after 249 and 320 bytes on returning to frame zero. This measures heap allocations. It doesn't tell us the app's physical footprint.
+
+I timed the tile comparisons separately over 300 passes through adjacent frames. They averaged 0.23 to 0.99 µs of CPU time each on the three continuous clips and 2.33 µs on the 480-frame hold clip.
