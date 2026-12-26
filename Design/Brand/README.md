@@ -5,7 +5,7 @@
   <img width="348" src="./Keysplice-Ink.svg" alt="Keysplice">
 </picture>
 
-The four strokes start a little earlier as you move to the right. Their angle and spacing follow the mark in the app’s title bar. The glyphs are original vector paths. They work without fonts.
+Use Ink on light backgrounds and Ivory on dark ones. The four strokes have the same tilt and spacing as the mark in the title bar. The letters are outlines, so you don't need to install a font.
 
 | Asset | Files |
 | --- | --- |
@@ -15,15 +15,17 @@ The four strokes start a little earlier as you move to the right. Their angle an
 | Illustrations | [Day](Four-Keys-Light.webp) · [Night](Four-Keys-Dark.webp) |
 | Product images | [Running app](../../Documentation/Screenshots/README.md) · [Link preview](Link-Preview.png) · [Installer](../../Documentation/Install.webp) |
 
-![Four miniature objects from the Kinetic demo suspended above four cream keys](Four-Keys-Light.webp)
-![The same set in graphite](Four-Keys-Dark.webp)
+![An orange fan, yellow spring, blue plates and green gear float above four cream keys.](Four-Keys-Light.webp)
+![The four objects cast shadows on graphite keys.](Four-Keys-Dark.webp)
 
 [Download the artwork kit](https://github.com/whyyagswhy/Keysplice/releases/download/v1.0.0/Keysplice-Artwork.zip) for the vector originals, transparent PNGs, app icon, illustrations, screenshots and preview card.
 
-## Production
+## How the artwork was made
 
-Run `swift Design/Brand/Wordmarks.swift` from the project root to regenerate the SVGs. Set `KEYSPLICE_LOGO_PNG` to an existing folder for transparent PNG copies. The icon has its own [drawing code](../Icon/Draw.swift). The original [Kinetic geometry](../Kinetic/Sculptures.cpp) and the [File Copy demo](../Delivery/Delivery.swift) are generated separately. Both movies ship in the app.
+Run `swift Design/Brand/Wordmarks.swift` in the project folder to redraw the SVGs. If you also want transparent PNGs, set `KEYSPLICE_LOGO_PNG` to an existing folder first. The [app icon](../Icon/Draw.swift) has its own drawing script.
 
-The two studio illustrations were made with OpenAI’s built-in image generator. They depict the movements in Kinetic. The [generation prompts](Artwork.md) document the direction. The screenshots and silent walkthrough show the real application.
+I used OpenAI's image generator for the two illustrations above. The [original prompts](Artwork.md) describe the lighting and the four objects. The screenshots and the 16-second video show the app running.
+
+The movies inside Keysplice come from the [Kinetic renderer](../Kinetic/Sculptures.cpp) and the [File Copy animation](../Delivery/Delivery.swift).
 
 [Back to Keysplice](../../README.md)

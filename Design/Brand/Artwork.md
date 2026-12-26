@@ -1,6 +1,6 @@
 # Four keys
 
-Both [release illustrations](README.md) are 1774 × 887. The graphite edition uses the first illustration as an image reference. The finished images were encoded as WebP at quality 91.
+I made the light illustration first, then used it as the reference for the graphite version. Both [finished images](README.md) are 1,774 × 887 WebPs, encoded at quality 91. These are the original prompts.
 
 ## Day
 

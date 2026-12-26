@@ -1,37 +1,39 @@
-# Keysplice in use
+# Keysplice in pictures
 
-These are captures of the running Release build from a clean checkout of `556bcde`. Each image shows the actual 1,080 × 710 point window at 2×. The light appearance was set for that launch alone. The production app has no capture or testing controls.
+## The file that finished copying early
 
-## Move the check
+Open [File Copy](FileCopy.png). It looks like a folder, a progress bar and a status icon, but it's [one MP4](../../Keysplice/Resources/Delivery.mp4). D controls the checkmark, S the bar and A the file.
 
-[File Copy](FileCopy.png) is one [flat movie](../../Keysplice/Resources/Delivery.mp4). D plays the check, S the bar and A the file. Start D immediately, S on frame 29 and A on frame 61. B switches between versions at the same time.
+For the take on the right, I played D straight away, S on frame 29 and A on frame 61. Pressing B switches between the two columns without moving the clock.
 
-| Original | Performed take |
+| Original | Take |
 | --- | --- |
-| ![Frame 29 shows an arrow](BeforeCheck.png) | ![Frame 29 already shows success](EarlyCheck.png) |
-| ![Frame 71 with the file put away](CopyOriginal.png) | ![Frame 71 with the file still going in](CopyTake.png) |
+| ![At frame 29 the arrow still points down.](BeforeCheck.png) | ![At frame 29 the checkmark is already green.](EarlyCheck.png) |
+| ![At frame 71 the file is inside the folder.](CopyOriginal.png) | ![At frame 71 the file is still on its way in.](CopyTake.png) |
 
-At 483 ms the bar is just starting. At 1,183 ms both bars have filled the same amount. The check has arrived over a second early and the file is late. Compare the [export](../Example/Delivery-Take.mp4) with the [cue sheet](../Example/Timing.txt).
+Watch the bar. At 483 ms it's just starting in both versions. At 1,183 ms both bars have filled by the same amount. The checkmark starts over a second early and the file starts late, but the bar hasn't moved by a single frame. [Watch the export](../Example/Delivery-Take.mp4) or [read the timing sheet](../Example/Timing.txt).
 
-## Play the four parts
+## Kinetic in light and dark mode
 
 | Graphite | Ivory |
 | --- | --- |
-| ![Kinetic on first open in dark appearance](Start.png) | ![Kinetic on first open in light appearance](Light.png) |
-| ![The green F key held 700 ms into a take](Play.png) | ![The F key held in a separate take at 650 ms](Ivory.png) |
+| ![Kinetic when it first opens in dark mode](Start.png) | ![Kinetic when it first opens in light mode](Light.png) |
+| ![The green F key is down 700 ms into a take.](Play.png) | ![The green F key is down 650 ms into another take.](Ivory.png) |
 
-## Land on the same frame
+## Two keys on the same frame
 
-In this performance D came first, A and F together on frame 8, then S on frame 15. Use Option and the arrow keys to stop on [the chord](Chord.png). Step to frame 21, then press B.
+I played D first, pressed A and F together on frame 8, then pressed S on frame 15. You can jump to [the two keys together](Chord.png) with ⌥← or ⌥→. Step to frame 21 and press B.
 
-| Original at 350 ms | Performed take at 350 ms |
+| Original at 350 ms | Take at 350 ms |
 | --- | --- |
-| ![Only the fan has started](Original.png) | ![The spring contracts, plates twist and wheel turns with the fan](Take.png) |
+| ![Only the fan has started to fold.](Original.png) | ![The spring compresses, the plates twist and the gear turns as the fan folds.](Take.png) |
 
-## Correct a boundary
+## Moving a box
 
-| Areas with S selected | Keyboard guide |
+| Areas with S selected | How to Play |
 | --- | --- |
-| ![S moved ten pixels with Shift and the right arrow](Areas.png) | ![Built-in guide to working from the keyboard](Help.png) |
+| ![Shift and the right arrow moved the box around the spring ten pixels.](Areas.png) | ![The keyboard guide inside Keysplice](Help.png) |
 
-[Build and controls](../../README.md) · [Full review, including loading, error and empty windows](../Reviews/round-6)
+I took these screenshots in a Release build from a clean checkout of `556bcde`. Each shows a 1,080 × 710 point window at 2× resolution. I set light mode for one launch. The shipping app has no test or capture controls.
+
+[Build and controls](../../README.md) · [Loading, empty windows and error messages from the sixth test run](../Reviews/round-6)

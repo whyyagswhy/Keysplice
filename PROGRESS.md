@@ -264,3 +264,7 @@ The README now starts with the green checkmark in File Copy. The guide walks thr
 ## 08:21 · Words on screen and in exports
 
 I ran 36 tests and 519 window checks with the revised labels, help and errors. All passed. I read the prompts at the narrowest window size and clarified the eight-pixel minimum for a box. The first live test produced 118 frames, so I replayed the original demo cues at 0, 29 and 61 to make the published example sheet. All 38 numbers stayed the same. The independent check of the 116-frame movie matched the earlier result. The review folders still contain the original transcripts. I'll run the window checks again after the last wording changes.
+
+## 08:21 · Captions and test notes
+
+The screenshot gallery now tells you where to look in each pair of frames. The test guide distinguishes the file-drop checks from the tests for crowded labels and modifier keys. I kept the original illustration prompts verbatim. Next I'll go through the design and research notes, then the dated logs.
